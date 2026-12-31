@@ -1,0 +1,48 @@
+{
+  "id": "carabineros",
+  "nombre": "Carabineros de Chile",
+  "sector": "Administración",
+  "publica": "organismo",
+  "fecha": "2019-10-25",
+  "incidente": "2019-10-22",
+  "deteccion": "2019-10-22",
+  "estado": "confirmada",
+  "riesgo": "Alto",
+  "riesgoMotivo": "Une RUT y datos de contacto de funcionarios, e incluye datos de personas detenidas.",
+  "titulo": "Filtran datos de funcionarios y documentos internos de Carabineros",
+  "resumen": "Se difundieron datos de 29.950 funcionarios y más de 10 mil archivos, algunos con datos de detenidos.",
+  "hechos": "El 25 de octubre de 2019 se publicaron datos de 29.950 funcionarios de Carabineros. Hubo otras dos difusiones, el 26 y el 28 de octubre; la última incluyó 312 memos internos y 10.515 archivos adjuntos. CIPER, que revisó una parte, encontró datos personales de detenidos. Carabineros explicó que el 22 de octubre detectó un código malicioso en un sitio web, a través del cual se extrajo parte de una base de datos y archivos adjuntos.",
+  "datos": "de funcionarios: nombre, RUT, sexo, correo, teléfono, grado, unidad, fechas de ingreso y ascenso; de detenidos: nombre, RUT, dirección, teléfono y delito o falta; documentos internos",
+  "expuestos": [
+    "nombre",
+    "rut",
+    "correo",
+    "telefono",
+    "direccion",
+    "laborales",
+    "judiciales",
+    "mensajes"
+  ],
+  "respuesta": "Carabineros desconectó el sitio afectado, trasladó la aplicación a un entorno más seguro y presentó una denuncia ante el Ministerio Público. En noviembre de 2019, el Consejo para la Transparencia le envió recomendaciones sobre protección de datos y seguridad de la información.",
+  "consejo": "Si trabajabas en la institución o apareces en un procedimiento policial, desconfía de contactos que citen esos datos. No busques ni compartas los archivos.",
+  "vinculoChile": "Policía chilena, sus funcionarios y personas detenidas en el país.",
+  "porConfirmar": "No consta cuántas personas detenidas o mencionadas en los documentos aparecen. Los atacantes mostraron una imagen que sugería acceso a una base sobre la situación procesal de personas, pero ese acceso no está confirmado. CIPER habla de todos los funcionarios y BioBioChile, de 29.950.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "BioBioChile · Filtran datos privados de 29.000 carabineros",
+      "url": "https://www.biobiochile.cl/noticias/nacional/chile/2019/10/25/filtran-datos-privados-de-29-000-carabineros-mas-de-la-mitad-de-la-dotacion-nacional.shtml",
+      "respalda": "Cifra de 29.950 funcionarios y categorías de datos."
+    },
+    {
+      "titulo": "CIPER · Hackeo a Carabineros en medio de la crisis expone 10.515 archivos",
+      "url": "https://www.ciperchile.cl/2019/10/29/hackeo-a-carabineros-en-medio-de-la-crisis-expone-10-515-archivos-entre-ellos-hay-datos-de-inteligencia/",
+      "respalda": "Confirmación y explicación de la institución, fecha del ataque, tres difusiones, datos de detenidos y denuncia."
+    },
+    {
+      "titulo": "Consejo para la Transparencia · Acta de la sesión N° 1049 del Consejo Directivo",
+      "url": "https://www.consejotransparencia.cl/wp-content/uploads/2019/12/Acta_Consejo_Directivo_1049.pdf",
+      "respalda": "Recomendaciones enviadas a Carabineros el 22 de noviembre de 2019 por esta filtración."
+    }
+  ]
+}

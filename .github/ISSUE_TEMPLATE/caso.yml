@@ -1,0 +1,58 @@
+name: Proponer un caso
+description: Un incidente ya público que expuso datos de personas en Chile
+title: '[Caso] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Este formulario es público.** No pegues RUT, nombres de víctimas, correos, teléfonos, contraseñas, capturas ni muestras de una filtración, y tampoco enlaces a ellas.
+
+        Si el caso todavía no es público, no lo cuentes aquí.
+  - type: input
+    id: entidad
+    attributes:
+      label: Empresa u organismo
+    validations:
+      required: true
+  - type: input
+    id: fecha
+    attributes:
+      label: Fecha en que se conoció
+      description: Si también sabes cuándo ocurrió, indícalo aparte.
+      placeholder: AAAA-MM-DD
+    validations:
+      required: true
+  - type: textarea
+    id: fuentes
+    attributes:
+      label: Fuentes públicas
+      description: Un enlace por línea, con lo que respalda cada uno.
+    validations:
+      required: true
+  - type: textarea
+    id: datos
+    attributes:
+      label: Tipos de datos expuestos
+      description: Solo las categorías, como «correo» o «dirección». Nunca los datos.
+    validations:
+      required: true
+  - type: textarea
+    id: chile
+    attributes:
+      label: Vínculo con Chile
+      description: Qué fuente indica que afectó a personas en Chile.
+    validations:
+      required: true
+  - type: textarea
+    id: dudas
+    attributes:
+      label: Qué falta confirmar
+  - type: checkboxes
+    id: privacidad
+    attributes:
+      label: Antes de enviar
+      options:
+        - label: No incluí datos personales, muestras ni enlaces a filtraciones.
+          required: true
+        - label: Abrí las fuentes y son públicas y legítimas.
+          required: true

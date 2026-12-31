@@ -1,4 +1,4 @@
-# Las mismas comprobaciones que en local, con la muestra del registro. No usa secretos ni publica nada.
+# Las mismas comprobaciones que en local. No usa secretos ni publica nada.
 name: Comprobar
 on:
   pull_request:
@@ -13,19 +13,22 @@ jobs:
   comprobar:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      ASTRO_TELEMETRY_DISABLED: 1
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       # La versión de Bun sale de packageManager, en package.json.
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      # Bun instala y lanza los scripts, pero validar, test y sitio se ejecutan con Node.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
-      - run: bun install --frozen-lockfile
-      - run: bun lint
-      - run: bun run datos
-      - run: bun run verificar
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: bun run validar
+      - run: bun run test
       - run: bun run check
       - run: bun run build
-      - run: bun run e2e
+      # Revisa las páginas ya generadas en dist, por eso va después de compilar.
+      - run: node herramientas/sitio.ts

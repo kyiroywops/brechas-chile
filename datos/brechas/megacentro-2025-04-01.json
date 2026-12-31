@@ -1,0 +1,33 @@
+{
+  "id": "megacentro",
+  "nombre": "Megacentro",
+  "sector": "Servicios",
+  "publica": null,
+  "fecha": "2025-04-01",
+  "incidente": null,
+  "deteccion": null,
+  "estado": "confirmada",
+  "riesgo": "Alto",
+  "riesgoMotivo": "Remuneraciones y cédulas vigentes de trabajadores, útiles para suplantar identidad, aunque el grupo reconocido es acotado.",
+  "titulo": "Megacentro reconoce filtración de datos de trabajadores",
+  "resumen": "La empresa de bodegas reconoció que se filtraron remuneraciones y cédulas de trabajadores.",
+  "hechos": "Megacentro, empresa de bodegas, informó en una declaración pública fechada el 1 de abril de 2025 que fue víctima de un ciberataque y que sufrió la clonación de datos. Reconoció la filtración de remuneraciones de colaboradores y de cédulas de identidad vigentes de una decena de miembros de su equipo.",
+  "datos": "remuneraciones de trabajadores, cédulas de identidad de una decena de integrantes del equipo",
+  "expuestos": [
+    "documento",
+    "laborales",
+    "financieros"
+  ],
+  "respuesta": "La empresa bloqueó el acceso externo, no pagó el rescate y contactó a las personas cuyas cédulas vigentes se filtraron. Sostuvo que la mayor parte de la información no genera riesgos materiales por estar obsoleta o ser insuficiente.",
+  "consejo": "Si trabajaste ahí y te avisaron, revisa si aparecen créditos o contratos que no reconoces. Evalúa bloquear y renovar tu cédula en el Registro Civil.",
+  "vinculoChile": "Empresa chilena; los datos reconocidos son de su equipo.",
+  "porConfirmar": "No se ha informado la fecha del ataque ni cuántas personas fueron afectadas en total. La empresa dijo que la información copiada no genera riesgos materiales para sus clientes, pero no detalló qué datos de ellos incluía.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "Megacentro · Declaración pública del 1 de abril de 2025 (alojada por Interferencia)",
+      "url": "https://interferencia.cl/sites/default/files/declaracion_publica_rm_-_interferencia_01-04-2025-nb-cswett.pdf",
+      "respalda": "Clonación de datos, filtración de remuneraciones y cédulas, y medidas adoptadas."
+    }
+  ]
+}

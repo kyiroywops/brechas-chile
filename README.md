@@ -1,41 +1,31 @@
-[![Portada de brechas.es con las últimas brechas del registro y la gráfica de notificaciones mensuales](.github/portada.png)](https://brechas.es)
+# Brechas Chile
 
-# brechas.es
+Registro ciudadano de brechas de seguridad y exposición de datos personales en Chile. Cada ficha explica qué pasó, qué datos quedaron expuestos, qué puedes hacer y qué fuentes públicas lo respaldan.
 
-Registro público de brechas de seguridad y exposición de datos personales en España. Cada ficha recoge la empresa, la fecha, los datos afectados, el nivel de riesgo y las fuentes públicas del caso.
+> **Estado: primera versión.** Las fichas se investigaron y contrastaron con ayuda de inteligencia artificial y falta que una persona las revise todas. Todavía no hay correo de contacto.
 
-[Castellano](https://brechas.es) · [Català](https://brechas.es/ca/) · [Manifiesto](https://brechas.es/manifiesto/) · [Avisar en privado](https://brechas.es/avisar/)
+## Relación con otros proyectos
 
-## Qué incluye
+- **[brechas.es](https://brechas.es/)**, de Miguel Ángel Durán (midudev), es el proyecto original. Brechas Chile parte de su código, con licencia MIT, y lo adapta a un sitio estático. Es una adaptación independiente, sin respaldo oficial de brechas.es.
+- **[brechas.cl](https://brechas.cl/)** es otro proyecto chileno, independiente y anterior a este. Su [código es abierto](https://github.com/brechas-cl/brechas.cl) y también recibe aportes. Compartimos el propósito, pero no somos el mismo equipo ni hablamos en su nombre.
 
-- **Registro:** brechas, empresas e instituciones con buscador y filtros por año, riesgo, sector, tipo de dato y entidades con más de una brecha. Los [criterios](https://brechas.es/criterios/) explican cómo se verifican los casos.
-- **Estadísticas:** los informes mensuales de la Agencia Española de Protección de Datos (AEPD), con descarga en CSV y JSON.
-- **Telegram:** el canal [@brechas_es](https://t.me/brechas_es) avisa de las nuevas brechas.
-- **RSS** en [castellano](https://brechas.es/rss.xml) y [catalán](https://brechas.es/ca/rss.xml) para seguir las nuevas fichas desde un lector.
-- **Avisos privados:** un formulario que cifra el mensaje en el navegador y funciona sin nombre ni correo.
+## Ejecutar en tu equipo
 
-## MCP
-
-La herramienta `search_breaches` permite consultar el registro público de brechas.es. Busca por empresa u organismo, fecha del aviso, nivel de riesgo, tipo de dato expuesto o texto de los datos afectados. Si preguntas por una entidad concreta, devuelve sus fichas completas con las fuentes. En el resto de búsquedas da un resumen y el enlace a cada ficha. Es para consultar, no para copiar el registro: admite 100 búsquedas al día por IP. En [brechas.es/conectar](https://brechas.es/conectar/) están los pasos para Claude, ChatGPT y otros programas.
-
-### Codex
+Necesitas Node.js 22.18 o posterior y la versión de Bun indicada en `packageManager`, dentro de `package.json`.
 
 ```bash
-codex mcp add brechas-es --url https://brechas.es/mcp
+bun install --frozen-lockfile --ignore-scripts
+bun run dev
 ```
 
-### Claude Code
+La terminal muestra la dirección local. Los demás comandos, el formato de las fichas y el despliegue están en [DEVELOPMENT.md](DEVELOPMENT.md).
 
-```bash
-claude mcp add --transport http brechas-es https://brechas.es/mcp
-```
+## Aportar
 
-## Colaborar
+Puedes proponer un caso **ya público**, corregir una ficha o mejorar la web. Lee antes [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Puedes abrir una propuesta de cambio con una corrección, una mejora o un incidente **ya público**. Incluye la fuente. Las incidencias y las propuestas de cambio de GitHub son públicas. Para información confidencial consulta [SECURITY.md](.github/SECURITY.md).
-
-Para instalar el proyecto, añadir un incidente o actualizar las estadísticas, sigue [DEVELOPMENT.md](DEVELOPMENT.md).
+Nunca incluyas datos personales filtrados, muestras ni enlaces a filtraciones. Para problemas de seguridad, sigue [SECURITY.md](.github/SECURITY.md).
 
 ## Licencia
 
-El código se distribuye bajo la [licencia MIT](LICENSE). Los nombres y logotipos de las empresas pertenecen a sus titulares y se utilizan para identificar las fichas del registro. Los iconos que requieren atribución figuran en [public/logos/LICENSE.md](public/logos/LICENSE.md).
+El código usa la [licencia MIT](LICENSE) y conserva el copyright de midudev. Las fuentes tipográficas tienen su propia licencia. La de los textos y datos de las fichas está por decidir. El detalle está en [AVISOS.md](AVISOS.md).

@@ -1,53 +1,25 @@
 ---
 import '../styles/portada-ayuda.css'
 import Icon from './Icon.astro'
-import { datos, datosConGuia, nombreDato } from '../data/guias'
-import { idioma } from '../data/idioma'
+import { guias, rutaGuia } from '../lib/guias'
 
-const { ca, t, enlace } = idioma(Astro.url)
 const paginas = [
-  ['/mis-empresas/', t('Mis empresas', 'Les meves empreses'), t(
-    'Marca de cuáles eres cliente y mira qué datos tuyos se pueden cruzar.',
-    'Marca de quines ets client i mira quines dades teves es poden creuar.',
-  )],
-  ['/plazos/', t('Cuánto tardan en avisar', 'Quant triguen a avisar'), t(
-    'Los días que pasan entre el incidente y el aviso.',
-    'Els dies que passen entre l’incident i l’avís.',
-  )],
-  ['/sanciones/', t('Multas y sanciones', 'Multes i sancions'), t(
-    'Importe, qué pasó y enlace a cada resolución.',
-    'Import, què va passar i enllaç a cada resolució.',
-  )],
-  ['/proveedores/', t('Proveedores atacados', 'Proveïdors atacats'), t(
-    'Un solo ataque que expuso datos de varias empresas.',
-    'Un sol atac que va exposar dades de diverses empreses.',
-  )],
+  ['/mis-entidades/', 'Mis entidades', 'Marca las que usas y mira qué datos tuyos se podrían cruzar.'],
+  ['/estadisticas/', 'Cuánto tardan en conocerse', 'Los días que pasan entre el incidente y su divulgación.'],
+  ['/entidades/', 'Entidades', 'El historial de cada empresa u organismo del registro.'],
+  ['/avisar/', 'Avisar de una brecha', 'Cómo proponer un caso con una fuente pública.'],
 ]
 ---
 
 <section class="tus-datos" aria-labelledby="tus-datos">
-  <h2 id="tus-datos">{t('¿Se han filtrado tus datos?', 'S’han filtrat les teves dades?')}</h2>
-  <p>{t(
-    'Elige qué ha salido y te decimos qué hacer primero.',
-    'Tria què s’ha filtrat i et diem què has de fer primer.',
-  )}</p>
+  <h2 id="tus-datos">¿Se han filtrado tus datos?</h2>
+  <p>Elige qué se expuso y te decimos qué hacer primero.</p>
   <ul class="guias-portada">
-    {datos.map((d) => (
-      <li>
-        <a href={enlace(datosConGuia[d].ruta)}>{nombreDato(d, ca)}</a>
-      </li>
-    ))}
+    {guias.map((g) => <li><a href={rutaGuia(g)}>{g.nombre}</a></li>)}
   </ul>
   <ul class="paginas">
     {paginas.map(([ruta, titulo, texto]) => (
-      <li>
-        <a href={enlace(ruta)}>
-          <strong>
-            {titulo} <Icon name="arrow" size={17} />
-          </strong>
-          <span>{texto}</span>
-        </a>
-      </li>
+      <li><a href={ruta}><strong>{titulo} <Icon name="arrow" size={17} /></strong><span>{texto}</span></a></li>
     ))}
   </ul>
 </section>

@@ -1,0 +1,46 @@
+{
+  "id": "ejercito",
+  "nombre": "Ejército de Chile",
+  "sector": "Administración",
+  "publica": "organismo",
+  "fecha": "2023-05-29",
+  "incidente": null,
+  "deteccion": "2023-05-27",
+  "estado": "denunciada",
+  "riesgo": "Alto",
+  "riesgoMotivo": "Entre los documentos ofrecidos figuraban cédulas de identidad, según BioBioChile.",
+  "titulo": "Un grupo dice haber publicado documentos extraídos de la red del Ejército",
+  "resumen": "La prensa informó de cédulas de identidad entre los archivos; el Ejército no había confirmado la extracción.",
+  "hechos": "El 29 de mayo de 2023 se conoció un ataque informático a la red interna del Ejército, detectado el día 27. En junio, el grupo Rhysida se lo atribuyó y ofreció archivos en subasta; según BioBioChile, entre ellos figuraban cédulas de identidad. El grupo publicó después una parte, que un investigador de la firma CronUp estimó en unos 360 mil documentos. Según los atacantes, era el 30 % del total y el resto se vendió.",
+  "datos": "cédulas de identidad y otros datos personales, según la prensa y parlamentarios",
+  "expuestos": [
+    "documento"
+  ],
+  "respuesta": "El Ejército aisló la red, avisó a los equipos de respuesta de Defensa y declaró que sus sistemas críticos no habrían sido afectados. La Fiscalía Militar investigó el caso y parlamentarios pidieron antecedentes al Ministerio de Defensa.",
+  "consejo": "Si trabajaste o hiciste trámites con la institución, vigila créditos o contratos que no reconozcas. Si pierdes el control de tu cédula, bloquéala en el Registro Civil.",
+  "vinculoChile": "Institución chilena y personas mencionadas en sus documentos.",
+  "porConfirmar": "No consta que el Ejército haya confirmado la extracción de los archivos, ni cuántas personas aparecen en ellos o qué datos suyos incluyen. Las fuentes difieren sobre si el ataque comenzó el 26 o el 27 de mayo.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "BioBioChile · Hackers subastan en la dark web archivos secretos que dicen haber extraído en ataque al Ejército",
+      "url": "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/de-pasillo/2023/06/13/hackers-subastan-en-la-dark-web-archivos-secretos-que-dicen-haber-extraido-en-ataque-al-ejercito.shtml",
+      "respalda": "Atribución, cédulas entre los documentos, declaración del Ejército, investigación y falta de confirmación de la extracción."
+    },
+    {
+      "titulo": "El Desconcierto · Parlamentarios ofician al Ministerio de Defensa por masivo hackeo al Ejército",
+      "url": "https://eldesconcierto.cl/2023/07/09/parlamentarios-ofician-al-ministerio-de-defensa-por-masivo-hackeo-al-ejercito",
+      "respalda": "Porcentajes que afirma el grupo, mención de datos personales y oficio parlamentario."
+    },
+    {
+      "titulo": "BioBioChile · Ejército de Chile sufre ataque informático en su red interna",
+      "url": "https://www.biobiochile.cl/noticias/nacional/chile/2023/05/29/ejercito-de-chile-sufre-ataque-informatico-en-su-red-interna.shtml",
+      "respalda": "Fecha en que se conoció el ataque y medidas de aislamiento."
+    },
+    {
+      "titulo": "BleepingComputer · Rhysida ransomware leaks documents stolen from Chilean Army",
+      "url": "https://www.bleepingcomputer.com/news/security/rhysida-ransomware-leaks-documents-stolen-from-chilean-army/",
+      "respalda": "Detección el 27 de mayo, aislamiento de la red, avisos y estimación de documentos publicados."
+    }
+  ]
+}

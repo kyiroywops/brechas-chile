@@ -1,0 +1,31 @@
+---
+import type { Recuento } from '../lib/estadisticas'
+import { numero } from '../lib/textos'
+
+/** Una columna por año, con el diseño de la gráfica mensual de brechas.es. La lista oculta dice lo mismo al lector de pantalla. */
+interface Props {
+  datos: Recuento[]
+}
+const { datos } = Astro.props
+const maximo = Math.max(5, ...datos.map((d) => d.valor))
+const alto = 220
+const aire = 30
+const altura = (n: number) => Math.round((n / maximo) * (alto - aire) * 10) / 10
+const x = (n: number) => ((n / datos.length) * 100).toFixed(2) + '%'
+---
+
+<div class="columnas anuales">
+  <svg width="100%" height={alto + 30} aria-hidden="true">
+    <svg width="100%" height={alto}>
+      {datos.map((d, i) => d.valor > 0 && <rect class={i === datos.length - 1 ? 'actual' : undefined} x={x(i + 0.14)} y={alto - altura(d.valor)} width={x(0.72)} height={altura(d.valor) + 4} />)}
+    </svg>
+    <line class="base" x1="0" x2="100%" y1={alto} y2={alto} />
+    {datos.map((d, i) => (
+      <>
+        <text class="pico" x={x(i + 0.5)} y={alto - altura(d.valor) - 9} text-anchor="middle">{numero(d.valor)}</text>
+        <text class="year" x={x(i + 0.5)} y={alto + 22} text-anchor="middle">{d.nombre}</text>
+      </>
+    ))}
+  </svg>
+  <ul class="sr">{datos.map((d) => <li>{d.nombre}: {numero(d.valor)}</li>)}</ul>
+</div>

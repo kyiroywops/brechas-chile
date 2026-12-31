@@ -1,0 +1,42 @@
+{
+  "id": "minjusticia",
+  "nombre": "Ministerio de Justicia y Derechos Humanos",
+  "sector": "Administración",
+  "publica": "organismo",
+  "fecha": "2022-09-30",
+  "incidente": null,
+  "deteccion": null,
+  "estado": "denunciada",
+  "riesgo": "Muy alto",
+  "riesgoMotivo": "Según CIPER, incluye datos de salud y situación judicial de niños, niñas y adolescentes.",
+  "titulo": "Reportan exposición de correos del Ministerio de Justicia con datos de menores de edad",
+  "resumen": "CIPER halló en más de 384 mil correos datos de salud y de causas de familia de personas identificadas.",
+  "hechos": "CIPER informó que 384.397 correos de funcionarios del Ministerio de Justicia, fechados entre agosto y noviembre de 2021, fueron extraídos entre noviembre de ese año y enero de 2022. Según su revisión, algunos contenían datos de niños, niñas y adolescentes atendidos por el Sename, así como de mediaciones familiares y de funcionarios bajo sumario.",
+  "datos": "nombre, RUT, diagnósticos de salud, situación judicial y familiar, teléfono, correo",
+  "expuestos": [
+    "nombre",
+    "rut",
+    "salud",
+    "telefono",
+    "correo",
+    "judiciales",
+    "mensajes"
+  ],
+  "respuesta": "El ministerio dijo que no fue informado durante el cambio de gobierno, que el CSIRT le advirtió de un posible delito informático y que presentó una denuncia y tomó medidas de mitigación. El exministro de la época sostuvo que no tenía antecedentes para confirmar o desmentir el hecho; CIPER mantuvo su versión.",
+  "consejo": "Si tuviste una causa o mediación en ese período, desconfía de quien te contacte citando detalles y verifica con el tribunal o servicio. No compartas material sobre menores de edad.",
+  "vinculoChile": "Ministerio chileno y personas atendidas por servicios públicos del país.",
+  "porConfirmar": "El ministerio habló de un posible delito informático, sin confirmar qué datos se expusieron. El alcance descrito proviene de la revisión de un solo medio, y no consta cuántas personas aparecen en los correos.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "CIPER · Hackeo a correos del Ministerio de Justicia expone datos sensibles",
+      "url": "https://www.ciperchile.cl/2022/09/30/hackeo-a-correos-del-ministerio-de-justicia-expone-datos-sensibles-de-menores-del-sename-y-de-casos-de-familia/",
+      "respalda": "Cantidad de correos, período, categorías de datos y respuesta del ministerio."
+    },
+    {
+      "titulo": "CIPER · Carta del exministro y respuesta de CIPER",
+      "url": "https://www.ciperchile.cl/2022/10/01/hackeo-al-ministerio-de-justicia-carta-del-ex-ministro-hernan-larrain-y-respuesta-de-ciper/",
+      "respalda": "Versión del exministro y réplica del medio."
+    }
+  ]
+}

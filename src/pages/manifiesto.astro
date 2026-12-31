@@ -2,127 +2,68 @@
 import Layout from '../components/Layout.astro'
 import '../styles/articulo.css'
 import Externo from '../components/Externo.astro'
+import Huella from '../components/Huella.astro'
 import Icon from '../components/Icon.astro'
-import { autor } from '../data/autor'
-import { idioma } from '../data/idioma'
+import { sitio } from '../sitio'
 
-const { ca, t, enlace } = idioma(Astro.url)
-const puntos = ca ? [
+const ley = {
+  datos: 'https://www.diariooficial.interior.gob.cl/publicaciones/2024/12/13/44023/01/2583630.pdf',
+  postergacion: 'https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf',
+  ciberseguridad: 'https://www.diariooficial.interior.gob.cl/publicaciones/2024/04/08/43820/01/2475674.pdf',
+}
+const puntos = [
   [
-    'Informació immediata',
-    'Que les empreses ens avisin tan bon punt sàpiguen que una filtració compromet les nostres dades personals. Que ens mantinguin al dia amb informació clara a mesura que avanci la investigació.',
+    'Que la ley no se vuelva a postergar',
+    'La nueva ley de datos personales debía empezar a regir en diciembre de 2026 y se aplazó al 15 de octubre de 2027. Pedimos que esa fecha se cumpla y que la Agencia llegue a ella con equipo, presupuesto y un canal de reclamos que funcione desde el primer día.',
   ],
   [
-    'Transparència',
-    'Volem saber què ha passat, quines dades s’han filtrat i quines mesures de seguretat han fallat. També què es fa per resoldre-ho i com s’ha solucionat finalment.',
+    'Que nos avisen a tiempo, y a todos',
+    'La nueva ley obliga a avisar a cada persona cuando se exponen datos sensibles, económicos o de menores de 14 años. Pedimos el mismo aviso si se filtran el RUT, una clave, la dirección o el teléfono. Y que las entidades empiecen ahora, sin esperar a que sea obligatorio.',
   ],
   [
-    'Informació pública',
-    'Que durant un mes l’empresa mostri un avís ben visible i clar a la pàgina principal, amb la data i una explicació del que ha passat. Un correu o una publicació a les xarxes socials es perden fàcilment.',
+    'Que nos digan qué pasó',
+    'Qué datos se expusieron, desde cuándo, qué puede ocurrir y qué debemos hacer. En lenguaje claro y con novedades a medida que se investiga. «Sufrimos un incidente» no es una explicación.',
   ],
   [
-    'Sancions exemplars i proporcionals',
-    'Que les multes siguin proporcionals a la facturació de l’empresa quan hagi actuat amb negligència a l’hora de protegir les nostres dades.',
+    'Que el aviso esté a la vista',
+    'Que durante al menos un mes la entidad muestre en su página principal un aviso visible, con fecha. Un correo se pierde, se confunde con una estafa o no llega a quien ya dejó de ser cliente.',
   ],
   [
-    'Compensacions a les persones afectades',
-    'Que puguem obtenir una indemnització pels danys materials o morals que ens causi una filtració sense haver d’afrontar processos judicials interminables.',
+    'Que pidan solo los datos necesarios',
+    'El RUT no debería ser el precio de una compra ni de un descuento. Pedimos que se deje de solicitar por costumbre y que se borre lo que ya no hace falta. Lo que no se guarda no se filtra.',
   ],
   [
-    'Un registre públic de filtracions',
-    'Que tothom pugui consultar quines empreses han patit bretxes de seguretat, quan van passar, com van ser de greus i quines mesures es van prendre.',
+    'Que el Estado dé el ejemplo',
+    'No podemos elegir otro registro civil, otro servicio electoral ni otro hospital público. Pedimos que los organismos públicos protejan e informen al menos con la misma exigencia que se pide a las empresas.',
   ],
   [
-    'Minimització de dades',
-    'Que les empreses deixin de recollir i emmagatzemar informació personal que no necessiten.',
+    'Que las multas se noten',
+    'La nueva ley fija topes en UTM y solo mira los ingresos de las empresas más grandes cuando reinciden en infracciones graves o gravísimas. Pedimos que se aplique con firmeza y que se evalúe si esos topes bastan para una gran empresa que descuidó nuestros datos por primera vez.',
   ],
   [
-    'Responsabilitat davant la reincidència',
-    'Que les empreses que incompleixen reiteradament les obligacions de seguretat afrontin conseqüències més severes.',
-  ],
-] : [
-  [
-    'Información inmediata',
-    'Que las empresas nos avisen en cuanto sepan que una filtración compromete nuestros datos personales. Que nos mantengan al día con información clara a medida que avance la investigación.',
+    'Que reparar el daño no tome años',
+    'Con la nueva ley, la demanda de indemnización llega después de que el reclamo ante la Agencia quede resuelto y firme. Pedimos plazos breves y que las entidades ofrezcan una reparación sin obligar a cada persona a litigar por su cuenta.',
   ],
   [
-    'Transparencia',
-    'Queremos saber qué ha pasado, qué datos se han filtrado y qué medidas de seguridad han fallado. También qué se está haciendo para resolverlo y cómo se ha solucionado finalmente.',
-  ],
-  [
-    'Información pública',
-    'Que durante un mes la empresa muestre un aviso grande y claro en su página principal, con la fecha y una explicación de lo ocurrido. Un correo o una publicación en redes sociales se pierden con facilidad.',
-  ],
-  [
-    'Sanciones ejemplares y proporcionales',
-    'Que las multas sean proporcionales a la facturación de la empresa cuando haya actuado con negligencia al proteger nuestros datos.',
-  ],
-  [
-    'Compensaciones a los afectados',
-    'Que podamos obtener una indemnización por los daños materiales o morales que nos cause una filtración sin tener que afrontar procesos judiciales interminables.',
-  ],
-  [
-    'Un registro público de filtraciones',
-    'Que cualquier persona pueda consultar qué empresas han sufrido brechas de seguridad, cuándo ocurrieron, qué gravedad tuvieron y qué medidas se tomaron.',
-  ],
-  [
-    'Minimización de datos',
-    'Que las empresas dejen de recopilar y almacenar información personal que no necesitan.',
-  ],
-  [
-    'Responsabilidad ante la reincidencia',
-    'Que las empresas que incumplen repetidamente sus obligaciones de seguridad afronten consecuencias más severas.',
+    'Un registro público y oficial de brechas',
+    'Habrá un registro público de sanciones, pero no todas las brechas terminan en una. Lo que se reporta a la autoridad de ciberseguridad es, por regla general, reservado. Pedimos una versión pública que diga qué entidad, cuándo, qué tipos de datos y qué medidas tomó, sin revelar detalles que ayuden a otro ataque.',
   ],
 ]
 ---
 
 <Layout
-  title={t('Manifiesto ciudadano por la protección de datos', 'Manifest ciutadà per la protecció de dades')}
-  description={t(
-    'Ocho peticiones ciudadanas para que las empresas protejan nuestros datos y respondan cuando los exponen.',
-    'Vuit peticions ciutadanes perquè les empreses protegeixin les nostres dades i en responguin quan les exposen.',
-  )}
+  title="Manifiesto ciudadano por nuestros datos"
+  description="Nueve peticiones ciudadanas para que empresas y organismos públicos protejan los datos de las personas en Chile, avisen a tiempo y respondan cuando los exponen."
 >
   <article class="letter">
     <div class="letterhead">
-      <svg
-        width="50"
-        height="54"
-        viewBox="0 0 72 76"
-        aria-hidden="true"
-        fill="none"
-        stroke="#c9201f"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="3.6"
-      >
-        <use href="#huella-g" />
-      </svg>
-      <h1>{t('Manifiesto ciudadano', 'Manifest ciutadà')}</h1>
+      <Huella width={50} height={54} />
+      <h1>Manifiesto ciudadano</h1>
     </div>
-    <p>{t(
-      'Tenemos que hablar. Necesitamos un cambio urgente en este país.',
-      'Hem de parlar. Ens cal un canvi urgent en aquest país.',
-    )}</p>
-    <p>
-      {t(
-        'Otra semana, otro correo. Esta vez puede ser de Renfe, Redsys, Sanitas, LaLiga, Naturgy o Endesa. Nos escriben para decirnos que nuestros datos han podido quedar expuestos.',
-        'Una altra setmana, un altre correu. Aquest cop pot ser de Renfe, Redsys, Sanitas, LaLiga, Naturgy o Endesa. Ens escriuen per dir-nos que les nostres dades poden haver quedat exposades.',
-      )}
-    </p>
-    <p>
-      {t(
-        'Y no cualquier dato. En ocasiones es el DNI. En otras, hasta el número de la tarjeta, el código de seguridad y la fecha de caducidad.',
-        'I no pas qualsevol dada. De vegades és el DNI. D’altres, fins i tot el número de la targeta, el codi de seguretat i la data de caducitat.',
-      )}
-    </p>
-    <p>
-      {t(
-        'Esto tiene que cambiar y tiene que cambiar ya. Sabemos que la seguridad informática perfecta no existe. Pero eso no es excusa. Las grandes empresas que manejan los datos de millones de ciudadanos deben asumir las consecuencias de no protegerlos adecuadamente.',
-        'Això ha de canviar i ha de canviar ara. Sabem que la seguretat informàtica perfecta no existeix. Però això no és cap excusa. Les grans empreses que gestionen les dades de milions de ciutadans han d’assumir les conseqüències de no protegir-les com cal.',
-      )}
-    </p>
-    <h2>{t('¿Qué pedimos?', 'Què demanem?')}</h2>
+    <p>En Chile damos el RUT para comprar, para atendernos, para estudiar y para votar. Es el mismo número toda la vida. Una clave filtrada se cambia en un minuto. El RUT, la fecha de nacimiento y una ficha médica, no.</p>
+    <p>Cuando esos datos se exponen, muchas veces nos enteramos por la prensa. Otras, por una llamada de alguien que sabe demasiado sobre nosotros. Y casi siempre nos toca averiguar por nuestra cuenta qué pasó y qué hacer.</p>
+    <p>La seguridad perfecta no existe, y sufrir un ataque no convierte a nadie en culpable. Pero quien pide nuestros datos asume la tarea de cuidarlos y de dar la cara cuando falla.</p>
+    <h2>¿Qué pedimos?</h2>
     <ol>
       {puntos.map(([titulo, texto]) => (
         <li>
@@ -131,33 +72,23 @@ const puntos = ca ? [
         </li>
       ))}
     </ol>
-    <p>
-      {t(
-        'No pedimos que las empresas sean invulnerables. Pedimos que proteger nuestros datos deje de ser una prioridad secundaria.',
-        'No demanem que les empreses siguin invulnerables. Demanem que protegir les nostres dades deixi de ser una prioritat secundària.',
-      )}
-    </p>
-    <p class="closing">
-      {t(
-        'Nuestros datos no son gratis. Nuestra privacidad no es negociable. Y nuestra seguridad no puede depender de la buena voluntad de una empresa.',
-        'Les nostres dades no són de franc. La nostra privacitat no és negociable. I la nostra seguretat no pot dependre de la bona voluntat d’una empresa.',
-      )}
-    </p>
+    <p>Nada de esto exige entidades invulnerables. Exige que proteger a las personas pese tanto como cuidar la reputación.</p>
+    <p class="closing">Nuestros datos hablan de nuestra vida. Queremos saber quién los tiene, para qué los usa y qué hizo cuando los perdió.</p>
+    <h2 id="ley">En qué está la ley</h2>
+    <p>A 31 de diciembre de 2026, estas peticiones parten de lo siguiente:</p>
+    <ul>
+      <li>La <Externo href={ley.datos}>Ley 21.719</Externo> renueva la protección de datos personales y crea la Agencia. Regula el aviso de vulneraciones (artículo 14 sexies), las multas (artículo 35), el registro de sanciones (artículo 39) y la indemnización (artículo 47).</li>
+      <li>La <Externo href={ley.postergacion}>Ley 21.855</Externo> dejó su entrada en vigencia para el 15 de octubre de 2027. Hasta entonces se aplica la Ley 19.628 en su texto actual.</li>
+      <li>La <Externo href={ley.ciberseguridad}>Ley 21.663</Externo> ya obliga a los servicios esenciales y a los operadores de importancia vital a reportar al CSIRT Nacional los incidentes con efectos significativos (artículo 9). No alcanza a todas las empresas y no equivale a un aviso a cada persona afectada. Su artículo 33 trata la reserva de esa información.</li>
+    </ul>
     <div class="firma">
-      <p>
-        {t(
-          'Soy Miguel Ángel Durán, midudev, programador y divulgador. He creado brechas.es porque estoy cansado de recibir estos correos. Lo pago todo yo y el código es abierto: cualquiera puede revisarlo o corregirlo.',
-          'Soc en Miguel Ángel Durán, midudev, programador i divulgador. He creat brechas.es perquè estic tip de rebre aquests correus. Ho pago tot jo i el codi és obert. Tothom el pot revisar o corregir.',
-        )}
-      </p>
+      <p>Esta carta es propia de {sitio.nombre} y está inspirada en el <Externo href={new URL('/manifiesto/', sitio.original.url).href}>manifiesto de {sitio.original.nombre}</Externo>, de {sitio.original.autor}. No habla en nombre de ninguna organización ni recoge firmas.</p>
       <p class="enlaces">
-        <Externo href={autor.linkedin}>LinkedIn</Externo>
-        <Externo href={autor.github}>GitHub</Externo>
-        <a href={enlace('/criterios/#responsable')}>{t('Cómo se financia', 'Com es finança')}</a>
+        <a href="/criterios/">Cómo trabajamos</a>
+        <a href="/guias/">Qué hacer si te afecta</a>
+        <a href="/aviso-legal/#responsable">Quién responde por esta web</a>
       </p>
     </div>
-    <a class="history" href={enlace('/#registro')}>
-      {t('Consultar el registro de brechas', 'Consulta el registre de bretxes')} <Icon name="arrow" />
-    </a>
+    <a class="history" href="/brechas/">Consultar el registro de brechas <Icon name="arrow" /></a>
   </article>
 </Layout>

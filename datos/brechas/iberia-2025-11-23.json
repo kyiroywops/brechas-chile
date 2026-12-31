@@ -1,0 +1,40 @@
+{
+  "id": "iberia",
+  "nombre": "Iberia",
+  "sector": "Transporte",
+  "publica": null,
+  "fecha": "2025-11-23",
+  "incidente": null,
+  "deteccion": null,
+  "estado": "confirmada",
+  "riesgo": "Medio",
+  "riesgoMotivo": "Datos de contacto y de fidelización que facilitan engaños, sin claves ni datos completos de tarjetas, según la aerolínea.",
+  "titulo": "Iberia avisa a clientes, también en Chile, de un acceso a sus datos",
+  "resumen": "El acceso ocurrió en un proveedor. Personas en Chile recibieron el aviso de la aerolínea.",
+  "hechos": "Iberia comunicó en noviembre de 2025 un acceso no autorizado a sistemas de un proveedor que comprometió datos de clientes. Chócale informó que varios de sus lectores en Chile recibieron el correo de aviso. La aerolínea reconoció, además, la extracción de algunos códigos de reserva de vuelos futuros.",
+  "datos": "nombre y apellidos, correo electrónico, teléfono, número Iberia Club, algunos códigos de reserva",
+  "expuestos": [
+    "nombre",
+    "correo",
+    "telefono",
+    "viajes",
+    "otros"
+  ],
+  "respuesta": "La aerolínea notificó a clientes y autoridades, y agregó controles de verificación. Afirmó que no se comprometieron contraseñas ni datos completos de tarjetas.",
+  "consejo": "No uses enlaces de correos sobre reembolsos o cambios de vuelo: entra directamente al sitio o a la app de la aerolínea.",
+  "vinculoChile": "Chócale informó que lectores en Chile recibieron el correo de aviso de la empresa.",
+  "porConfirmar": "No se ha informado cuántas personas en Chile fueron alcanzadas ni en qué fechas ocurrió y se detectó el acceso.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "Chócale · Iberia sufre incidente de ciberseguridad: Se filtraron datos de clientes",
+      "url": "https://chocale.cl/2025/11/iberia-sufre-incidente-de-ciberseguridad-se-filtraron-datos-de-clientes/",
+      "respalda": "Aviso recibido por lectores en Chile, categorías de datos y descarte de contraseñas."
+    },
+    {
+      "titulo": "Forbes España · Iberia sufre un acceso no autorizado a sus sistemas",
+      "url": "https://forbes.es/economia/832699/iberia-sufre-un-acceso-no-autorizado-a-sus-sistemas-que-compromete-datos-personales-de-sus-clientes/",
+      "respalda": "Comunicación del 23 de noviembre, categorías, códigos de reserva y medidas."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+---
+import Layout from '../../components/Layout.astro'
+import '../../styles/articulo.css'
+import '../../styles/ayuda.css'
+import '../../styles/estadisticas-chile.css'
+import AyudaRiesgo from '../../components/AyudaRiesgo.astro'
+import Estado from '../../components/Estado.astro'
+import Icon from '../../components/Icon.astro'
+import Monograma from '../../components/Monograma.astro'
+import Riesgo from '../../components/Riesgo.astro'
+import { entidades, rutaBrecha, rutaEntidad } from '../../lib/registro'
+import { enClave, fecha, plural } from '../../lib/textos'
+
+export function getStaticPaths() {
+  return entidades.map((entidad) => ({ params: { id: entidad.id }, props: { entidad } }))
+}
+const { entidad } = Astro.props
+const { id, nombre, sector, publica, casos } = entidad
+const ultima = casos[0]
+const primera = casos.at(-1)!
+const revision = casos.reduce((u, c) => (c.revision > u ? c.revision : u), '')
+const delSector = entidades.filter((e) => e.sector === sector && e.id !== id).slice(0, 5)
+const resumen = casos.length === 1
+  ? `Tenemos documentada una brecha de ${nombre}, conocida el ${fecha(ultima.fecha)}.`
+  : `Tenemos documentadas ${plural(casos.length, 'brecha', 'brechas')} de ${nombre}, conocidas entre el ${fecha(primera.fecha)} y el ${fecha(ultima.fecha)}.`
+---
+
+<Layout
+  title={`${nombre}: brechas de seguridad`}
+  description={`${resumen} Qué datos se expusieron, qué respondió la entidad y fuentes públicas.`}
+  {revision}
+>
+  <article>
+    <a class="back" href="/entidades/"><Icon name="back" />Todas las entidades</a>
+    <div class="meta">
+      <Monograma {nombre} grande />
+      <a class="sector" href={`/brechas/?sector=${enClave(sector)}`}>{sector}</a>
+      {publica && <span class="etiqueta publica">{publica === 'empresa' ? 'Empresa pública' : 'Organismo público'}</span>}
+      <button type="button" class="enlace-ayuda" popovertarget="ayuda-riesgo">Qué significa el riesgo</button>
+    </div>
+    <h1>{nombre}: brechas de seguridad</h1>
+    <p>{resumen}</p>
+    {casos.map((c) => (
+      <a class="case" href={rutaBrecha(c)}>
+        <div class="meta">
+          <span>Se conoció el <time datetime={c.fecha}>{fecha(c.fecha)}</time></span>
+          <span><span class="sr">Riesgo </span><Riesgo nivel={c.riesgo} /></span>
+          <Estado estado={c.estado} />
+        </div>
+        <h2>{c.titulo}</h2>
+        <p>{c.resumen}</p>
+        <p>{c.respuesta}</p>
+        <span class="action">Ver ficha y fuentes <Icon name="arrow" /></span>
+      </a>
+    ))}
+    <a class="history" href="/mis-entidades/">¿Usas {nombre}? Márcala en Mis entidades <Icon name="arrow" /></a>
+    {delSector.length > 0 && (
+      <section aria-labelledby="sector">
+        <h2 id="sector">Otras entidades del sector {sector}</h2>
+        <ul>
+          {delSector.map((e) => (
+            <li><a href={rutaEntidad(e.id)}>{e.nombre}</a>: {plural(e.casos.length, 'brecha', 'brechas')}, {e.casos.length === 1 ? 'conocida' : 'la última conocida'} el {fecha(e.casos[0].fecha)}</li>
+          ))}
+        </ul>
+      </section>
+    )}
+    <p class="note">Este historial recoge los casos que hemos podido documentar y puede estar incompleto. Tener una o varias brechas no acredita por sí solo una infracción. ¿Hay un error? <a href="/avisar/#correcciones">Pide una corrección</a>.</p>
+  </article>
+  <AyudaRiesgo />
+</Layout>

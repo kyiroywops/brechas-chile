@@ -1,0 +1,43 @@
+{
+  "id": "emco",
+  "nombre": "Estado Mayor Conjunto",
+  "sector": "Administración",
+  "publica": "organismo",
+  "fecha": "2022-09-19",
+  "incidente": null,
+  "deteccion": null,
+  "estado": "denunciada",
+  "riesgo": "Medio",
+  "riesgoMotivo": "CIPER informó de datos personales de funcionarios, sin detallar las categorías.",
+  "titulo": "Difunden más de 400 mil correos del Estado Mayor Conjunto",
+  "resumen": "El Gobierno reconoció el hackeo; CIPER informó que los correos incluían datos personales de funcionarios.",
+  "hechos": "El 19 de septiembre de 2022 se difundieron más de 400 mil correos de 162 cuentas del Estado Mayor Conjunto, fechados entre 2012 y mayo de 2022. Un grupo llamado Guacamaya se atribuyó la acción. CIPER, que revisó el material, señaló que contenía datos personales de funcionarios y que los metadatos situaban la extracción entre el 7 y el 16 de mayo de ese año.",
+  "datos": "correos electrónicos y adjuntos; datos personales de funcionarios sin categorías detalladas",
+  "expuestos": [
+    "correo",
+    "laborales",
+    "mensajes"
+  ],
+  "respuesta": "El Gobierno anunció un sumario y entregó antecedentes a la justicia militar. El Consejo para la Transparencia dio 10 días hábiles para informar si hubo datos personales afectados y de cuántas personas.",
+  "consejo": "Si intercambiaste correos con la institución, desconfía de mensajes que retomen conversaciones antiguas. No busques ni redistribuyas el material.",
+  "vinculoChile": "Organismo de la Defensa de Chile y sus funcionarios.",
+  "porConfirmar": "La declaración oficial reconoció el incidente en los correos, pero no se refirió a datos personales. No constan la respuesta al Consejo para la Transparencia, qué datos personales se expusieron ni de cuántas personas.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "CIPER · Hackeo masivo al Estado Mayor Conjunto expuso miles de documentos de áreas sensibles de la defensa",
+      "url": "https://www.ciperchile.cl/2022/09/22/hackeo-masivo-al-estado-mayor-conjunto-expuso-miles-de-documentos-de-areas-sensibles-de-la-defensa/",
+      "respalda": "Cantidad de correos y cuentas, fechas, datos personales de funcionarios y reacción del Gobierno."
+    },
+    {
+      "titulo": "BioBioChile · CPLT da 10 días al Estado Mayor Conjunto para entregar antecedentes por hackeo",
+      "url": "https://www.biobiochile.cl/noticias/nacional/chile/2022/09/28/cplt-da-10-dias-al-estado-mayor-conjunto-para-entregar-antecedentes-por-hackeo.shtml",
+      "respalda": "Oficio del Consejo para la Transparencia y advertencia sobre posible afectación de datos personales."
+    },
+    {
+      "titulo": "Consejo para la Transparencia · Oficio E18745 al Estado Mayor Conjunto",
+      "url": "https://www.consejotransparencia.cl/wp-content/uploads/2022/09/Oficio-EMCO_E18745.pdf",
+      "respalda": "Contenido de la declaración del Ministerio de Defensa, que no menciona datos personales, y antecedentes solicitados."
+    }
+  ]
+}

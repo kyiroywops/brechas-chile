@@ -1,0 +1,46 @@
+{
+  "id": "redbanc",
+  "nombre": "Redbanc",
+  "sector": "Pagos",
+  "publica": null,
+  "fecha": "2019-06-11",
+  "incidente": null,
+  "deteccion": null,
+  "estado": "confirmada",
+  "riesgo": "Muy alto",
+  "riesgoMotivo": "Información de tarjetas con operaciones fraudulentas ya registradas.",
+  "titulo": "Redbanc confirma extracción de información de tarjetas de 13 instituciones",
+  "resumen": "El reporte inicial fue de 41.593 tarjetas; un segundo análisis identificó 258.304 adicionales.",
+  "hechos": "Redbanc informó en junio de 2019 que, a raíz de una investigación policial, detectó la extracción no autorizada de información parcial de tarjetas. El incidente se reportó el 7 de junio a la Comisión para el Mercado Financiero, que cifró el reporte inicial en 41.593 tarjetas de crédito y débito de 13 instituciones. A fines de julio se sumaron 258.304 tarjetas identificadas en archivos incautados.",
+  "datos": "información parcial de tarjetas de crédito y débito; según la empresa, sin el número secreto (PIN)",
+  "expuestos": [
+    "tarjeta"
+  ],
+  "respuesta": "Los emisores bloquearon preventivamente las tarjetas del reporte inicial y contactaron a los clientes. Redbanc anunció una querella y, a fines de julio, informó de 350 operaciones fraudulentas por 85 millones de pesos en total.",
+  "consejo": "Revisa los movimientos de tus tarjetas y activa las alertas de compra. Si ves un cargo que no reconoces, bloquea la tarjeta y avisa al emisor.",
+  "vinculoChile": "Red de cajeros y pagos que opera en Chile; tarjetas emitidas por instituciones del mercado chileno.",
+  "porConfirmar": "No consta cuándo ocurrió la extracción ni qué datos de cada tarjeta se obtuvieron. Las cifras cuentan tarjetas, no personas.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "CMF · CMF comunica sobre incidente de filtración de información de tarjetas",
+      "url": "https://www.cmfchile.cl/portal/prensa/615/w3-article-26915.html",
+      "respalda": "41.593 tarjetas, 13 instituciones, bloqueo preventivo y aviso a clientes."
+    },
+    {
+      "titulo": "Cooperativa · Redbanc confirmó filtración de datos de 41 mil tarjetas de crédito y débito",
+      "url": "https://www.cooperativa.cl/noticias/site/artic/20190611/pags-amp/20190611191009.html",
+      "respalda": "Comunicado de Redbanc, detección por investigación policial y anuncio de querella."
+    },
+    {
+      "titulo": "CMF · CMF actualiza información sobre incidente de filtración de tarjetas",
+      "url": "https://www.cmfchile.cl/cmf/prensa/Comunicados/27186:CMF-actualiza-informacion-sobre-incidente-de-filtracion-de-tarjetas",
+      "respalda": "Reporte del 7 de junio, 258.304 tarjetas adicionales en archivos incautados y PIN no comprometido."
+    },
+    {
+      "titulo": "El Dínamo · Redbanc aumentó cifra por robo de información a 300 mil tarjetas de crédito y débito",
+      "url": "https://www.eldinamo.cl/pais/2019/07/31/redbanc-tarjetas-clientes-investigacion/",
+      "respalda": "350 operaciones fraudulentas por 85 millones de pesos, según Redbanc."
+    }
+  ]
+}

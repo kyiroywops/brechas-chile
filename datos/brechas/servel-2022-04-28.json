@@ -1,0 +1,48 @@
+{
+  "id": "servel",
+  "nombre": "Servicio Electoral de Chile (Servel)",
+  "sector": "Administración",
+  "publica": "organismo",
+  "fecha": "2022-04-28",
+  "incidente": "2022-04-27",
+  "deteccion": "2022-04-28",
+  "estado": "confirmada",
+  "riesgo": "Alto",
+  "riesgoMotivo": "Une el RUT con militancia política, pertenencia a pueblos originarios y participación electoral.",
+  "titulo": "El Servel publicó por error datos reservados de 14,9 millones de electores",
+  "resumen": "Un archivo descargable incluía RUT, militancia, pueblo originario y si cada persona votó en 2021.",
+  "hechos": "Entre el 27 y el 28 de abril de 2022, un archivo con el padrón de las elecciones municipales de mayo de 2021 estuvo disponible para descarga en el sitio del Servel. CIPER constató que contenía 14.900.191 registros. El organismo explicó que lo subió para responder una solicitud de transparencia y que incluyó por error el RUT, cuando la información debía ser anónima.",
+  "datos": "RUT, edad, sexo, comuna, militancia política, pueblo originario, participación en la elección",
+  "expuestos": [
+    "rut",
+    "sensibles",
+    "otros"
+  ],
+  "respuesta": "El Servel retiró el archivo, reconoció una grave vulneración de la reserva de los datos, ordenó un sumario y entregó los antecedentes al Ministerio Público. Aclaró que no contenía por quién votó cada persona. Informó 116 ingresos al sitio del enlace; el Consejo para la Transparencia lo ofició y luego calificó las medidas como satisfactorias.",
+  "consejo": "Desconfía de mensajes que mencionen tu militancia o si votaste. No descargues ni compartas copias del archivo.",
+  "vinculoChile": "Personas habilitadas para votar en las elecciones municipales chilenas de 2021.",
+  "porConfirmar": "No consta cuántas copias del archivo se descargaron ni si siguen circulando. El total varía en dos registros según la fuente (14.900.189 y 14.900.191). El Servel sostuvo después que no fue una filtración, sino la publicación de un documento.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "CIPER · Servel difunde datos sensibles de electores habilitados para las municipales 2021",
+      "url": "https://www.ciperchile.cl/2022/04/28/servel-difunde-datos-sensibles-de-electores-habilitados-para-las-municipales-2021-como-militancia-domicilio-genero-y-si-voto-o-no/",
+      "respalda": "Cifra de registros, categorías de datos y disponibilidad en el sitio."
+    },
+    {
+      "titulo": "El Dínamo · La explicación del Servel por filtración de datos privados de cerca de 15 millones de personas",
+      "url": "https://www.eldinamo.cl/pais/2022/04/28/la-explicacion-del-servel-por-filtracion-de-datos-privados-de-cerca-de-15-millones-de-personas/",
+      "respalda": "Declaración pública del Servel, causa e investigación ordenada."
+    },
+    {
+      "titulo": "Consejo para la Transparencia · Oficio al Servicio Electoral por la filtración de abril de 2022",
+      "url": "https://www.consejotransparencia.cl/wp-content/uploads/estudios/2022/05/SERVEL.pdf",
+      "respalda": "Publicación el 27 de abril y retiro el 28, categorías de datos, 14.900.189 electores y antecedentes solicitados."
+    },
+    {
+      "titulo": "El Desconcierto · Servel esclarece dudas y responde al CPLT",
+      "url": "https://eldesconcierto.cl/2022/05/27/servel-esclarece-dudas-y-responde-al-cplt-por-miles-de-datos-filtrados-en-abril/amp",
+      "respalda": "116 ingresos, sumario, antecedentes al Ministerio Público, postura del Servel y evaluación del Consejo."
+    }
+  ]
+}

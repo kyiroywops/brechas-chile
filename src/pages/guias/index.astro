@@ -1,88 +1,48 @@
 ---
-import { brechas } from 'virtual:registro-estatico'
 import Layout from '../../components/Layout.astro'
 import '../../styles/articulo.css'
 import '../../styles/ayuda.css'
 import Externo from '../../components/Externo.astro'
 import Icon from '../../components/Icon.astro'
-import Pregunta from '../../components/Pregunta.astro'
-import { datos, datosConGuia, nombreDato } from '../../data/guias'
-import { idioma } from '../../data/idioma'
+import { casosDe, consultaGuias, guias, rutaGuia } from '../../lib/guias'
+import { brechas } from '../../lib/registro'
+import { fecha, plural } from '../../lib/textos'
 
-const { ca, t, enlace } = idioma(Astro.url)
-export const prerender = true
-
-const casos = (dato: (typeof datos)[number]) => brechas.filter((b) => b.expuestos.includes(dato)).length
+const recuento = (n: number) => (n ? `Aparece en ${plural(n, 'ficha', 'fichas')} del registro` : 'Todavía no aparece en ninguna ficha del registro')
+const derechos = 'https://www.consejotransparencia.cl/wp-content/uploads/estudios/2020/12/Res.-Ex.-304-de-30.-11.2020.-CPLT-Recomendaciones-PDP-Diario-Oficial-7.12.2020.pdf'
 ---
 
 <Layout
-  title={t('Qué hacer si se han filtrado tus datos', 'Què pots fer si s’han filtrat les teves dades')}
-  description={t(
-    'Guías cortas según el dato que se ha filtrado: DNI, IBAN, tarjeta, contraseña, teléfono o salud. Qué hacer hoy, qué vigilar y cómo preguntar a la empresa.',
-    'Guies breus segons la dada filtrada. DNI, IBAN, targeta, contrasenya, telèfon o salut. Què pots fer avui, què cal vigilar i com preguntar a l’empresa.',
-  )}
-  items={datos.map((d) => datosConGuia[d].ruta)}
+  title="Qué hacer si se expusieron tus datos"
+  description="Guías prácticas para Chile según el dato expuesto: RUT y cédula, tarjeta, cuenta bancaria, contraseña y ClaveÚnica, teléfono y correo, o salud."
+  revision={consultaGuias}
 >
   <article>
-    <a class="back" href={enlace('/')}>
-      <Icon name="back" />
-      {t('Portada', 'Inici')}
-    </a>
-    <h1>{t('Qué hacer si se han filtrado tus datos', 'Què pots fer si s’han filtrat les teves dades')}</h1>
-    <p>
-      {t(
-        'Depende de qué haya salido. Elige el dato y sigue los pasos por orden: los primeros son los más urgentes.',
-        'Depèn de què s’hagi filtrat. Tria la dada i segueix els passos per ordre. Els primers són els més urgents.',
-      )}
-    </p>
+    <a class="back" href="/"><Icon name="back" />Portada</a>
+    <h1>Qué hacer si se expusieron tus datos</h1>
+    <p>Depende de qué dato sea. Elige el tuyo y sigue los pasos en orden: los primeros son los más urgentes. Si se expuso más de uno, empieza por la contraseña y la tarjeta.</p>
     <ul class="lista-guias">
-      {datos.map((d) => (
+      {guias.map((guia) => (
         <li>
-          <a href={enlace(datosConGuia[d].ruta)}>
-            <strong>{nombreDato(d, ca)}</strong>
-            <span>
-              {t('Aparece en', 'Apareix en')} {casos(d)} {casos(d) === 1 ? t('brecha','bretxa') : t('brechas','bretxes')} {t('del registro','del registre')}
-            </span>
+          <a href={rutaGuia(guia)}>
+            <strong>{guia.nombre}</strong>
+            <span>{recuento(casosDe(guia, brechas).length)}</span>
             <Icon name="arrow" />
           </a>
         </li>
       ))}
     </ul>
-    <h2>{t('En cualquier caso', 'En qualsevol cas')}</h2>
+    <h2>En cualquier caso</h2>
     <ul>
-      <li>
-        <strong>{t('Comprueba el aviso.', 'Comprova l’avís.')}</strong> {t(
-          'Los estafadores también envían correos falsos sobre brechas reales. No pulses sus enlaces: entra tú en la web de la empresa o búscala en',
-          'Els estafadors també envien correus falsos sobre bretxes reals. No premis els enllaços. Entra directament al web de l’empresa o busca-la',
-        )}{' '}
-        <a href={enlace('/brechas/')}>{t('el registro','al registre')}</a>.
-      </li>
-      <li>
-        <strong>{t('Guárdalo.', 'Desa’l.')}</strong> {t(
-          'Sirve como prueba si alguien usa tus datos más adelante.',
-          'Et servirà de prova si algú fa servir les teves dades més endavant.',
-        )}
-      </li>
-      <li>
-        <strong>{t('No te fíes de las prisas.', 'No et refiïs de les presses.')}</strong> {t(
-          'Los datos filtrados se siguen usando meses o años después, así que las llamadas y los mensajes falsos pueden llegar más tarde.',
-          'Les dades filtrades es continuen fent servir mesos o anys després. Les trucades i els missatges falsos poden arribar més endavant.',
-        )}
-      </li>
-      <li>
-        <strong>{t('Pide ayuda.', 'Demana ajuda.')}</strong> {t('Llama al', 'Truca al')} <a href="tel:017">017</a>, la{' '}
-        <Externo href="https://www.incibe.es/linea-de-ayuda-en-ciberseguridad">
-          {t('línea gratuita de INCIBE', 'línia gratuïta de l’INCIBE')}
-        </Externo>.
-      </li>
+      <li><strong>Comprueba el aviso.</strong> También circulan mensajes falsos sobre filtraciones reales. No abras sus enlaces: entra tú al sitio de la entidad o búscala en <a href="/brechas/">el registro</a>.</li>
+      <li><strong>Guárdalo.</strong> El correo o la carta, con su fecha, ayuda a explicar lo ocurrido si alguien usa tus datos más adelante.</li>
+      <li><strong>Pregunta a la entidad.</strong> Pide por escrito qué datos tuyos tiene y cuáles se expusieron. Pedir acceso a tus datos es un derecho gratuito de la Ley 19.628, <Externo href={derechos}>según explica el Consejo para la Transparencia</Externo>.</li>
+      <li><strong>No cedas a la prisa.</strong> Que alguien sepa tu nombre y tu RUT no prueba quién es. Corta y llama tú al número oficial.</li>
+      <li><strong>No busques la filtración.</strong> Descargarla expone a otras personas y puede dañar tu equipo.</li>
+      <li><strong>Reporta los mensajes fraudulentos.</strong> Puedes llamar al <a href="tel:1510">1510</a> de la Agencia Nacional de Ciberseguridad o usar el <Externo href="https://csirt.gob.cl/reportar/">formulario del CSIRT Nacional</Externo>, sin identificarte.</li>
+      <li><strong>Denuncia si hubo un delito.</strong> Acude a Carabineros o la PDI. La Fiscalía también recibe algunas denuncias <Externo href="https://agenda.minpublico.cl/denuncia/">por internet</Externo>, con ClaveÚnica.</li>
     </ul>
-    <Pregunta />
-    <a class="history" href={enlace('/mis-empresas/')}>
-      {t(
-        'Mira las brechas de las empresas de las que eres cliente',
-        'Mira les bretxes de les empreses de les quals ets client',
-      )} <Icon name="arrow" />
-    </a>
+    <a class="history" href="/mis-entidades/">Revisa las brechas de las entidades que usas <Icon name="arrow" /></a>
+    <p class="note">Fuentes consultadas el <time datetime={consultaGuias}>{fecha(consultaGuias)}</time>. Cada guía cita las suyas. Es información general, no asesoría legal.</p>
   </article>
 </Layout>
-<script src="../../ficha.ts"></script>

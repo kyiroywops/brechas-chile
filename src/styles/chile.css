@@ -1,0 +1,134 @@
+/* Lo propio de Brechas Chile, sobre los estilos de brechas.es. */
+.huella,
+.trazo-azul {
+  --amarillo: light-dark(#1f4fb5, #7da2ff);
+}
+.monograma {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--pista);
+  color: var(--gris);
+  font: 650 11px/1 var(--sans);
+  letter-spacing: 0;
+}
+.monograma.grande {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+.estado {
+  display: inline-block;
+  width: fit-content;
+  padding: 2px 8px;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: 5px;
+  color: var(--gris);
+  font: 600 12px/1.45 var(--sans);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.estado.denunciada {
+  border-style: dashed;
+}
+.aviso-provisional {
+  padding: 16px 20px;
+  border: 1px dashed var(--borde-fuerte);
+  border-radius: 8px;
+  font: 400 15px/1.55 var(--sans);
+}
+.saber {
+  padding-left: 20px;
+  border-left: 3px solid var(--borde-fuerte);
+}
+.respalda {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+.sin-resultados {
+  padding: 48px 8px;
+  color: var(--muted);
+}
+.row[hidden] {
+  display: none !important;
+}
+.row.grid::after {
+  flex: none;
+}
+/* Buscador del registro: una fila con la búsqueda y los desplegables. */
+.registro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 20px;
+  padding: 12px 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+.registro .search {
+  flex: 1 1 260px;
+}
+.registro .search input {
+  width: 100%;
+}
+.registro .search label svg {
+  flex: none;
+}
+.registro .reset {
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.recuento {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.listado h1 {
+  margin-bottom: 20px;
+  font-size: clamp(38px, 5vw, 55px);
+}
+article .lista-etiquetas {
+  padding: 0;
+  margin: 16px 0 0;
+  list-style: none;
+}
+article .lista-etiquetas li {
+  margin: 0;
+}
+.registro .selects label {
+  display: flex;
+  align-items: center;
+}
+.registro .selects select {
+  width: 100%;
+  min-width: 172px;
+}
+@media (max-width: 940px) {
+  .registro .selects {
+    width: 100%;
+  }
+  .registro .selects select {
+    min-width: 0;
+  }
+}
+@media (max-width: 760px) {
+  /* En móvil cada fila se explica sola: la cabecera de columnas sobra. */
+  #brechas .grid.head {
+    display: none;
+  }
+}
+.columnas.anuales {
+  cursor: auto;
+}
+.todas[hidden],
+.row[hidden] {
+  display: none;
+}
+.graves + section .registro {
+  margin-bottom: 20px;
+}

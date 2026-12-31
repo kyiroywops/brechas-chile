@@ -1,0 +1,35 @@
+name: Corregir una ficha
+description: Un error, un dato desactualizado o una fuente que ya no funciona
+title: '[Corrección] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Este formulario es público.** No pegues RUT, nombres de víctimas, correos, teléfonos, contraseñas, capturas ni muestras de una filtración, y tampoco enlaces a ellas.
+  - type: input
+    id: ficha
+    attributes:
+      label: Ficha o página
+      description: Su dirección o el nombre de la entidad y la fecha.
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Qué dice ahora y qué debería decir
+    validations:
+      required: true
+  - type: textarea
+    id: fuente
+    attributes:
+      label: Fuente pública que lo respalda
+      description: Si es una errata o un enlace roto, escribe «no aplica».
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacidad
+    attributes:
+      label: Antes de enviar
+      options:
+        - label: No incluí datos personales, muestras ni enlaces a filtraciones.
+          required: true

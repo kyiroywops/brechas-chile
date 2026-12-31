@@ -1,0 +1,12 @@
+---
+// Iniciales en lugar de logotipos: no usamos marcas de terceros.
+interface Props {
+  nombre: string
+  grande?: boolean
+}
+const { nombre, grande } = Astro.props
+const palabras = nombre.split(/[\s/-]+/).filter((p) => /^[\p{Lu}\d]/u.test(p))
+const letras = (palabras.length > 1 ? palabras[0][0] + palabras[1][0] : nombre.slice(0, 2)).toUpperCase()
+---
+
+<span class:list={['monograma', { grande }]} aria-hidden="true">{letras}</span>

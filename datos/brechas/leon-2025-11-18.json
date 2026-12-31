@@ -1,0 +1,46 @@
+{
+  "id": "leon",
+  "nombre": "León Servicio Automotriz",
+  "sector": "Servicios",
+  "publica": null,
+  "fecha": "2025-11-18",
+  "incidente": null,
+  "deteccion": null,
+  "estado": "denunciada",
+  "riesgo": "Alto",
+  "riesgoMotivo": "El RUT, la dirección y el teléfono combinados facilitarían fraudes y suplantación, si se confirma el alcance denunciado.",
+  "titulo": "Denuncian exposición de datos de clientes de León Servicio Automotriz",
+  "resumen": "Odecu denunció unos 392 mil registros expuestos; la empresa niega una filtración masiva.",
+  "hechos": "El Sernac abrió un procedimiento voluntario colectivo con León Corp SpA tras una denuncia de la organización de consumidores Odecu. Según esos antecedentes, cerca de 392 mil registros habrían sido expuestos y la ANCI habría detectado la filtración el 8 de julio de 2025. La empresa negó una filtración masiva y reconoció solo un incidente acotado a un cliente.",
+  "datos": "nombre completo, dirección, correo electrónico, teléfono, RUT, antecedentes de servicios automotrices (según la denuncia)",
+  "expuestos": [
+    "rut",
+    "nombre",
+    "correo",
+    "telefono",
+    "direccion",
+    "compras"
+  ],
+  "respuesta": "La empresa respondió al Sernac que los hechos denunciados no corresponden a la realidad. El Sernac ofició a la empresa y a la ANCI y abrió el procedimiento para buscar reparación y mejoras. Lo cerró sin acuerdo el 1 de junio de 2026 y en noviembre rechazó el recurso de la empresa contra ese cierre.",
+  "consejo": "Desconfía de mensajes que mencionen tu vehículo o una mantención para pedir pagos o datos. Verifica con la empresa por un canal que busques tú.",
+  "vinculoChile": "Empresa chilena; la denuncia alude a consumidores en Chile e incluye RUT.",
+  "porConfirmar": "El alcance está en disputa: la cifra y la detección por la ANCI provienen de la denuncia de Odecu, y la empresa niega una filtración masiva. No se encontró un pronunciamiento público de la ANCI ni consta cuándo habría ocurrido.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "SERNAC · SERNAC inicia procedimiento compensatorio con empresa automotriz por filtración de datos personales",
+      "url": "https://www.sernac.cl/portal/604/w3-article-87727.html",
+      "respalda": "Denuncia de Odecu, cifra, categorías, fecha de detección atribuida a la ANCI y respuesta de la empresa."
+    },
+    {
+      "titulo": "CNN Chile · Datos de 392 mil personas en la deep web: Sernac inicia procedimiento compensatorio",
+      "url": "https://www.cnnchile.com/pais/datos-de-392-mil-personas-en-la-deep-web-sernac-inicia-procedimiento-compensatorio-con-empresa-automotriz-por-filtracion-masiva/",
+      "respalda": "Mismos hechos y negativa de la empresa."
+    },
+    {
+      "titulo": "SERNAC · Ficha del PVC con León Corp SpA",
+      "url": "https://sernac.cl/portal/609/w3-article-87726.html",
+      "respalda": "Cifra aproximada de 392.000 consumidores, estado del procedimiento y resoluciones de término y de rechazo del recurso."
+    }
+  ]
+}

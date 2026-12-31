@@ -1,37 +1,26 @@
 ---
-import { etiquetaAepd } from '../data/aepd-ca'
-import Bandera from './Bandera.astro'
-import { numero, porcentaje } from '../data/aepd-formato'
-import { idioma } from '../data/idioma'
+import type { Recuento } from '../lib/estadisticas'
+import { numero, plural } from '../lib/textos'
 
-const { ca } = idioma(Astro.url)
 interface Props {
-  datos: [string, number][]
-  total: number
-  maximo?: number
-  clase?: (nombre: string, i: number) => string | false
-  banderas?: boolean
+  datos: Recuento[]
+  /** Enlace de cada barra. Las que valen cero no enlazan. */
+  enlace?: (dato: Recuento) => string
+  clase?: (dato: Recuento, i: number) => string | false
+  unidad?: [string, string]
 }
-const {
-  datos,
-  total,
-  clase,
-  banderas,
-  maximo = Math.max(...datos.map(([, valor]) => valor)),
-} = Astro.props
-const minimo = Number((maximo * 0.012).toFixed(2))
+const { datos, enlace, clase, unidad = ['brecha', 'brechas'] } = Astro.props
+// Con muy pocas fichas, un tope mínimo evita que un solo caso llene toda la barra.
+const maximo = Math.max(5, ...datos.map((d) => d.valor))
 ---
 
-<ul class="barras">
-  {datos.map(([nombre, valor], i) => (
-    <li class:list={[clase?.(nombre, i)]}>
-      <span>
-        {banderas && <Bandera pais={nombre} />}
-        {etiquetaAepd(nombre, ca)}
-      </span>
-      <progress aria-hidden="true" max={maximo} value={valor > 0 ? Math.max(valor, minimo) : 0}></progress>
-      <b>{numero(valor)}</b>
-      <small>{porcentaje(valor, total)}</small>
+{/* El nombre y la cifra ya dicen lo mismo que la barra, que queda oculta a los lectores de pantalla. */}
+<ul class="barras recuentos" role="list">
+  {datos.map((d, i) => (
+    <li class:list={[clase?.(d, i)]}>
+      <span>{enlace && d.valor > 0 ? <a href={enlace(d)}>{d.nombre}</a> : d.nombre}</span>
+      <progress aria-hidden="true" max={maximo} value={d.valor}></progress>
+      <b><span aria-hidden="true">{numero(d.valor)}</span><span class="sr">{plural(d.valor, unidad[0], unidad[1])}</span></b>
     </li>
   ))}
 </ul>

@@ -1,0 +1,69 @@
+---
+import Layout from '../../components/Layout.astro'
+import '../../styles/articulo.css'
+import Externo from '../../components/Externo.astro'
+import { diccionario } from '../../lib/exportar'
+import { brechas, categorias, entidades, ultimaRevision } from '../../lib/registro'
+import { fecha, plural } from '../../lib/textos'
+import { sitio } from '../../sitio'
+
+const descargas = [
+  ['/datos/brechas.json', 'JSON', 'todos los campos, con el título de cada fuente y lo que respalda.'],
+  ['/datos/brechas.csv', 'CSV', 'una fila por ficha, para abrir en una hoja de cálculo.'],
+]
+---
+
+<Layout
+  title="Datos abiertos"
+  description="Descarga el registro completo en JSON o CSV, con la explicación de cada campo y las condiciones de uso."
+  revision={ultimaRevision}
+  schema={{
+    '@type': 'Dataset',
+    name: `Registro de ${sitio.nombre}`,
+    description: `${sitio.lema}. Fichas elaboradas con fuentes públicas, sin datos personales filtrados.`,
+    url: `${sitio.url}/datos/`,
+    inLanguage: 'es-CL',
+    ...(ultimaRevision && { dateModified: ultimaRevision }),
+    distribution: [
+      { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${sitio.url}/datos/brechas.json` },
+      { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${sitio.url}/datos/brechas.csv` },
+    ],
+  }}
+>
+  <article>
+    <h1>Datos abiertos</h1>
+    <p>Puedes descargar el registro completo: {plural(brechas.length, 'ficha', 'fichas')} de {plural(entidades.length, 'entidad', 'entidades')}{ultimaRevision && <>, con la última revisión del <time datetime={ultimaRevision}>{fecha(ultimaRevision)}</time></>}.</p>
+    <ul>
+      {descargas.map(([ruta, formato, texto]) => <li><a href={ruta} download>Descargar en {formato}</a>: {texto}</li>)}
+    </ul>
+    <p>Los archivos describen incidentes. No incluyen datos personales filtrados ni enlaces a filtraciones.</p>
+
+    <h2 id="antes">Antes de usarlos</h2>
+    <ul>
+      <li>El registro no está completo. Que una entidad no aparezca no significa que nunca haya tenido una brecha, y comparar cuántas fichas tiene cada una no mide su seguridad.</li>
+      <li>Distingue los casos confirmados de los denunciados. En estos últimos, las fuentes que citamos no muestran que la entidad o una autoridad los reconozcan.</li>
+      <li>El riesgo es una estimación nuestra. En los <a href="/criterios/">criterios</a> explicamos cómo trabajamos.</li>
+      <li>Las fichas se corrigen. Si publicas algo con estos datos, indica la fecha de revisión y consulta las fuentes originales.</li>
+    </ul>
+
+    <h2 id="condiciones">Condiciones de uso</h2>
+    <p class="aviso-provisional">La licencia de los datos está pendiente: la persona responsable del proyecto todavía no la decide. Hasta entonces, no des por concedido un permiso general para redistribuir las fichas.</p>
+    <p>El código de la web sí tiene licencia: es MIT, igual que el de <Externo href={sitio.original.codigo}>{sitio.original.nombre}</Externo>, del que parte. Esa licencia no cubre las noticias ni los documentos que citamos, que pertenecen a sus autores.</p>
+
+    <h2 id="campos">Qué significa cada campo</h2>
+    <p>Las fechas usan el formato AAAA-MM-DD. Donde decimos «vacío», el JSON lleva <code>null</code>.</p>
+    <ul>
+      {Object.entries(diccionario).map(([campo, texto]) => <li><code>{campo}</code>: {texto}</li>)}
+      <li><code>ficha</code>: Dirección de la ficha en esta web.</li>
+    </ul>
+
+    <h2 id="categorias">Categorías de datos expuestos</h2>
+    <ul>
+      {Object.entries(categorias).map(([clave, nombre]) => <li><code>{clave}</code>: {nombre}</li>)}
+    </ul>
+
+    <h2 id="csv">Detalles del CSV</h2>
+    <p>Usa comas como separador y codificación UTF-8. Si tu hoja de cálculo pone todo en una sola columna, importa el archivo e indica que el separador es la coma.</p>
+    <p>Si un texto empieza con un signo que una hoja de cálculo podría interpretar como fórmula, le anteponemos un apóstrofo. El JSON conserva el texto original.</p>
+  </article>
+</Layout>

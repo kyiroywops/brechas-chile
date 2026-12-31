@@ -1,0 +1,82 @@
+/* Estadísticas y entidades de Brechas Chile, sobre cifras.css, estadisticas.css y registro.css. */
+.cifras .aviso-provisional {
+  max-width: 660px;
+  margin-top: 26px;
+}
+/* Solo recuentos: sin la columna de porcentajes. */
+.barras.recuentos {
+  grid-template-columns: fit-content(52%) minmax(40px, 1fr) auto;
+}
+.recuentos b {
+  position: relative;
+  min-width: 2ch;
+}
+/* Los nombres sin enlace ocupan lo mismo, para que las filas midan igual. */
+.recuentos a,
+.recuentos li > span:not(:has(a)) {
+  display: inline-block;
+  padding-block: 6px;
+}
+.recuentos a {
+  text-decoration-color: var(--borde-fuerte);
+}
+.recuentos a:hover {
+  text-decoration-color: currentColor;
+}
+.barras .nivel3 progress {
+  --barra: #4f9160;
+}
+/* Sin porcentajes, la barra cabe junto al nombre en columnas más estrechas que las de cifras.css. */
+@container (min-width: 380px) {
+  .barras.recuentos li {
+    padding: 0;
+  }
+  .barras.recuentos progress {
+    grid-area: auto;
+  }
+}
+@container (max-width: 379px) {
+  .barras.recuentos {
+    grid-template-columns: 1fr auto;
+  }
+  .barras.recuentos li {
+    row-gap: 0;
+    padding: 0 0 10px;
+  }
+}
+.claves.tres {
+  grid-template-columns: repeat(3, 1fr);
+}
+@media (max-width: 760px) {
+  .claves.tres {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+/* Lista de entidades: el sector va bajo el nombre para que quepa en cualquier ancho. */
+#empresas .nombre small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+#empresas .row.grid {
+  position: relative;
+  padding-block: 14px;
+}
+.listado .entradilla-lista {
+  max-width: 620px;
+  margin-bottom: 20px;
+  color: var(--gris);
+  text-wrap: pretty;
+}
+.grafica.segunda {
+  margin-top: 44px;
+}
+.enlace-ayuda {
+  min-height: 24px;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -48,6 +48,10 @@ export const banderas: Record<string, Trazo[]> = {
       'M7 3h1v1H7zM9 3h1v1H9zM8 4h1v1H8zM10 4h1v1h-1zM7 5h1v1H7zM9 5h1v1H9zM8 6h1v1H8zM10 6h1v1h-1z',
     ],
   ],
+  España: [
+    ['#c60b1e', fondo],
+    ['#ffc400', 'M0 3h18v6H0z'],
+  ],
   Dinamarca: cruz('#c8102e', '#fff'),
   Ecuador: [
     ['#ffdd00', 'M0 0h18V7H0z'],

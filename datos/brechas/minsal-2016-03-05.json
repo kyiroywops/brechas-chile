@@ -1,0 +1,39 @@
+{
+  "id": "minsal",
+  "nombre": "Ministerio de Salud",
+  "sector": "Salud",
+  "publica": "organismo",
+  "fecha": "2016-03-05",
+  "incidente": null,
+  "deteccion": "2016-03-04",
+  "estado": "confirmada",
+  "riesgo": "Muy alto",
+  "riesgoMotivo": "Incluía información de salud asociada a personas identificadas.",
+  "titulo": "Carpetas compartidas de la red de salud dejaron accesibles datos de pacientes",
+  "resumen": "Archivos con nombre, RUT y datos de salud estaban accesibles sin restricción en la red interna del Minsal.",
+  "hechos": "CIPER comprobó que carpetas compartidas de la red del Ministerio de Salud podían abrirse sin restricciones por funcionarios del sistema y, según sus pruebas, también desde fuera mediante programas de acceso remoto. Entre los archivos había registros de entrega de anticoncepción de emergencia y de pacientes con VIH, cáncer y problemas de salud mental. Según el medio, llevaban al menos un año accesibles y podían entrar cerca de 100 mil personas; esa cifra no corresponde a pacientes afectados.",
+  "datos": "nombre, RUT, domicilio, atenciones y medicamentos entregados, diagnósticos y exámenes",
+  "expuestos": [
+    "nombre",
+    "rut",
+    "direccion",
+    "salud"
+  ],
+  "respuesta": "El ministerio reconoció que en las carpetas compartidas no se tomaron las medidas de seguridad exigidas, bloqueó los accesos y reforzó la supervisión. Aseguró que las fichas clínicas electrónicas estaban resguardadas. Según CIPER, abriría además una investigación sumaria.",
+  "consejo": "Desconfía de quien te contacte mencionando atenciones o diagnósticos y no entregues más datos. Confirma cualquier gestión con tu centro de salud por sus canales oficiales.",
+  "vinculoChile": "Red pública de salud chilena y sus pacientes.",
+  "porConfirmar": "No consta cuántos pacientes figuraban en los archivos ni si alguien los copió o usó. Fue una exposición por carpetas sin restricción de acceso; no se acreditó un ataque.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "Ministerio de Salud · MINSAL instruye medidas para proteger acceso a sistema de información",
+      "url": "https://www.minsal.cl/minsal-instruye-medidas-para-proteger-acceso-a-sistema-de-informacion/",
+      "respalda": "Reconocimiento de la situación, fecha en que tomó conocimiento (4 de marzo), bloqueo de carpetas y resguardo de las fichas clínicas."
+    },
+    {
+      "titulo": "CIPER · Grave falla en la red del Minsal dejó expuesta información confidencial de pacientes",
+      "url": "https://www.ciperchile.cl/2016/03/05/grave-falla-en-la-red-del-minsal-dejo-expuesta-informacion-confidencial-de-pacientes/",
+      "respalda": "Tipos de archivos y datos accesibles, alcance del acceso y pruebas realizadas."
+    }
+  ]
+}

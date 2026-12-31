@@ -1,0 +1,41 @@
+---
+import Layout from '../../components/Layout.astro'
+import '../../styles/registro.css'
+import '../../styles/estadisticas-chile.css'
+import Icon from '../../components/Icon.astro'
+import Monograma from '../../components/Monograma.astro'
+import { brechas, entidades, rutaEntidad, ultimaRevision } from '../../lib/registro'
+import { fecha, numero, plural } from '../../lib/textos'
+
+const tipo = { empresa: 'Empresa pública', organismo: 'Organismo público' }
+---
+
+<Layout
+  title="Entidades con brechas documentadas"
+  description={entidades.length ? `${plural(entidades.length, 'entidad', 'entidades')} con brechas de seguridad documentadas en Chile: sector, número de casos y fecha del más reciente.` : 'Entidades con brechas de seguridad documentadas en Chile, con su sector, número de casos y fecha del más reciente.'}
+  revision={ultimaRevision}
+>
+  <section class="listado" aria-labelledby="titulo">
+    <a class="back" href="/"><Icon name="back" />Portada</a>
+    <h1 id="titulo">Entidades</h1>
+    <p class="entradilla-lista">Empresas y organismos con alguna brecha en este registro, desde el caso más reciente. Entra en una para ver su historial.</p>
+    {entidades.length > 0 ? (
+      <>
+        <p class="recuento">{plural(entidades.length, 'entidad', 'entidades')} · {plural(brechas.length, 'brecha', 'brechas')}</p>
+        <div id="empresas">
+          <div class="grid head" aria-hidden="true"><span>Entidad y sector</span><span>Brechas</span><span>Última</span><span></span></div>
+          {entidades.map((e) => (
+            <a class="row grid" href={rutaEntidad(e.id)}>
+              <strong><Monograma nombre={e.nombre} /><span class="nombre">{e.nombre}<span class="sr">. </span><small>{e.sector}{e.publica && ` · ${tipo[e.publica]}`}</small></span></strong>
+              <span><span class="sr">. </span>{numero(e.casos.length)}<span class="sr">{e.casos.length === 1 ? ' brecha, del ' : ' brechas, la última del '}</span></span>
+              <time datetime={e.casos[0].fecha}>{fecha(e.casos[0].fecha, true)}</time>
+            </a>
+          ))}
+        </div>
+      </>
+    ) : (
+      <p class="sin-resultados">Todavía no hay fichas publicadas. Puedes <a href="/avisar/">avisar de una brecha</a> con una fuente pública.</p>
+    )}
+    <p class="note">Que una entidad no aparezca no significa que nunca haya tenido una brecha. Aparecer aquí tampoco acredita una infracción. <a href="/criterios/">Cómo verificamos los casos</a></p>
+  </section>
+</Layout>

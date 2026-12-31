@@ -1,0 +1,39 @@
+{
+  "id": "padron2019",
+  "nombre": "Base con datos del padrón electoral",
+  "sector": "Política",
+  "publica": null,
+  "fecha": "2019-08-01",
+  "incidente": null,
+  "deteccion": null,
+  "estado": "confirmada",
+  "riesgo": "Alto",
+  "riesgoMotivo": "Une RUT, nombre y domicilio, lo que puede facilitar suplantaciones y engaños personalizados.",
+  "titulo": "Una base con datos de 14,3 millones de personas en Chile quedó abierta en internet",
+  "resumen": "Incluía nombre, RUT y domicilio. El Servel validó los datos, pero negó ser dueño del servidor.",
+  "hechos": "Investigadores de WizCase hallaron un servidor sin protección, alojado en Estados Unidos, con registros de 14.308.151 personas. ZDNet comprobó la información con varias de ellas. El Servel confirmó que los datos eran auténticos y correspondían a 2017, pero negó que el servidor fuera suyo. No se identificó al responsable.",
+  "datos": "nombre, RUT, domicilio, género, edad",
+  "expuestos": [
+    "nombre",
+    "rut",
+    "direccion",
+    "otros"
+  ],
+  "respuesta": "El Servel dijo no dar acceso a sus datos críticos a contratistas externos y planteó que terceros habrían recopilado la información desde su sitio web.",
+  "consejo": "No aceptes el RUT o la dirección como prueba de que un contacto es legítimo. Verifica por un canal oficial antes de entregar datos o pagar.",
+  "vinculoChile": "Los registros corresponden a personas del padrón electoral chileno.",
+  "porConfirmar": "No se sabe quién reunió la base ni quién administraba el servidor, tampoco cuánto tiempo estuvo abierto o si alguien la copió. El Servel confirmó que los datos eran auténticos, pero no asumió la exposición; parte de ellos ya figuraba en el padrón público.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "ZDNET · Voter records for 80% of Chile's population left exposed online",
+      "url": "https://www.zdnet.com/article/voter-records-for-80-of-chiles-population-left-exposed-online/",
+      "respalda": "Cifra exacta, categorías de datos, verificación y declaraciones del Servel."
+    },
+    {
+      "titulo": "OhMyGeek! · Encuentran archivo con nombres, edades, RUT y otros datos de más de 14 millones de chilenos",
+      "url": "https://ohmygeek.net/2019/08/01/db-datos-chilenos-wizcase/",
+      "respalda": "Hallazgo de WizCase, categorías de datos, dueño desconocido y datos ya presentes en el padrón público."
+    }
+  ]
+}

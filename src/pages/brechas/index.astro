@@ -1,0 +1,25 @@
+---
+import Layout from '../../components/Layout.astro'
+import '../../styles/registro.css'
+import AyudaRiesgo from '../../components/AyudaRiesgo.astro'
+import Buscador from '../../components/Buscador.astro'
+import Icon from '../../components/Icon.astro'
+import NotaRegistro from '../../components/NotaRegistro.astro'
+import Tabla from '../../components/Tabla.astro'
+import { brechas, ultimaRevision } from '../../lib/registro'
+import { plural } from '../../lib/textos'
+---
+
+<Layout title="Brechas de seguridad en Chile" description={`Consulta ${plural(brechas.length, 'brecha documentada', 'brechas documentadas')} que expusieron datos personales en Chile, con filtros por año, riesgo, sector y tipo de dato.`} revision={ultimaRevision}>
+  <section class="listado" aria-labelledby="titulo">
+    <a class="back" href="/"><Icon name="back" />Portada</a>
+    <h1 id="titulo">Brechas de seguridad</h1>
+    <Buscador />
+    <p class="recuento" id="total" role="status">{plural(brechas.length, 'brecha', 'brechas')}</p>
+    <Tabla {brechas} />
+    <p class="sin-resultados" id="vacio" hidden>No hay fichas con esos criterios. Que una entidad no aparezca no significa que nunca haya tenido una brecha.</p>
+    <NotaRegistro />
+  </section>
+  <AyudaRiesgo />
+</Layout>
+<script src="../../scripts/registro.ts"></script>

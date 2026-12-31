@@ -1,0 +1,115 @@
+---
+import Layout from '../components/Layout.astro'
+import '../styles/cifras.css'
+import '../styles/registros.css'
+import '../styles/mis-entidades.css'
+import Estado from '../components/Estado.astro'
+import Externo from '../components/Externo.astro'
+import Icon from '../components/Icon.astro'
+import Monograma from '../components/Monograma.astro'
+import Riesgo from '../components/Riesgo.astro'
+import { combinaciones } from '../lib/cruce'
+import { brechas, categorias, entidades, rutaBrecha, ultimaRevision, type Categoria } from '../lib/registro'
+import { fecha, normalizar, plural } from '../lib/textos'
+
+const alfabetico = entidades.toSorted((a, b) => a.nombre.localeCompare(b.nombre, 'es'))
+const datosDe = (casos: typeof brechas) => [...new Set(casos.flatMap((c) => c.expuestos))].join(' ')
+const claves = Object.keys(categorias) as Categoria[]
+---
+
+<Layout
+  title="Mis entidades: qué datos tuyos se podrían cruzar"
+  description="Marca las entidades que usas y mira qué tipos de datos mencionan sus brechas y qué riesgos aparecen al juntarlos. Tu selección se queda en tu navegador."
+  revision={ultimaRevision}
+>
+  <div class="cifras registros mis-entidades">
+    <a class="back" href="/"><Icon name="back" />Portada</a>
+    <h1>Mis entidades</h1>
+    <p class="entradilla">Marca las entidades que usas o has usado y mira qué tipos de datos tuyos podrían haber quedado expuestos en conjunto.</p>
+    <p class="local">
+      <Icon name="risk" />
+      <span>
+        <strong>Esta página no comprueba si tus datos se filtraron.</strong> Solo cruza lo que dicen nuestras fichas. Nunca te pediremos el RUT, el correo ni ningún otro dato.
+      </span>
+    </p>
+    <p class="local">
+      <Icon name="candado" />
+      <span>
+        <strong>Tu selección se guarda solo en este navegador.</strong> No la recibimos ni podemos verla. Puedes borrarla cuando quieras.
+      </span>
+    </p>
+    <noscript>
+      <p class="aviso">Esta página necesita JavaScript, porque el cruce se hace en tu navegador y no en un servidor. Sin él, puedes buscar cada entidad en <a href="/entidades/">el listado de entidades</a> y revisar sus fichas.</p>
+    </noscript>
+    {entidades.length === 0 ? (
+      <p class="aviso">El registro todavía no tiene fichas publicadas.</p>
+    ) : (
+      <div id="mias" hidden>
+        <form id="elegir" autocomplete="off">
+          <label class="titulo-campo" for="filtro">Busca una entidad</label>
+          <input id="filtro" type="search" maxlength="100" placeholder="Escribe su nombre" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-describedby="encontradas" />
+          <p id="encontradas" class="aclaracion" role="status"></p>
+          <fieldset>
+            <legend>Marca las que usas</legend>
+            <ul class="opciones">
+              {alfabetico.map((e) => (
+                <li data-entidad={e.id} data-nombre={e.nombre} data-texto={normalizar(e.nombre)} data-datos={datosDe(e.casos)}>
+                  <label><input type="checkbox" value={e.id} /><Monograma nombre={e.nombre} /><span>{e.nombre}</span></label>
+                </li>
+              ))}
+            </ul>
+          </fieldset>
+        </form>
+        <div class="resumen">
+          <p id="resumen" role="status"></p>
+          <button id="borrar" class="enlace" type="button" hidden>Borrar mi selección</button>
+        </div>
+        <p id="sin-guardar" class="aviso-provisional" hidden>Tu navegador no permite guardar la selección, quizá porque estás en modo privado. Puedes usar la página igual, pero se perderá al cerrarla.</p>
+        <div id="resultado" hidden>
+          <section aria-labelledby="titulo-datos">
+            <h2 id="titulo-datos">Datos que podrían estar expuestos</h2>
+            <p class="aclaracion">Son los tipos de datos que mencionan las fichas de tus entidades. Que aparezcan aquí no significa que los tuyos estén entre ellos: pregúntaselo a la entidad. La Agencia Nacional de Ciberseguridad ofrece <Externo href="https://ciberlupa.anci.gob.cl/">Ciberlupa</Externo>, que busca por correo o RUN, pero solo en filtraciones que la agencia detectó desde mediados de 2025.</p>
+            <p id="sin-datos" class="aviso-provisional" hidden>Las fichas de estas entidades no detallan qué datos se expusieron. Eso no quiere decir que no haya ninguno.</p>
+            <ul class="datos-cruzados">
+              {claves.map((c) => <li data-dato={c} hidden><h3>{categorias[c]}</h3><p data-con></p></li>)}
+            </ul>
+          </section>
+          <section aria-labelledby="titulo-riesgos">
+            <h2 id="titulo-riesgos">Qué riesgos aparecen al cruzarlos</h2>
+            <p class="aclaracion">Son situaciones posibles si alguien reuniera esos datos sobre una misma persona. No sabemos si ha ocurrido.</p>
+            <p id="sin-riesgos" class="aviso-provisional" hidden>Con lo que dicen estas fichas no aparece ninguna de las combinaciones que revisamos. Aun así, desconfía de los mensajes inesperados.</p>
+            <ul class="cruces">
+              {combinaciones.map((c) => (
+                <li data-riesgo={c.id} hidden>
+                  <h3>{c.titulo}</h3>
+                  <p>{c.riesgo}</p>
+                  <p><strong>Qué hacer.</strong> {c.consejo}</p>
+                  <p class="origen" data-con></p>
+                </li>
+              ))}
+            </ul>
+            <p class="mas"><a href="/guias/">Revisa las guías según el dato expuesto</a></p>
+          </section>
+          <section aria-labelledby="titulo-fichas">
+            <h2 id="titulo-fichas">Fichas de tus entidades</h2>
+            <ol class="filas">
+              {brechas.map((b) => (
+                <li data-ficha={b.id} hidden>
+                  <Monograma nombre={b.nombre} />
+                  <div>
+                    <h3><a href={rutaBrecha(b)}>{b.nombre}: {b.titulo}</a></h3>
+                    <p class="matiz">{b.resumen}</p>
+                    <p class="pie"><Estado estado={b.estado} /> Se conoció el <time datetime={b.fecha}>{fecha(b.fecha, true)}</time></p>
+                  </div>
+                  <p class="valor"><span class="sr">Riesgo </span><Riesgo nivel={b.riesgo} /></p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </div>
+      </div>
+    )}
+    <p class="note">El registro reúne {plural(entidades.length, 'entidad', 'entidades')} y es parcial. Que una entidad no aparezca no significa que nunca haya tenido una brecha. Si falta un caso con fuente pública, <a href="/avisar/">mira cómo proponerlo</a>. Al abrir una ficha, tu navegador la pide como cualquier otra página web.</p>
+  </div>
+  <script src="../scripts/mis-entidades.ts"></script>
+</Layout>

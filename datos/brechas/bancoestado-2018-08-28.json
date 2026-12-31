@@ -1,0 +1,47 @@
+{
+  "id": "bancoestado",
+  "nombre": "BancoEstado",
+  "sector": "Banca",
+  "publica": "empresa",
+  "fecha": "2018-08-28",
+  "incidente": null,
+  "deteccion": null,
+  "estado": "confirmada",
+  "riesgo": "Alto",
+  "riesgoMotivo": "Une nombre, RUT y código de serie de la tarjeta de coordenadas; el banco descartó que implicara un riesgo.",
+  "titulo": "Publican datos de clientes de BancoEstado en dos filtraciones seguidas",
+  "resumen": "El banco confirmó la difusión de nombres, RUT y códigos de serie: unos 80 mil clientes y luego 170 mil.",
+  "hechos": "La noche del 28 de agosto de 2018 se difundió en Twitter una base con datos de unos 80 mil clientes de BancoEstado. Al día siguiente se publicó otro archivo, con datos de unas 170 mil personas según BioBioChile. El banco confirmó ambas filtraciones, con nombres, RUT y códigos de serie de tarjetas de coordenadas. La PDI detuvo a un sospechoso e indicó que habría aprovechado una vulnerabilidad de un sistema de información.",
+  "datos": "nombre, RUT, código de serie de la tarjeta de coordenadas",
+  "expuestos": [
+    "nombre",
+    "rut"
+  ],
+  "respuesta": "BancoEstado bloqueó las tarjetas de coordenadas de más de 80 mil clientes y anunció que los contactaría para reponerlas. Descartó un riesgo de seguridad y, tras la primera filtración, dijo no haber detectado operaciones sospechosas atribuibles a los datos.",
+  "consejo": "Nunca compartas claves ni coordenadas por teléfono, correo o mensajes, aunque quien llame conozca tu nombre y RUT. Contacta al banco por sus canales oficiales.",
+  "vinculoChile": "Banco estatal chileno y sus clientes.",
+  "porConfirmar": "No consta si las dos listas comparten clientes, por lo que las cifras no deberían sumarse como personas distintas. Tampoco consta desde cuándo se recopilaron los datos ni cómo terminó la causa judicial.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "BioBioChile · BancoEstado bloquea tarjetas de coordenadas de los 80 mil clientes afectados por filtración",
+      "url": "https://www.biobiochile.cl/noticias/nacional/chile/2018/08/29/bancoestado-bloquea-tarjetas-de-coordenadas-de-los-80-mil-clientes-afectados-por-filtracion.shtml",
+      "respalda": "Confirmación del banco, tipos de datos, bloqueo, reposición y ausencia de operaciones sospechosas."
+    },
+    {
+      "titulo": "Diario Financiero · BancoEstado es víctima de filtración de base de datos de clientes y Falabella Retail de sus trabajadores",
+      "url": "https://www.df.cl/empresas/banca-instituciones-financieras/nuevos-hackeos-bancoestado-es-victima-de-filtracion-de-base-de-datos-de",
+      "respalda": "Cifra de al menos 80 mil clientes, comunicado del banco y fecha."
+    },
+    {
+      "titulo": "BioBioChile · Nueva filtración afecta a BancoEstado: ahora serían datos de 170 mil tarjetas de coordenadas",
+      "url": "https://www.biobiochile.cl/noticias/nacional/chile/2018/08/29/nueva-filtracion-afecta-a-bancoestado-ahora-serian-datos-de-170-mil-tarjetas-de-coordenadas.shtml",
+      "respalda": "Segunda filtración, cifra de 170 mil y confirmación del banco."
+    },
+    {
+      "titulo": "BioBioChile · PDI detuvo a presunto autor de filtración de datos de clientes del BancoEstado",
+      "url": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2018/08/30/pdi-detuvo-a-presunto-autor-de-filtracion-de-datos-de-clientes-del-bancoestado.shtml",
+      "respalda": "Difusión en Twitter, detención, vulnerabilidad señalada por la PDI y bloqueo de más de 80 mil tarjetas."
+    }
+  ]
+}

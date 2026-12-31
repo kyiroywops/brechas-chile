@@ -1,23 +1,32 @@
 ---
 import '../styles/explorar.css'
-import type { Indice } from '../data/almacen'
-import { facetas } from '../data/consultas'
-import type { Vista } from '../data/filtros'
-import { idioma } from '../data/idioma'
+import { porAnio, porCategoria, porEstado, porRiesgo, porSector, type Recuento } from '../lib/estadisticas'
+import { brechas } from '../lib/registro'
+import { plural } from '../lib/textos'
 
-const { ca, t } = idioma(Astro.url)
-/** Enlaces a las listas de cada año, riesgo, sector y dato: los filtros son un formulario y Google no los sigue. */
-interface Props {
-  indice: Indice
-  vista: Vista
-  /** Resumen de la lista. El buscador lo reescribe al filtrar. */
-  resumen?: string
-}
-const { indice, vista, resumen } = Astro.props
+const grupos: [string, string, Recuento[]][] = [
+  ['Año', 'anio', porAnio(brechas).reverse()],
+  ['Riesgo', 'riesgo', porRiesgo(brechas)],
+  ['Estado', 'estado', porEstado(brechas)],
+  ['Sector', 'sector', porSector(brechas)],
+  ['Datos', 'dato', porCategoria(brechas)],
+]
 ---
 
 <section class="explorar" aria-labelledby="explorar">
-  <h2 id="explorar">{t('Explora el registro', 'Explora el registre')}</h2>
-  {resumen !== undefined && <p id="resumen-lista">{resumen}</p>}
-  <dl id="facetas" set:html={facetas(indice, vista, ca)} />
+  <h2 id="explorar">Explora el registro</h2>
+  <dl>
+    {grupos.map(([titulo, campo, datos]) => (
+      <div>
+        <dt>{titulo}</dt>
+        <dd>
+          <ul>
+            {datos.filter((d) => d.valor > 0).map((d) => (
+              <li><a href={`/brechas/?${campo}=${d.clave}`}>{d.nombre} <span aria-hidden="true">{d.valor}</span><span class="sr">, {plural(d.valor, 'brecha', 'brechas')}</span></a></li>
+            ))}
+          </ul>
+        </dd>
+      </div>
+    ))}
+  </dl>
 </section>

@@ -1,28 +1,22 @@
 ---
-import Logo from './Logo.astro'
-import type { BrechaEstatica } from 'virtual:registro-estatico'
-import { idioma } from '../data/idioma'
+import Estado from './Estado.astro'
+import Monograma from './Monograma.astro'
+import Riesgo from './Riesgo.astro'
+import { rutaBrecha, type Brecha } from '../lib/registro'
+import { categorias } from '../lib/tipos'
+import { enClave, fecha, normalizar } from '../lib/textos'
 
-const { enlace } = idioma(Astro.url)
-/** Un caso en las páginas de sanciones, plazos y proveedores. El dato destacado va en el hueco «valor». */
 interface Props {
-  brecha: Pick<BrechaEstatica, 'empresa' | 'nombre' | 'slug' | 'titulo'>
+  brecha: Brecha
+  oculta?: boolean
 }
-const { brecha: b } = Astro.props
+const { brecha: b, oculta = false } = Astro.props
+const texto = normalizar([b.nombre, b.titulo, b.resumen, b.datos, b.sector, ...b.expuestos.map((e) => categorias[e])].join(' '))
 ---
 
-<li>
-  <Logo id={b.empresa} size={32} loading="lazy" />
-  <div class="caso">
-    <h3>
-      <a href={enlace(`/brecha/${b.slug}/`)}>{b.nombre}</a>
-    </h3>
-    <p>{b.titulo}</p>
-    <slot />
-  </div>
-  {Astro.slots.has('valor') && (
-    <p class="valor">
-      <slot name="valor" />
-    </p>
-  )}
-</li>
+<a class="row grid" hidden={oculta} href={rutaBrecha(b)} data-anio={b.fecha.slice(0, 4)} data-riesgo={enClave(b.riesgo)} data-sector={enClave(b.sector)} data-dato={b.expuestos.join(' ')} data-estado={b.estado} data-texto={texto}>
+  <time datetime={b.fecha}>{fecha(b.fecha, true)}</time>
+  <strong><Monograma nombre={b.nombre} /><span class="nombre">{b.nombre} {b.estado === 'denunciada' && <Estado estado={b.estado} />}</span></strong>
+  <span class="data">{b.resumen}</span>
+  <Riesgo nivel={b.riesgo} />
+</a>

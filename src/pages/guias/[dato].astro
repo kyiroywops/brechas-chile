@@ -1,118 +1,78 @@
 ---
-import { brechas } from 'virtual:registro-estatico'
 import Layout from '../../components/Layout.astro'
 import '../../styles/articulo.css'
 import '../../styles/ayuda.css'
-import Enlazado from '../../components/Enlazado.astro'
 import Externo from '../../components/Externo.astro'
 import Icon from '../../components/Icon.astro'
-import Pregunta from '../../components/Pregunta.astro'
-import { datos, datosConGuia, nombreDato } from '../../data/guias'
-import { guiasCa } from '../../data/guias-ca'
-import { guias, revisionGuias } from '../../data/guias-textos'
-import { articleData, fecha } from '../../data/registro'
-import { idioma } from '../../data/idioma'
+import { casosDe, consultaGuias, guias, rutaGuia } from '../../lib/guias'
+import { brechas, rutaBrecha } from '../../lib/registro'
+import { fecha, plural } from '../../lib/textos'
 
-const { ca, t, enlace } = idioma(Astro.url)
-export const prerender = true
-
-export function getStaticPaths({ routePattern }: { routePattern: string }) {
-  const { enlace } = idioma({ pathname: routePattern })
-  return datos.map((dato) => ({
-    params: { dato: enlace(datosConGuia[dato].ruta).split('/').at(-2)! },
-    props: { dato },
-  }))
+export function getStaticPaths() {
+  return guias.map((guia) => ({ params: { dato: guia.clave }, props: { guia } }))
 }
-
-const { dato } = Astro.props
-const guia = (ca ? guiasCa : guias)[dato]
-const casos = brechas.filter((b) => b.expuestos.includes(dato))
+const { guia } = Astro.props
+const casos = casosDe(guia, brechas)
+const secciones = [
+  { titulo: 'Qué hacer hoy', pasos: guia.hoy, Lista: 'ol' as const },
+  { titulo: 'Qué vigilar después', pasos: guia.despues, Lista: 'ul' as const },
+  { titulo: guia.usados.titulo, pasos: guia.usados.pasos, Lista: 'ol' as const },
+  { titulo: 'Canales oficiales', pasos: guia.canales, Lista: 'ul' as const },
+]
+const propio = (url: string) => url.startsWith('/') || url.startsWith('tel:')
 ---
 
 <Layout
   title={guia.titulo}
   description={guia.descripcion}
-  modified={revisionGuias}
-  sources={guia.fuentes.map(([, url]) => url)}
+  revision={consultaGuias}
+  schema={{ '@type': 'Article', headline: guia.titulo, inLanguage: 'es-CL', dateModified: consultaGuias, citation: guia.fuentes.map((f) => f.url) }}
 >
   <article>
-    <a class="back" href={enlace('/guias/')}>
-      <Icon name="back" />
-      {t('Todas las guías', 'Totes les guies')}
-    </a>
+    <a class="back" href="/guias/"><Icon name="back" />Todas las guías</a>
     <h1>{guia.titulo}</h1>
-    {guia.entrada.map((texto) => (
-      <p>
-        <Enlazado {texto} />
-      </p>
+    {guia.entrada.map((texto) => <p>{texto}</p>)}
+    {secciones.map(({ titulo, pasos, Lista }, i) => (
+      <>
+        {i === 3 && (
+          <>
+            <h2>Qué no hacer</h2>
+            <ul>{guia.evitar.map((texto) => <li>{texto}</li>)}</ul>
+          </>
+        )}
+        <h2>{titulo}</h2>
+        <Lista class="pasos">
+          {pasos.map(({ titulo, texto, enlace }) => (
+            <li>
+              <h3>{titulo}</h3>
+              <p>{texto}</p>
+              {enlace && (
+                <p>
+                  {propio(enlace.url) ? <a href={enlace.url}>{enlace.texto}</a> : <Externo href={enlace.url}>{enlace.texto}</Externo>}
+                </p>
+              )}
+            </li>
+          ))}
+        </Lista>
+      </>
     ))}
-    <h2>{t('Qué hacer ahora', 'Què pots fer ara')}</h2>
-    <ol class="pasos">
-      {guia.ahora.map(([titulo, texto]) => (
-        <li>
-          <h3>{titulo}</h3>
-          <p>
-            <Enlazado {texto} />
-          </p>
-        </li>
-      ))}
-    </ol>
-    <h2>{guia.usado.titulo}</h2>
-    <ul class="pasos">
-      {guia.usado.pasos.map(([titulo, texto]) => (
-        <li>
-          <h3>{titulo}</h3>
-          <p>
-            <Enlazado {texto} />
-          </p>
-        </li>
-      ))}
-    </ul>
-    <h2>{t('Lo que no hace falta', 'Què no cal fer')}</h2>
-    <ul>
-      {guia.innecesario.map((texto) => (
-        <li>
-          <Enlazado {texto} />
-        </li>
-      ))}
-    </ul>
-    <Pregunta />
-    <h2>{t('Últimas brechas con este dato', 'Darreres bretxes amb aquesta dada')}</h2>
-    <p>
-      {ca ? <>Al registre hi ha {casos.length} {casos.length === 1 ? 'bretxa que la va poder exposar' : 'bretxes que la van poder exposar'}. Les més recents:</> :
-        <>En el registro hay {casos.length} {casos.length === 1 ? 'brecha que pudo' : 'brechas que pudieron'} exponerlo. Las más recientes:</>}
-    </p>
-    <ul>
-      {casos.slice(0, 5).map((b) => (
-        <li>
-          <a href={enlace(`/brecha/${b.slug}/`)}>{b.nombre}</a> · {fecha(b.fecha, false, ca)}
-        </li>
-      ))}
-    </ul>
-    <h2>{t('Otras guías', 'Altres guies')}</h2>
-    <ul>
-      {datos
-        .filter((d) => d !== dato)
-        .map((d) => (
-          <li>
-            <a href={enlace(datosConGuia[d].ruta)}>{nombreDato(d, ca)}</a>
-          </li>
-        ))}
-    </ul>
-    <h2>{t('Fuentes', 'Fonts')}</h2>
+    {casos.length > 0 && (
+      <>
+        <h2>En el registro</h2>
+        <p>Hay {plural(casos.length, 'ficha que incluye', 'fichas que incluyen')} estos datos. {casos.length > 1 && 'Las más recientes:'}</p>
+        <ul>
+          {casos.slice(0, 5).map((b) => (
+            <li><a href={rutaBrecha(b)}>{b.nombre}</a>, <time datetime={b.fecha}>{fecha(b.fecha)}</time></li>
+          ))}
+        </ul>
+      </>
+    )}
+    <h2>Otras guías</h2>
+    <ul>{guias.filter((g) => g.clave !== guia.clave).map((g) => <li><a href={rutaGuia(g)}>{g.nombre}</a></li>)}</ul>
+    <h2>Fuentes</h2>
     <ul class="sources">
-      {guia.fuentes.map(([nombre, url]) => (
-        <li>
-          <Externo href={url}>{nombre}</Externo>
-        </li>
-      ))}
+      {guia.fuentes.map((f) => <li><Externo href={f.url}>{f.texto}</Externo></li>)}
     </ul>
-    <p class="note">
-      {t('Guía contrastada con sus fuentes el ', 'Guia contrastada amb les fonts ' + articleData(revisionGuias))}<time datetime={revisionGuias}>{fecha(revisionGuias, false, ca)}</time>. {t(
-        'Es información general, no asesoramiento legal.',
-        'És informació general, no pas assessorament legal.',
-      )}
-    </p>
+    <p class="note">Fuentes consultadas el <time datetime={consultaGuias}>{fecha(consultaGuias)}</time>. Los plazos y canales pueden cambiar: confírmalos antes de hacer un trámite. Es información general, no asesoría legal.</p>
   </article>
 </Layout>
-<script src="../../ficha.ts"></script>

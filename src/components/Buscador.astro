@@ -1,195 +1,37 @@
 ---
-import { pestanas } from '../data/filas'
 import Icon from './Icon.astro'
-import { clave, claveSector, ruta, type Filtros, type Recuento, type Vista } from '../data/filtros'
-import { categoriasDato, claveDeCategoria } from '../data/categorias'
+import { brechas } from '../lib/registro'
+import { categorias, riesgos, type Categoria } from '../lib/tipos'
+import { enClave } from '../lib/textos'
 import type { IconName } from '../data/iconos'
-import { riesgos } from '../data/registro'
-import { idioma, nivel as traducirNivel, sectorLocal } from '../data/idioma'
 
-const { ca, t, enlace } = idioma(Astro.url)
-interface Props {
-  vista: Vista
-  anios: string[]
-  sectores: string[]
-  recuento: Recuento
-  filtros?: Filtros
-}
-const { vista, anios, sectores, recuento, filtros = {} } = Astro.props
-const { anio, riesgo, sector, dato, reiteradas, q, orden } = filtros
-const activos = !!(anio || riesgo || sector || dato || reiteradas)
-
-interface Grupo {
-  /** id del desplegable, que también enlaza su fila de fichas. */
-  id: string
-  name: string
-  titulo: string
-  icono: IconName
-  todos: string
-  elegido: string
-  opciones: { valor: string; texto: string; nivel?: number }[]
-}
-// Cada filtro se pinta dos veces: como desplegable (escritorio) y como fila de fichas (móvil).
-const grupos: Grupo[] = [
-  {
-    id: 'year',
-    name: 'anio',
-    titulo: t('Año', 'Any'),
-    icono: 'calendar',
-    todos: t('Todos los años', 'Tots els anys'),
-    elegido: anio ?? '',
-    opciones: anios.map((a) => ({ valor: a, texto: a })),
-  },
-  {
-    id: 'risk',
-    name: 'riesgo',
-    titulo: t('Riesgo', 'Risc'),
-    icono: 'risk',
-    todos: t('Todos los riesgos', 'Tots els riscos'),
-    elegido: riesgo ? clave(riesgo) : '',
-    opciones: riesgos.map((r, i) => ({ valor: clave(r), texto: traducirNivel(r, ca), nivel: i })),
-  },
-  {
-    id: 'sector',
-    name: 'sector',
-    titulo: 'Sector',
-    icono: 'sector',
-    todos: t('Todos los sectores', 'Tots els sectors'),
-    elegido: sector ?? '',
-    opciones: sectores.map((s) => ({ valor: claveSector(s), texto: sectorLocal(s, ca) }))
-      .sort((a, b) => a.texto.localeCompare(b.texto, ca ? 'ca' : 'es')),
-  },
-  {
-    id: 'dato',
-    name: 'dato',
-    titulo: t('Dato expuesto', 'Dada exposada'),
-    icono: 'dato',
-    todos: t('Todos los datos', 'Totes les dades'),
-    elegido: dato ?? '',
-    opciones: categoriasDato.map((c) => ({
-      valor: claveDeCategoria(c),
-      texto: ca ? c.ca : c.es,
-    })),
-  },
+const unicos = <T,>(valores: T[]) => [...new Set(valores)]
+const grupos: { id: string; name: string; titulo: string; icono: IconName; todos: string; opciones: [string, string][] }[] = [
+  { id: 'year', name: 'anio', titulo: 'Año', icono: 'calendar', todos: 'Todos los años', opciones: unicos(brechas.map((b) => b.fecha.slice(0, 4))).map((a) => [a, a]) },
+  { id: 'risk', name: 'riesgo', titulo: 'Riesgo', icono: 'risk', todos: 'Todos los riesgos', opciones: riesgos.map((r) => [enClave(r), r]) },
+  { id: 'estado', name: 'estado', titulo: 'Estado', icono: 'pendiente', todos: 'Todos los estados', opciones: [['confirmada', 'Confirmadas'], ['denunciada', 'Sin confirmar']] },
+  { id: 'sector', name: 'sector', titulo: 'Sector', icono: 'sector', todos: 'Todos los sectores', opciones: unicos(brechas.map((b) => b.sector)).sort((a, b) => a.localeCompare(b, 'es')).map((s) => [enClave(s), s]) },
+  { id: 'dato', name: 'dato', titulo: 'Dato expuesto', icono: 'dato', todos: 'Todos los datos', opciones: (Object.keys(categorias) as Categoria[]).filter((c) => brechas.some((b) => b.expuestos.includes(c))).map((c) => [c, categorias[c]]) },
 ]
-const nivel = (o: Grupo['opciones'][number]) => o.nivel !== undefined && 'level' + o.nivel
 ---
 
-<form id="buscador" action={enlace(ruta(vista))}>
-  {orden && <input type="hidden" name="orden" value={orden} />}
-  <div class="toolbar">
-    <nav id="vistas" aria-label={t('Vista del registro', 'Vista del registre')}
-      set:html={pestanas(vista, filtros, recuento, ca)} />
-    <div class="tools">
-      <div class="search" role="search">
-        <label for="buscar">
-          <span class="sr">{t('Buscar empresa o dato', 'Cerca una empresa o una dada')}</span>
-          <svg
-            width="26"
-            height="26"
-            aria-hidden="true"
-            viewBox="0 0 28 28"
-            fill="none"
-            stroke="currentColor"
-            stroke-linecap="round"
-          >
-            <circle cx="11.5" cy="11.5" r="9" stroke-width="1.5" />
-            <path d="M18 18l7 7" stroke-width="2.4" />
-            <g transform="rotate(22 11 11)" stroke-width="1.1">
-              <path d="M6.5 11c0-6.7 10-6.7 10 0v2.5m-10 1c2.4-1.6.1-6.3 5-6.3 4 0 2.2 4.8 4 7M9 16c2.5-2.1.9-5.7 2.6-5.7s.4 4.6 2 6.1M11.5 15.8v.8" />
-            </g>
-          </svg>
-        </label>
-        <input
-          id="buscar"
-          name="q"
-          type="search"
-          value={q}
-          maxlength="100"
-          placeholder={t('Buscar empresa o dato…', 'Cerca empresa o dada…')}
-          aria-keyshortcuts="/"
-          enterkeyhint="search"
-          autocomplete="off"
-        />
-        <kbd aria-hidden="true">/</kbd>
-        <button type="button" id="borrar" aria-label={t('Borrar búsqueda', 'Esborra la cerca')}>
-          <Icon name="close" />
-        </button>
-      </div>
-      <button
-        type="button"
-        id="filtrar"
-        class:list={{ active: activos }}
-        aria-expanded={activos ? 'true' : 'false'}
-        aria-controls="filtros"
-      >
-        <Icon name="sliders" />
-        {t('Filtros', 'Filtres')}
-      </button>
-    </div>
+{/* Sin JavaScript se ve la lista completa y el formulario sobra. */}
+<form id="registro" class="registro" action="/brechas/" role="search" hidden>
+  <div class="search">
+    <label for="buscar"><span class="sr">Buscar entidad o dato</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13ZM15.5 15.5 20 20" /></svg></label>
+    <input id="buscar" name="q" type="search" maxlength="100" placeholder="Buscar entidad o dato…" autocomplete="off" enterkeyhint="search" />
   </div>
-  <div id="filtros" hidden={!activos}>
-    {/* En el móvil el panel es una hoja que sube desde abajo: esta cabecera solo se ve ahí. */}
-    <div class="cajon-cabecera">
-      <strong id="filtros-titulo">{t('Filtros', 'Filtres')}</strong>
-      <button type="button" id="cerrar-filtros" aria-label={t('Cerrar filtros', 'Tanca els filtres')}>
-        <Icon name="close" />
-      </button>
-    </div>
-    <div class="campos">
-      <div class="selects">
-        {grupos.map((g) => (
-          <label>
-            <Icon name={g.icono} />
-            <select id={g.id} name={g.name} aria-label={g.titulo}>
-              <option value="">{g.todos}</option>
-              {g.opciones.map((o) => (
-                <option class={nivel(o) || undefined} value={o.valor} selected={o.valor === g.elegido}
-                  data-clave={ca && g.id !== 'year' ? claveSector(o.texto) : undefined}>
-                  {nivel(o) && <span class="nivel" aria-hidden="true" />}
-                  {o.texto}
-                </option>
-              ))}
-            </select>
-            <Icon name="chevron" size={16} />
-          </label>
-        ))}
-      </div>
-      {/* En el móvil, los desplegables se eligen con fichas en filas deslizables. Cada ficha cambia el
-          desplegable oculto, que es el que se envía, así que las URL y la búsqueda no cambian. */}
-      {grupos.map((g) => (
-        <div class="chips-grupo" role="group" aria-label={g.titulo}>
-          <span class="chips-titulo" aria-hidden="true">
-            {g.titulo}
-          </span>
-          <div class="chips" data-campo={g.id}>
-            <button type="button" class="chip" data-valor="" aria-pressed={g.elegido ? 'false' : 'true'}>
-              {g.todos.split(' ')[0]}
-            </button>
-            {g.opciones.map((o) => (
-              <button
-                type="button"
-                class:list={['chip', nivel(o)]}
-                data-valor={o.valor}
-                aria-pressed={o.valor === g.elegido ? 'true' : 'false'}
-              >
-                {nivel(o) && <span class={'nivel ' + nivel(o)} aria-hidden="true" />}
-                {o.texto}
-              </button>
-            ))}
-          </div>
-        </div>
-      ))}
-      <label class="opcion">
-        <input id="repite" name="reiteradas" type="checkbox" value="1" checked={reiteradas} /> {t('Con más de una brecha', 'Amb més d’una bretxa')}
+  <div class="selects">
+    {grupos.map((g) => (
+      <label>
+        <Icon name={g.icono} />
+        <select id={g.id} name={g.name} aria-label={g.titulo}>
+          <option value="">{g.todos}</option>
+          {g.opciones.map(([valor, texto]) => <option value={valor}>{texto}</option>)}
+        </select>
+        <Icon name="chevron" size={16} />
       </label>
-      <div class="cajon-pie">
-        <button type="button" class="reset" id="limpiar">
-          {t('Limpiar filtros', 'Neteja els filtres')}
-        </button>
-        <button type="button" class="cajon-listo" id="listo-filtros">{t('Ver resultados', 'Mostra els resultats')}</button>
-      </div>
-    </div>
+    ))}
   </div>
-  <div class="cajon-velo" id="velo-filtros"></div>
+  <button type="reset" class="reset">Limpiar</button>
 </form>

@@ -1,211 +1,87 @@
 ---
-import { registro } from 'virtual:registro-estatico'
 import Layout from '../../components/Layout.astro'
 import '../../styles/articulo.css'
 import '../../styles/ayuda.css'
-import '../../styles/cronologia.css'
 import AyudaRiesgo from '../../components/AyudaRiesgo.astro'
-import Certificado from '../../components/Certificado.astro'
-import Cronologia from '../../components/Cronologia.astro'
-import Etiquetas from '../../components/Etiquetas.astro'
-import Expuestos from '../../components/Expuestos.astro'
+import Estado from '../../components/Estado.astro'
 import Externo from '../../components/Externo.astro'
-import Parrafos from '../../components/Parrafos.astro'
-import Riesgo from '../../components/Riesgo.astro'
 import Icon from '../../components/Icon.astro'
-import Logo from '../../components/Logo.astro'
-import Mia from '../../components/Mia.astro'
-import MismoSector from '../../components/MismoSector.astro'
-import Pregunta from '../../components/Pregunta.astro'
-import { cercanas } from '../../data/cercanas'
-import { datosCruzables } from '../../data/cruce'
-import { claveSector, esInstitucion, ruta } from '../../data/filtros'
-import { datosConGuia, nombreDato } from '../../data/guias'
-import { frasePlazo } from '../../data/plazos'
-import { avisoDel, fecha } from '../../data/registro'
-import { de, descripcionBrecha, tituloBrecha } from '../../data/textos'
-import { esProveedorAjeno } from '../../data/proveedor-ajeno'
-import { idioma, esCa, sectorLocal, nivel } from '../../data/idioma'
+import Monograma from '../../components/Monograma.astro'
+import Riesgo from '../../components/Riesgo.astro'
+import { brechas, categorias, entidades, rutaBrecha, rutaEntidad, slug } from '../../lib/registro'
+import { guiaDe, guias, rutaGuia } from '../../lib/guias'
+import { dias, enClave, fecha, plural } from '../../lib/textos'
 
-const { ca, t, enlace } = idioma(Astro.url)
-const iconos = new Map(datosCruzables(ca).map(({ letra, icono }) => [letra, icono]))
-const pasos = {
-  salud: t('Confirma cualquier petición de informes con tu centro de salud.', 'Confirma qualsevol petició d’informes amb el teu centre de salut.'),
-  dni: t('Guarda el aviso y revisa si recibes contratos que no has solicitado.', 'Desa l’avís i revisa si reps contractes que no has sol·licitat.'),
-  tarjeta: t('Llama al número oficial de tu banco para revisar los cargos y valorar el bloqueo.', 'Truca al número oficial del banc per revisar els càrrecs i valorar el bloqueig.'),
-  iban: t('Activa alertas de movimientos y comunica los recibos desconocidos al banco.', 'Activa alertes de moviments i comunica els rebuts desconeguts al banc.'),
-  contrasena: t('Cámbiala también donde la hayas reutilizado y activa el segundo factor.', 'Canvia-la també on l’hagis reutilitzat i activa el segon factor.'),
-  contacto: t('Si te piden un pago, abre la web oficial por tu cuenta y comprueba la solicitud.', 'Si et demanen un pagament, obre el web oficial pel teu compte i comprova la sol·licitud.'),
+export function getStaticPaths() {
+  return brechas.map((brecha) => ({ params: { id: slug(brecha) }, props: { brecha } }))
 }
-export const prerender = true
-
-export function getStaticPaths({ routePattern }: { routePattern: string }) {
-  const { brechas } = registro(esCa(routePattern))
-  const totales = new Map<string, number>()
-  for (const b of brechas) totales.set(b.empresa, (totales.get(b.empresa) ?? 0) + 1)
-  const porSector = Map.groupBy(brechas, (b) => b.sector)
-  return brechas.map((brecha) => ({
-    params: { id: brecha.slug },
-    props: {
-      brecha,
-      total: totales.get(brecha.empresa)!,
-      // Las del mismo ataque ya se enlazan en «Qué pasó».
-      delSector: cercanas(
-        porSector.get(brecha.sector)!.filter((b) => !b.origen || b.origen !== brecha.origen),
-        brecha,
-        // Llena las filas de dos y de tres tarjetas.
-        6,
-      ),
-    },
-  }))
-}
-
-const { brecha: b, total: count, delSector } = Astro.props
-const { brechas, origenes } = registro(ca)
-const { nombre } = b
-const url = '/empresa/' + b.empresa + '/'
-const plazo = frasePlazo(b, ca)
-const origen = origenes.find((o) => o.id === b.origen)
-const hermanas = b.origen ? brechas.filter((o) => o.origen === b.origen && o.slug !== b.slug) : []
-// Algunos proveedores tienen su propia ficha: en ella sobra decir que el problema estuvo en un proveedor.
-const ajeno = esProveedorAjeno(origen, b.empresa, nombre)
-const ultimoDia = b.cronologia.at(-1)?.dia
+const { brecha: b } = Astro.props
+const casos = entidades.find((e) => e.id === b.id)!.casos
+const delSector = brechas.filter((o) => o.sector === b.sector && o.id !== b.id).slice(0, 4)
+const plazo = b.incidente ? dias(b.incidente, b.fecha) : null
+const rutas = new Set(b.expuestos.map(guiaDe))
+const utiles = guias.filter((g) => rutas.has(rutaGuia(g)))
 ---
 
 <Layout
-  title={tituloBrecha(b, ca, count)}
-  modified={b.revision}
-  description={descripcionBrecha(b, ca)}
-  institucion={esInstitucion(b)}
-  article={{ headline: b.titulo, company: nombre, url, sources: b.fuentes.map(([, href]) => href).filter(Boolean) }}
+  title={`${b.nombre}: ${b.titulo}`}
+  description={`${b.resumen} ${b.nombre}, ${fecha(b.fecha)}. Qué se sabe, qué datos pudieron quedar expuestos, qué hacer y fuentes.`}
+  revision={b.revision}
+  schema={{ '@type': 'Article', headline: b.titulo, inLanguage: 'es-CL', dateModified: b.revision, about: { '@type': 'Organization', name: b.nombre }, citation: b.fuentes.map((f) => f.url) }}
 >
   <article>
-    <a class="back" href={enlace('/brechas/')}>
-      <Icon name="back" />
-      {t('Todas las brechas', 'Totes les bretxes')}
-    </a>
+    <a class="back" href="/brechas/"><Icon name="back" />Todas las brechas</a>
     <div class="meta">
-      <a href={enlace(url)}>
-        <Logo id={b.empresa} size={30} />
-        {nombre}
-      </a>
-      <Etiquetas empresa={b} porConfirmar={!!b.revisar} enlaces />
+      <a href={rutaEntidad(b.id)}><Monograma nombre={b.nombre} />{b.nombre}</a>
+      <Estado estado={b.estado} />
       <div class="aviso-riesgo">
-        <span>
-          {avisoDel(b.fecha, ca)}<time datetime={b.fecha}>{fecha(b.fecha, false, ca)}</time>
-        </span>
+        <span>Se conoció el <time datetime={b.fecha}>{fecha(b.fecha)}</time></span>
         <div class="rating">
-          <span class="sr">{t('Riesgo', 'Risc')}</span> <Riesgo nivel={b.riesgo} soloIcono />
-          <button type="button" class="ayuda" popovertarget="ayuda-riesgo" aria-label={t('Qué significa el riesgo', 'Què significa el risc')}>?</button>
+          <span class="sr">Riesgo</span> <Riesgo nivel={b.riesgo} />
+          <button type="button" class="ayuda" popovertarget="ayuda-riesgo" aria-label="Qué significa el riesgo">?</button>
         </div>
       </div>
     </div>
     <h1>{b.titulo}</h1>
-    {ultimoDia && (
-      <p class="ultima-novedad">
-        <strong>{t('Última novedad', 'Darrera novetat')}, <time datetime={ultimoDia}>{fecha(ultimoDia, false, ca)}</time>:</strong>{' '}
-        {b.cronologia.filter((h) => h.dia === ultimoDia).map((h) => h.texto).join(' ')}{' '}
-        <a href="#cronologia">{t('Ver qué ha ido pasando', 'Què ha anat passant')}</a>
-      </p>
+    {b.estado === 'denunciada' && (
+      <p class="aviso-provisional">Este caso lo informan fuentes públicas, pero en las que citamos no consta que la entidad o una autoridad hayan confirmado la exposición de datos.</p>
     )}
-    <h2>{t('Qué pasó', 'Què va passar')}</h2>
-    <Parrafos texto={b.hechos} destacados={b.destacados} />
-    {plazo && (
-      <p>
-        {plazo} <a href={enlace('/plazos/')}>{t('Cuánto tardan otras entidades', 'Quant triguen altres entitats')}</a>.
-      </p>
-    )}
-    {hermanas.length > 0 ? (
-      <p>
-        {t('El mismo ataque afectó también a', 'El mateix atac també va afectar')}{' '}
-        {hermanas.map((h, i) => (
-          <>
-            {i > 0 && (i === hermanas.length - 1 ? t(' y a ', ' i ') : t(', a ', ', '))}
-            <a href={enlace(`/brecha/${h.slug}/`)}>{h.nombre}</a>
-          </>
-        ))}
-        . <a href={enlace('/proveedores/')}>{t('Ver otros ataques a proveedores', 'Altres atacs a proveïdors')}</a>.
-      </p>
-    ) : (
-      ajeno && origen && (
-        <p>
-          {t(
-            'Según lo publicado, el problema estuvo en un proveedor:',
-            'Segons el que s’ha publicat, el problema va ser en un proveïdor:',
-          )} {origen.nombre}.{' '}
-          <a href={enlace('/proveedores/')}>{t('Ver otros ataques a proveedores', 'Altres atacs a proveïdors')}</a>.
-        </p>
-      )
-    )}
-    {ultimoDia && <Cronologia hitos={b.cronologia} />}
-    <h2>{t('Qué datos pudieron quedar expuestos', 'Quines dades van poder quedar exposades')}</h2>
-    <Expuestos original={b.datosOriginales} texto={b.datos} expuestos={b.expuestos} destacados={b.destacados} />
-    <h2>{t('Qué hizo', 'Què va fer')} {b.publica === 'organismo' ? t('la entidad', 'l’entitat') : t('la empresa', 'l’empresa')}</h2>
-    <Parrafos texto={b.respuesta} destacados={b.destacados} />
-    {b.sancion && (
-      <p>
-        <a href={enlace('/sanciones/')}>
-          {b.sancion.tipo === 'multa' ? t(
-            'Compara la multa con las demás del registro',
-            'Compara la multa amb les altres del registre',
-          ) : t('Ver otras resoluciones del registro', 'Altres resolucions del registre')}
-        </a>
-        .
-      </p>
-    )}
-    <h2>{t('Qué hacer si te afecta', 'Què fer si t’afecta')}</h2>
-    <Parrafos texto={b.consejo} destacados={b.destacados} />
-    {b.expuestos.length > 0 && (
+    <h2>Qué pasó</h2>
+    <p>{b.hechos}</p>
+    {plazo !== null && plazo >= 0 && <p>{plazo === 0 ? 'El caso se conoció el mismo día del incidente.' : `Entre el incidente y el día en que se conoció ${plazo === 1 ? 'pasó' : 'pasaron'} ${plural(plazo, 'día', 'días')}.`}</p>}
+    <h2>Qué datos pudieron quedar expuestos</h2>
+    <p>{b.datos[0].toUpperCase() + b.datos.slice(1).replace(/\.$/, "")}.</p>
+    <ul class="etiquetas lista-etiquetas" aria-label="Categorías">
+      {b.expuestos.map((e) => <li><a class="etiqueta" href={`/brechas/?dato=${e}`}>{categorias[e]}</a></li>)}
+    </ul>
+    <h2>A quiénes afecta en Chile</h2>
+    <p>{b.vinculoChile}</p>
+    {b.porConfirmar && (
       <>
-        <p>{t(
-          'Empieza por esto según el dato expuesto. En cada guía tienes todos los pasos.',
-          'Comença per això segons la dada exposada. A cada guia hi ha tots els passos.',
-        )}</p>
-        <ul class="lista-guias guias-ficha">
-          {b.expuestos.map((d) => (
-            <li>
-              <a href={enlace(datosConGuia[d].ruta)}>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d={iconos.get(datosConGuia[d].letra)} />
-                </svg>
-                <strong>{nombreDato(d, ca)}</strong>
-                <span>{pasos[d]}</span>
-                <Icon name="arrow" />
-              </a>
-            </li>
-          ))}
-        </ul>
+        <h2>Qué falta por confirmar</h2>
+        <p class="saber">{b.porConfirmar}</p>
       </>
     )}
-    <p>
-      {t('Si necesitas ayuda, puedes llamar al', 'Si necessites ajuda, pots trucar al')} <a href="tel:017">017</a>, la{' '}
-      <Externo href="https://www.incibe.es/linea-de-ayuda-en-ciberseguridad">{t('línea gratuita de INCIBE', 'línia gratuïta de l’INCIBE')}</Externo>.
-    </p>
-    <Pregunta {nombre} privacidad={b.privacidad} aviso={b.revisar ? undefined : b.aviso} />
-    {b.certificaciones.map((c) => <Certificado certificado={c} />)}
-    <h2>{t('Fuentes', 'Fonts')}</h2>
+    <h2>Qué se respondió</h2>
+    <p>{b.respuesta}</p>
+    <h2>Qué hacer si te afecta</h2>
+    <p>{b.consejo}</p>
+    {utiles.length > 0 && <ul>{utiles.map((g) => <li><a href={rutaGuia(g)}>{g.titulo}</a></li>)}</ul>}
+    <p>{utiles.length === 0 && <><a href="/guias/">Revisa las guías según el dato expuesto</a>.{' '}</>}Aparecer en este registro no significa que tus datos estén entre los expuestos.</p>
+    <h2>Por qué el riesgo es {b.riesgo.toLowerCase()}</h2>
+    <p>{b.riesgoMotivo}</p>
+    <h2>Fuentes</h2>
     <ul class="sources">
-      {b.fuentes.map(([label, href]) => (
-        <li>{href ? <Externo href={href}>{label}</Externo> : label}</li>
-      ))}
+      {b.fuentes.map((f) => <li><Externo href={f.url}>{f.titulo}</Externo><span class="respalda">{f.respalda}</span></li>)}
     </ul>
-    <Mia id={b.empresa} />
-    <a class="history" href={enlace(url)}>
-      Historial {de(nombre, ca)} · {count} {count === 1 ? t('brecha', 'bretxa') : t('brechas', 'bretxes')} <Icon name="arrow" />
-    </a>
+    <a class="history" href={rutaEntidad(b.id)}>Historial de {b.nombre} · {plural(casos.length, 'brecha', 'brechas')} <Icon name="arrow" /></a>
     {delSector.length > 0 && (
       <>
-        <h2>{t('Otras brechas del sector', 'Altres bretxes del sector')} {sectorLocal(b.sector, ca)}</h2>
-        <MismoSector brechas={delSector} />
+        <h2>Otras brechas del sector {b.sector}</h2>
+        <ul>{delSector.map((o) => <li><a href={rutaBrecha(o)}>{o.nombre}</a>: {o.titulo}</li>)}</ul>
       </>
     )}
-    <p class="note">{t('Última revisión de la ficha:', 'Darrera revisió de la fitxa:')} <time datetime={b.revision}>{fecha(b.revision, false, ca)}</time>.</p>
-    <p class="note">
-      {t('Ver', 'Consulta')} <a href={ruta('brechas', { anio: b.fecha.slice(0, 4) }, ca)}>{t('brechas de', 'bretxes del')} {b.fecha.slice(0, 4)}</a>,{' '}
-      <a href={ruta('brechas', { riesgo: b.riesgo }, ca)}>{t('brechas de riesgo', 'bretxes de risc')} {nivel(b.riesgo, ca).toLowerCase()}</a> o{' '}
-      <a href={ruta('brechas', { sector: claveSector(b.sector) }, ca)}>{t('brechas del sector', 'bretxes del sector')} {sectorLocal(b.sector, ca)}</a>.
-    </p>
+    <p class="note">Última revisión de la ficha: <time datetime={b.revision}>{fecha(b.revision)}</time>. Ver <a href={`/brechas/?anio=${b.fecha.slice(0, 4)}`}>brechas de {b.fecha.slice(0, 4)}</a> o <a href={`/brechas/?sector=${enClave(b.sector)}`}>del sector {b.sector}</a>. ¿Hay un error? <a href="/avisar/#correcciones">Pide una corrección</a>.</p>
   </article>
   <AyudaRiesgo />
 </Layout>
-<script src="../../ficha.ts"></script>

@@ -1,0 +1,18 @@
+---
+import Fila from './Fila.astro'
+import type { Brecha } from '../lib/tipos'
+
+interface Props {
+  brechas: Brecha[]
+  /** Cuántas se ven antes de filtrar. El resto va oculto para que el buscador las encuentre. */
+  tope?: number
+}
+const { brechas, tope } = Astro.props
+---
+
+<div id="brechas" data-tope={tope}>
+  <div class="grid head" aria-hidden="true">
+    <span>Fecha</span><span>Entidad</span><span>Qué se sabe</span><span>Riesgo</span><span></span>
+  </div>
+  {brechas.map((brecha, i) => <Fila {brecha} oculta={tope !== undefined && i >= tope} />)}
+</div>

@@ -1,182 +1,94 @@
 ---
 import Layout from '../components/Layout.astro'
 import '../styles/articulo.css'
-import '../styles/avisar.css'
+import '../styles/ayuda.css'
+import '../styles/mis-entidades.css'
+import Externo from '../components/Externo.astro'
 import Icon from '../components/Icon.astro'
-import { idioma } from '../data/idioma'
+import { sitio } from '../sitio'
 
-const { lang, t, enlace } = idioma(Astro.url)
-const minimo = 20
-const maximo = 3000
-
-export const prerender = false
+const incidencias = sitio.repositorio && `${sitio.repositorio.replace(/\/$/, '')}/issues`
+const abierto = Boolean(incidencias || sitio.correo)
+const plantilla = `Entidad:
+Qué ocurrió, en una o dos frases:
+Día en que se conoció públicamente:
+Día del incidente, si consta:
+Tipos de datos expuestos (solo las categorías, por ejemplo «RUT y teléfono»):
+Qué indica que afectó a personas en Chile:
+¿Lo confirmó la entidad o una autoridad?:
+Fuente pública principal (medio, título y enlace):
+Otras fuentes:
+Qué no está claro:`
+const correccion = `Dirección de la ficha:
+Frase que hay que corregir:
+Qué debería decir:
+Fuente pública que lo respalda:
+¿Escribes en nombre de la entidad? (sí o no):`
 ---
 
-<Layout
-  title={t('Avisar de una brecha de seguridad', 'Avisar d’una bretxa de seguretat')}
-  description={t(
-    'Comunica una posible filtración sin dejar tu nombre ni tu correo. No envíes datos personales ni archivos.',
-    'Comunica una possible filtració sense deixar el nom ni el correu. No enviïs dades personals ni fitxers.',
-  )}
->
+<Layout title="Avisar de una brecha" description="Cómo proponer un caso con una fuente pública, qué no debes enviar nunca, cómo pedir una corrección y a quién acudir si te afecta.">
   <article>
-    <h1>{t('Avisar de una brecha de seguridad', 'Avisar d’una bretxa de seguretat')}</h1>
-    <p>
-      {t(
-        '¿Conoces un incidente que aún no se ha hecho público? Cuéntanos qué empresa está implicada, cuándo ocurrió y cómo podemos contrastarlo. También puedes corregir una ficha.',
-        'Saps d’algun incident que encara no s’hagi fet públic? Explica’ns quina empresa hi està implicada, quan va passar i com ho podem contrastar. També pots corregir una fitxa.',
-      )}
-    </p>
-    <h2>{t('Sin dar tu nombre ni tu correo', 'Sense donar el nom ni el correu')}</h2>
-    <p>
-      {t(
-        'El navegador cifra el mensaje antes de enviarlo. No incluyas información que te identifique, contraseñas, documentos ni datos de personas afectadas.',
-        'El navegador xifra el missatge abans d’enviar-lo. No hi incloguis informació que t’identifiqui, contrasenyes, documents ni dades de persones afectades.',
-      )}
-    </p>
-    <form id="aviso" method="post" autocomplete="off" novalidate>
-      <div class="carta" id="redaccion">
-        <label for="texto">
-          {t('Tu aviso', 'El teu avís')}
-          <span class="sello" aria-hidden="true">
-            <svg class="ondas" viewBox="0 0 64 28" fill="none" stroke="currentColor" stroke-width="1.2">
-              {[3, 10, 17, 24].map((y) => (
-                <path d={'M1 ' + y + ' q8 -5 16 0 t16 0 t16 0 t14 0'} />
-              ))}
-            </svg>
-            <svg
-              class="sello-huella"
-              width="46"
-              height="52"
-              viewBox="0 0 72 76"
-              fill="none"
-              stroke="#c9201f"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="3.6"
-            >
-              <use href="#huella-g" />
-            </svg>
-          </span>
-        </label>
-        <textarea
-          id="texto"
-          required
-          minlength={minimo}
-          maxlength={maximo}
-          rows="5"
-          spellcheck="false"
-          placeholder={t('Escribe aquí lo que ha ocurrido…', 'Escriu aquí què ha passat…')}
-          aria-describedby="ayuda estado"
-        ></textarea>
-        <div id="comprobacion"></div>
-        <div class="acciones">
-          <small id="ayuda">
-            <span class="cuenta">
-              <span id="usados">0</span> / {maximo.toLocaleString(lang, { useGrouping: 'always' })}
-            </span>
-            <span id="minimo">{t('Mínimo', 'Mínim')} {minimo} {t('caracteres', 'caràcters')}</span>
-          </small>
-          <button type="submit" disabled>
-            <span>{t('Enviar aviso cifrado', 'Envia l’avís xifrat')}</span>
-            <span class="enviando">{t('Cifrando y enviando…', 'S’està xifrant i enviant…')}</span>
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.65"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M21 3 2.8 10.2l7.8 3.2 3.2 7.8L21 3Zm0 0L10.6 13.4" />
-            </svg>
-          </button>
-        </div>
-      </div>
-      <section
-        class="carta recibo"
-        id="recibo"
-        tabindex="-1"
-        aria-labelledby="recibido"
-        aria-describedby="gracias"
-        hidden
-      >
-        <svg
-          class="matasellos"
-          viewBox="0 0 202 86"
-          fill="none"
-          stroke="currentColor"
-          stroke-linecap="round"
-          aria-hidden="true"
-        >
-          {[31, 39, 47, 55].map((y) => (
-            <path
-              d={`M2 ${y} q8 -5 16 0 t16 0 t16 0 t16 0 M136 ${y} q8 -5 16 0 t16 0 t16 0 t16 0`}
-              opacity=".55"
-              stroke-width="1.4"
-            />
-          ))}
-          <g transform="rotate(-9 101 43)">
-            <circle cx="101" cy="43" r="39" fill="#fffefa" stroke-width="2" />
-            <circle cx="101" cy="43" r="34" stroke-width="1.5" stroke-dasharray="1 4.34" />
-            <circle cx="101" cy="43" r="29" fill="#edf6ee" stroke-width="1.3" />
-            <path
-              class="marca"
-              d="M86 43l10 10 21-21"
-              stroke-width="4"
-              stroke-linejoin="round"
-              pathLength="1"
-            />
-          </g>
-        </svg>
-        <h2 id="recibido">{t('Aviso recibido', 'Avís rebut')}</h2>
-        <p id="gracias">{t(
-          'Tu mensaje se ha guardado cifrado. Gracias por ayudarnos a investigar.',
-          'Hem desat el teu missatge xifrat. Gràcies per ajudar-nos a investigar.',
-        )}</p>
-        <div class="siguiente">
-          <a href={enlace('/#registro')}>
-            {t('Volver al registro', 'Torna al registre')} <Icon name="arrow" size={17} />
-          </a>
-          <button type="button" id="otro">
-            {t('Enviar otro aviso', 'Envia un altre avís')}
-          </button>
-        </div>
-      </section>
-      <div id="sin-script">
-        {t(
-          'El formulario necesita JavaScript para cifrar tu aviso. Si el contador no responde, comprueba que esté habilitado y recarga la página.',
-          'El formulari necessita JavaScript per xifrar l’avís. Si el comptador no respon, comprova que estigui activat i torna a carregar la pàgina.',
-        )}
-      </div>
-      <div role="status" id="estado"></div>
-    </form>
-    <p class="note">
-      {t(
-        'El buzón conserva el aviso cifrado durante 30 días. No podemos responderte por esta vía. Ningún canal garantiza anonimato absoluto. Al enviarlo, Turnstile, de Cloudflare, comprueba que no eres un programa.',
-        'La bústia conserva l’avís xifrat durant 30 dies. No et podem respondre per aquesta via. Cap canal garanteix l’anonimat absolut. Quan l’envies, Turnstile, de Cloudflare, comprova que no ets un programa.',
-      )} <a href={enlace('/criterios/#privacidad')}>{t('Más sobre privacidad', 'Més informació sobre privacitat')}</a>
-    </p>
-    <h2>{t('Por correo electrónico', 'Per correu electrònic')}</h2>
-    <p id="correo">
-      {t('Escribe a', 'Escriu a')} <a href="mailto:aviso@brechas.es">aviso@brechas.es</a> {t(
-        'si quieres que podamos responderte. El correo revela tu dirección a',
-        'si vols que et puguem respondre. El correu revela la teva adreça a',
-      )} <a href={enlace('/criterios/#responsable')}>{t('quien gestiona la web', 'qui gestiona el web')}</a> {t(
-        'y puede incluir otros datos que te identifiquen. La primera revisión está automatizada y los mensajes más sencillos reciben una respuesta automática.',
-        'i pot incloure altres dades que t’identifiquin. La primera revisió està automatitzada i els missatges més senzills reben una resposta automàtica.',
-      )}
-      <a href={enlace('/criterios/#correo')}>{t('Cómo tratamos esos datos', 'Com tractem aquestes dades')}</a>
-    </p>
-    <p id="pendiente" hidden>
-      {t(
-        'El buzón de correo todavía no está verificado. Mientras tanto, utiliza el formulario.',
-        'La bústia de correu encara no està verificada. Mentrestant, fes servir el formulari.',
-      )}
-    </p>
+    <a class="back" href="/"><Icon name="back" />Portada</a>
+    <h1>Avisar de una brecha</h1>
+    <p>Si conoces un caso que afectó a personas en Chile y ya lo contó una fuente pública, puedes proponerlo para el registro. Lo que necesitamos es la fuente, no los datos.</p>
+    <p>¿Eres una persona afectada o encontraste una falla? Este registro no recibe denuncias ni atiende emergencias. Mira <a href="#afectada">qué hacer si te afecta</a> o <a href="#vulnerabilidad">si descubriste una vulnerabilidad</a>.</p>
+
+    <h2 id="canal">Dónde enviarlo</h2>
+    {!abierto && (
+      <p class="aviso-provisional">El canal para recibir avisos y correcciones todavía no está abierto. Cuando lo esté, lo encontrarás en esta página. Mientras tanto, puedes dejar preparado el texto con la plantilla.</p>
+    )}
+    {incidencias && (
+      <p><Externo href={incidencias}>Abre un aviso en el repositorio del proyecto</Externo>. Es público: cualquiera podrá leerlo y ver el nombre de tu cuenta. Antes, busca si alguien ya propuso el mismo caso.</p>
+    )}
+    {sitio.correo && (
+      <p>Escribe a <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>. El correo nos muestra tu dirección y lo que incluyas en tu firma. Revisa <a href="/criterios/">cómo tratamos esa información</a>.</p>
+    )}
+
+    <h2 id="nunca">Lo que no debes enviar nunca</h2>
+    <ul>
+      <li>RUT, nombres, correos, teléfonos o direcciones de personas, ni siquiera los tuyos.</li>
+      <li>Capturas en las que se vean datos personales, aunque estén tapados a medias.</li>
+      <li>Archivos, muestras o bases de datos filtradas.</li>
+      <li>Enlaces a filtraciones, foros o canales donde se publiquen o se vendan.</li>
+      <li>Contraseñas, claves de acceso o instrucciones para explotar una falla.</li>
+    </ul>
+    <p>No busques ni descargues una filtración para demostrar que existe. Si no hay una fuente pública legítima, el caso no puede entrar todavía en el registro.</p>
+
+    <h2 id="incluir">Qué incluir</h2>
+    <p>Sirve como fuente un comunicado de la entidad, una publicación de una autoridad o una nota de un medio reconocible. Copia esta plantilla y completa lo que sepas:</p>
+    <div class="pregunta plantilla"><pre>{plantilla}</pre></div>
+    <p>Lo que no sepas, déjalo en blanco. Preferimos un dato pendiente a uno supuesto. Antes de publicar contrastamos cada caso según nuestros <a href="/criterios/">criterios</a>, y proponerlo no garantiza que se publique.</p>
+
+    <h2 id="correcciones">Correcciones, réplica y retiro</h2>
+    <p>Cualquier persona puede pedir que revisemos una ficha. {abierto ? <>Usa el mismo <a href="#canal">canal</a></> : <>Se hará por el mismo <a href="#canal">canal</a>, cuando esté abierto,</>} y ten a mano estos datos:</p>
+    <div class="pregunta plantilla"><pre>{correccion}</pre></div>
+    <ul>
+      <li><strong>Corrección.</strong> Si un hecho, una fecha o una fuente están mal, dinos cuál y con qué respaldo. Si se confirma, corregimos la ficha y actualizamos su fecha de revisión.</li>
+      <li><strong>Réplica.</strong> Si representas a la entidad, puedes enviar tu versión o un comunicado público para que la ficha lo recoja y lo enlace.</li>
+      <li><strong>Retiro.</strong> Si una ficha no trata de una brecha, no afectó a personas en Chile o ya no tiene una fuente que la sostenga, pide su retiro y explica el motivo.</li>
+      <li><strong>Datos personales.</strong> Si ves en una ficha algo que identifique a una persona, indícanos la página y la frase, sin repetir el dato.</li>
+    </ul>
+
+    <h2 id="afectada">Si te afecta</h2>
+    <p>Empieza por lo que puedas proteger hoy. Las <a href="/guias/">guías según el dato expuesto</a> explican los pasos. Estos son los canales oficiales:</p>
+    <ul>
+      <li><strong>Un cargo o una transferencia que no reconoces.</strong> Avisa de inmediato a tu banco o al emisor de la tarjeta, pide el bloqueo y guarda el número, la fecha y la hora del aviso. Bloquear no reemplaza el reclamo: la <Externo href="https://www.cmfchile.cl/educa/621/w3-article-29826.html">CMF explica los pasos y los plazos</Externo>.</li>
+      <li><strong>Deudas que no son tuyas.</strong> Revísalas en <Externo href="https://conocetudeuda.cmfchile.cl">Conoce tu Deuda, de la CMF</Externo>. Una deuda reciente puede tardar en aparecer.</li>
+      <li><strong>Un delito, como una estafa o una suplantación.</strong> Puedes denunciar en la <Externo href="https://agenda.minpublico.cl/denuncia/">Fiscalía</Externo> o presencialmente en <Externo href="https://www.chileatiende.gob.cl/fichas/1795-denunciar-un-delito">cualquier unidad de la PDI</Externo>. La Fiscalía no recibe denuncias por teléfono.</li>
+      <li><strong>Un problema de consumo con una empresa.</strong> Reclama en el <Externo href="https://www.sernac.cl/app/consumidor/index.php?a=caso">Portal del Consumidor del Sernac</Externo> o llama al <a href="tel:800700100">800 700 100</a>.</li>
+      <li><strong>Un problema con un banco o una aseguradora.</strong> Ingresa el reclamo por los <Externo href="https://www.cmfchile.cl/portal/principal/613/w3-article-28462.html">canales de la CMF</Externo>.</li>
+      <li><strong>Dudas o ayuda en ciberseguridad.</strong> Llama al <a href="tel:1510">1510</a>, del CSIRT Nacional, o revisa <Externo href="https://csirt.gob.cl/reportar/">cómo reportar</Externo>.</li>
+    </ul>
+    <p>Guarda los mensajes, correos y comprobantes que tengas antes de borrar nada. Esta información es orientación general y no reemplaza la asesoría legal.</p>
+
+    <h2 id="vulnerabilidad">Si descubriste una vulnerabilidad</h2>
+    <p>No nos la envíes ni la publiques mientras siga abierta: podrías facilitar que alguien la use.</p>
+    <ul>
+      <li>Detente en cuanto la notes. No entres más allá, no descargues ni copies datos y no hagas pruebas sin autorización. El <Externo href="https://www.bcn.cl/portal/leyfacil/recurso/delitos-informaticos">acceso ilícito a un sistema es un delito</Externo> en Chile.</li>
+      <li>Avisa a la entidad por su canal de seguridad, si lo tiene, o por su contacto oficial. Describe el problema sin adjuntar datos de personas.</li>
+      <li>Repórtala al <Externo href="https://csirt.gob.cl/reportar/">CSIRT Nacional</Externo> o llama al <a href="tel:1510">1510</a>. Según su sitio, si reportas como persona natural no es necesario que te identifiques.</li>
+      <li>Si tienes dudas sobre lo que hiciste o encontraste, consulta antes con una abogada o un abogado.</li>
+    </ul>
+    <p>Cuando el caso se conozca por una fuente pública, sí puedes proponerlo aquí.</p>
   </article>
-  <script src="../aviso.ts"></script>
 </Layout>

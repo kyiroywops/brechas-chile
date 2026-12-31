@@ -1,45 +1,32 @@
 {
-  "name": "brechas-es",
+  "name": "brechas-chile",
   "type": "module",
+  "version": "0.1.0",
   "private": true,
   "packageManager": "bun@1.5.0",
+  "description": "Registro ciudadano de brechas de seguridad y exposición de datos personales en Chile. Adaptación de brechas.es.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
+    "validar": "node herramientas/validar.ts",
     "check": "astro check",
-    "deploy": "cf deploy",
-    "datos": "node scripts/datos.mjs",
-    "avisos": "node scripts/avisos.mjs",
-    "correo": "node scripts/correo.mjs",
-    "informes": "node scripts/informes.mjs",
-    "cve": "node scripts/cve.mjs",
-    "muestra": "node scripts/muestra.mjs",
-    "catala": "node scripts/catala.mjs",
-    "verificar": "node scripts/verificar.mjs",
-    "e2e": "bun e2e/previa.ts",
-    "build:ci": "bun run verificar && bun run check && cf build",
-    "deploy:ci": "cf deploy --prebuilt"
+    "build": "node herramientas/validar.ts && astro build",
+    "preview": "astro preview",
+    "test": "node --test 'pruebas/*.test.ts'",
+    "enlaces": "node herramientas/enlaces.ts",
+    "sitio": "node herramientas/sitio.ts"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "15.0.0",
-    "@cloudflare/vite-plugin": "2.0.3",
     "astro": "7.5.3"
   },
   "devDependencies": {
-    "@astrojs/check": "latest",
-    "@cloudflare/workers-types": "latest",
-    "@napi-rs/canvas": "1.2.1",
-    "@types/bun": "^1.5.0",
-    "cf": "1.4.0",
-    "happy-dom": "21.0.4",
-    "typescript": "^6.0.0"
+    "@astrojs/check": "0.9.12",
+    "@types/node": "26.6.12",
+    "typescript": "^6.0.3"
   },
-  "trustedDependencies": [
-    "sharp",
-    "workerd"
-  ],
-  "license": "MIT",
   "overrides": {
     "css-select": "7.0.0",
     "css-what": "8.1.0",

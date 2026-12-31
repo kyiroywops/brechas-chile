@@ -1,100 +1,47 @@
 ---
 import '../styles/cifras.css'
+import '../styles/estadisticas-chile.css'
 import Barras from './Barras.astro'
-import Claves from './Claves.astro'
-import Columnas from './Columnas.astro'
-import Externo from './Externo.astro'
+import ColumnasAnio from './ColumnasAnio.astro'
 import Icon from './Icon.astro'
-import { portadaAepd } from 'virtual:aepd-portada'
-import { deMes, nombreMes, decimal, descargas, numero, tramoAnual, vecesAnterior } from '../data/aepd-formato'
-import { idioma } from '../data/idioma'
+import { porAnio, porCategoria, porEstado, porRiesgo } from '../lib/estadisticas'
+import { brechas, entidades } from '../lib/registro'
+import { numero, plural } from '../lib/textos'
 
-const { ca, t, enlace } = idioma(Astro.url)
-const mes = nombreMes(portadaAepd.mes, 'largo', ca)
-const mesSolo = nombreMes(portadaAepd.mes, 'mes', ca)
-const { year, previo, url, formulario, medios, severidad, notificaciones } = portadaAepd
-const tramo = tramoAnual(portadaAepd.mes, ca)
-const veces = vecesAnterior(portadaAepd.totalActual, portadaAepd.totalPrevio)
+// Chile no publica un recuento oficial como el de la AEPD, así que las cifras son las de este registro.
+const [confirmadas] = porEstado(brechas)
+const publicas = brechas.filter((b) => b.publica).length
+const conRut = brechas.filter((b) => b.expuestos.includes('rut')).length
+const filtro = (campo: string) => (d: { clave: string }) => `/brechas/?${campo}=${d.clave}`
 ---
 
 <section class="cifras contexto" aria-labelledby="contexto">
-  <h2 id="contexto">{t('El contexto, en cifras', 'El context en xifres')}</h2>
-  <p class="entradilla">
-    {veces && tramo ? (
-      <>
-        {tramo[0].toUpperCase() + tramo.slice(1)}{t(
-          ', la Agencia Española de Protección de Datos (AEPD) recibió',
-          ', l’Agència Espanyola de Protecció de Dades (AEPD) va rebre',
-        )}{' '}
-        <strong>
-          {decimal(veces)} {t('veces las notificaciones de todo', 'vegades el nombre de notificacions de tot el')} {previo}
-        </strong>
-        .
-      </>
-    ) : (
-      <>
-        {t('Brechas notificadas a la', 'Bretxes notificades a')} <strong>{t(
-          'Agencia Española de Protección de Datos (AEPD)',
-          'l’Agència Espanyola de Protecció de Dades (AEPD)',
-        )}</strong>.
-      </>
-    )}
-  </p>
-  <Claves />
-  <figure class="grafica">
-    <h3>{t('Notificaciones de brechas al mes', 'Notificacions de bretxes al mes')}</h3>
-    <p class="aclaracion">
-      {t('Bajo cada año, su total.', 'Sota cada any, el total.')} {year} {t(`llega hasta ${mesSolo}`, `inclou dades fins al mes ${deMes(mesSolo)}`)}.
-    </p>
-    <Columnas
-      serie={notificaciones}
-      etiqueta={t('Notificaciones de brechas al mes', 'Notificacions de bretxes al mes')}
-      unidad={t('notificaciones', 'notificacions')}
-      formato={numero}
-    />
-    <p class="aclaracion">
-      {t(
-        'Cuando falla un proveedor, cada organización afectada puede enviar su propia notificación.',
-        'Quan falla un proveïdor, cada organització afectada pot enviar la seva pròpia notificació.',
-      )}{' '}
-      <a href={enlace('/estadisticas/#lectura')}>{t('Cómo leer estos datos', 'Com cal llegir aquestes dades')}</a>
-    </p>
+  <h2 id="contexto">El registro, en números</h2>
+  <p class="entradilla">En <strong>{conRut} de las {plural(brechas.length, 'brecha', 'brechas')}</strong> que hemos documentado pudo quedar expuesto el RUT, un número que no se puede cambiar.</p>
+  <dl class="claves">
+    <div><dt>{brechas.length === 1 ? 'brecha documentada' : 'brechas documentadas'} <small>con fuentes públicas</small></dt><dd>{numero(brechas.length)}</dd></div>
+    <div><dt>{entidades.length === 1 ? 'entidad' : 'entidades'} <small>empresas y organismos</small></dt><dd>{numero(entidades.length)}</dd></div>
+    <div><dt>{confirmadas.valor === 1 ? 'confirmada' : 'confirmadas'} <small>por la entidad o una autoridad</small></dt><dd>{numero(confirmadas.valor)}</dd></div>
+    <div><dt>del sector público <small>organismos y empresas del Estado</small></dt><dd>{numero(publicas)}</dd></div>
+  </dl>
+  <figure class="grafica" aria-labelledby="c-anio">
+    <h3 id="c-anio">Brechas por año</h3>
+    <p class="aclaracion">Año en que se conoció cada caso del registro.</p>
+    <ColumnasAnio datos={porAnio(brechas)} />
+    <p class="aclaracion">Son las fichas que hemos documentado, no todas las brechas ocurridas en Chile. <a href="/estadisticas/#lectura">Cómo leer estos datos</a></p>
   </figure>
   <div class="pareja">
-    <figure class="grafica">
-      <h3>{t('Cómo se producen', 'Com es produeixen')}</h3>
-      <p class="aclaracion">{t(
-        `Las cinco vías más citadas en ${mes}`,
-        `Les cinc vies més citades durant el mes ${deMes(mes)}`,
-      )}.</p>
-      <Barras datos={medios} total={formulario} />
-      <p class="aclaracion">
-        {t(
-          'Una misma notificación puede indicar varias vías, así que los porcentajes suman más de 100.',
-          'Una mateixa notificació pot indicar diverses vies i, per això, els percentatges sumen més de 100.',
-        )}
-      </p>
+    <figure class="grafica" aria-labelledby="c-dato">
+      <h3 id="c-dato">Qué se expone más</h3>
+      <p class="aclaracion">Los seis datos más repetidos. Una brecha puede contar en varios.</p>
+      <Barras datos={porCategoria(brechas).filter((d) => d.clave !== 'otros').slice(0, 6)} enlace={filtro('dato')} />
     </figure>
-    <figure class="grafica">
-      <h3>{t('Gravedad para las personas', 'Gravetat per a les persones')}</h3>
-      <p class="aclaracion">{t('Según la organización que notifica.', 'Segons l’organització que ho notifica.')}</p>
-      <Barras
-        datos={severidad}
-        total={formulario}
-        clase={(_, i) => (i < 3 ? 'nivel' + i : i === 3 ? 'neutro' : 'desconocido')}
-      />
+    <figure class="grafica" aria-labelledby="c-riesgo">
+      <h3 id="c-riesgo">Riesgo para las personas</h3>
+      <p class="aclaracion">Es <a href="/criterios/#riesgo">nuestra estimación</a>, no una valoración oficial.</p>
+      <Barras datos={porRiesgo(brechas)} enlace={filtro('riesgo')} clase={(_, i) => 'nivel' + i} />
     </figure>
   </div>
-  <a class="mas" href={enlace('/estadisticas/')}>
-    {t('Ver todas las estadísticas', 'Consulta totes les estadístiques')} <Icon name="arrow" size={17} />
-  </a>
-  <p class="fuente">
-    <Externo href={url}>{t(`Fuente: informe de la AEPD de ${mes}`, `Informe de l’AEPD del mes ${deMes(mes)}`)} (PDF)</Externo>
-    <a href={descargas.csv} download>
-      {t('Descargar CSV', 'Descarrega el CSV')}
-    </a>
-    <a href={descargas.json} download>
-      {t('Descargar JSON', 'Descarrega el JSON')}
-    </a>
-  </p>
+  <a class="mas" href="/estadisticas/">Ver todas las estadísticas <Icon name="arrow" size={17} /></a>
+  <p class="fuente"><a href="/datos/brechas.csv" download>Descargar CSV</a> <a href="/datos/brechas.json" download>Descargar JSON</a></p>
 </section>

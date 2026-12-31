@@ -1,0 +1,33 @@
+name: Problema o mejora de la web
+description: Algo que no funciona, no se entiende o se puede mejorar
+title: '[Web] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Este formulario es público.** No pegues RUT, nombres de víctimas, correos, teléfonos, contraseñas, capturas ni muestras de una filtración, y tampoco enlaces a ellas.
+
+        Si es un fallo de seguridad, no lo describas aquí. Sigue la política de la pestaña **Security**.
+  - type: input
+    id: pagina
+    attributes:
+      label: Página
+  - type: textarea
+    id: detalle
+    attributes:
+      label: Qué ocurre y qué esperabas
+      description: Si es un error, añade los pasos para repetirlo.
+    validations:
+      required: true
+  - type: input
+    id: entorno
+    attributes:
+      label: Navegador y dispositivo
+      description: Indica también si usas lector de pantalla, zoom u otra ayuda técnica.
+  - type: checkboxes
+    id: privacidad
+    attributes:
+      label: Antes de enviar
+      options:
+        - label: No incluí datos personales, muestras ni enlaces a filtraciones.
+          required: true

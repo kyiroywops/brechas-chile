@@ -1,0 +1,35 @@
+{
+  "id": "ind",
+  "nombre": "Instituto Nacional de Deportes",
+  "sector": "Deporte",
+  "publica": "organismo",
+  "fecha": "2024-09-16",
+  "incidente": null,
+  "deteccion": null,
+  "estado": "denunciada",
+  "riesgo": "Medio",
+  "riesgoMotivo": "Datos de perfil y contraseñas protegidas con un cifrado resistente (bcrypt), no legibles directamente. El riesgo sube si repetías esa contraseña en otros servicios.",
+  "titulo": "Registran una filtración atribuida al Instituto Nacional de Deportes",
+  "resumen": "Have I Been Pwned incorporó unas 320 mil cuentas de correo asociadas al IND.",
+  "hechos": "El servicio Have I Been Pwned incorporó el 16 de septiembre de 2024 una filtración atribuida al Instituto Nacional de Deportes de Chile. Registra 1,7 millones de filas y cerca de 320 mil correos únicos. Los registros más recientes son de agosto de 2022, por lo que podría tratarse de un conjunto antiguo.",
+  "datos": "nombre, correo electrónico, usuario, fecha de nacimiento, género, contraseña cifrada (hash bcrypt)",
+  "expuestos": [
+    "nombre",
+    "correo",
+    "nacimiento",
+    "contrasena",
+    "otros"
+  ],
+  "respuesta": "No se encontró una declaración pública del IND ni de una autoridad en las fuentes revisadas.",
+  "consejo": "Si tenías cuenta en un sitio del IND, cambia esa contraseña en todos los servicios donde la repetías y activa la verificación en dos pasos.",
+  "vinculoChile": "Organismo público chileno; el registro corresponde a su dominio ind.cl.",
+  "porConfirmar": "El caso se apoya en una sola fuente, que marca los datos como verificados, pero no se encontró un reconocimiento del IND ni de una autoridad. Tampoco consta cuándo se extrajeron los datos.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "Have I Been Pwned · Instituto Nacional de Deportes de Chile Data Breach",
+      "url": "https://haveibeenpwned.com/Breach/InstitutoNacionalDeDeportesDeChile",
+      "respalda": "Cantidad de filas y correos, categorías de datos y antigüedad de los registros. La fecha de incorporación consta en su API pública."
+    }
+  ]
+}

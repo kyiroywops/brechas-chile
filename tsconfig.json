@@ -1,6 +1,6 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "node_modules", "e2e"],
-  "compilerOptions": { "types": ["astro/client"] }
+  "exclude": ["dist", "node_modules"],
+  "compilerOptions": { "types": ["astro/client", "node"], "allowImportingTsExtensions": true, "noEmit": true }
 }

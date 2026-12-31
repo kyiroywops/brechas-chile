@@ -1,14 +1,10 @@
 ---
-import { riesgos, type Riesgo } from '../data/registro'
-import { idioma, nivel as traducirNivel } from '../data/idioma'
+import { riesgos, type Riesgo } from '../lib/tipos'
 
-const { ca } = idioma(Astro.url)
 interface Props {
   nivel: Riesgo
-  /** Deja solo las barras. Los lectores de pantalla siguen leyendo el nivel. */
-  soloIcono?: boolean
 }
-const { nivel, soloIcono } = Astro.props
+const { nivel } = Astro.props
 ---
 
-<span class={'risk level' + riesgos.indexOf(nivel)}>{soloIcono ? <span class="sr">{traducirNivel(nivel, ca)}</span> : traducirNivel(nivel, ca)}</span>
+<span class={'risk level' + riesgos.indexOf(nivel)}>{nivel}</span>

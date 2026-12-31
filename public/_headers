@@ -5,48 +5,57 @@
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
+/
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
 /brecha/*
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
-/empresa/*
+/brechas/
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
-/2026/
+/entidad/*
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
-/aviso-legal/
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
-/conectar/
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
-/criterios/
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
-/cve/
+/entidades/
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 /estadisticas/
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
-/manifiesto/
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
 /guias/*
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
-/mis-empresas/
+/mis-entidades/
   Cross-Origin-Opener-Policy: same-origin
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
-/plazos/
+/manifiesto/
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
-/proveedores/
+/criterios/
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
-/sanciones/
+/aviso-legal/
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
+/avisar/
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+/datos/
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+/datos/brechas.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/datos/brechas.csv
+  Content-Type: text/csv; charset=utf-8
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 /rss.xml
   Content-Type: application/rss+xml; charset=utf-8
   Cache-Control: public, max-age=300
 /sitemap.xml
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/robots.txt
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/site.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/tema.js
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
-/logos/*
-  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
-/medios/*
-  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
-/midudev.webp
-  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 /huella.svg
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 /favicon.ico
@@ -57,21 +66,5 @@
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 /icon-512.png
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
-/site.webmanifest
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-/capturas/*
-  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
-/sw.js
-  Cache-Control: no-cache
-/robots.txt
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-/precarga.json
-  Content-Type: application/speculationrules+json
-  Cache-Control: public, max-age=86400
-/registro.png
-  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
-/og/*
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-/datos/*
-  X-Robots-Tag: noindex
+/og.png
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400

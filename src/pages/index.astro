@@ -2,75 +2,55 @@
 import Layout from '../components/Layout.astro'
 import '../styles/registro.css'
 import '../styles/portada.css'
-import '../styles/etiquetas-iconos.css'
+import '../styles/graves.css'
 import Ayuda from '../components/Ayuda.astro'
 import AyudaRiesgo from '../components/AyudaRiesgo.astro'
 import Buscador from '../components/Buscador.astro'
 import Contexto from '../components/Contexto.astro'
 import Explorar from '../components/Explorar.astro'
-import { filasBrechas } from '../data/filas'
-import Graves from '../components/Graves.astro'
-import Icon from '../components/Icon.astro'
 import Huella from '../components/Huella.astro'
+import Icon from '../components/Icon.astro'
+import Monograma from '../components/Monograma.astro'
 import NotaRegistro from '../components/NotaRegistro.astro'
-import Medios from '../components/Medios.astro'
-import { leerIndice } from '../data/almacen'
-import { masGraves } from '../data/consultas'
-import { slug } from '../data/registro'
-import { idioma } from '../data/idioma'
+import Riesgo from '../components/Riesgo.astro'
+import Tabla from '../components/Tabla.astro'
+import { brechas, entidades, riesgos, rutaBrecha, ultimaRevision } from '../lib/registro'
+import { fecha, plural } from '../lib/textos'
+import { sitio } from '../sitio'
 
-const { ca, t, enlace } = idioma(Astro.url)
-export const prerender = false
-
-const indice = await leerIndice(ca)
-const { revision, ...recuento } = indice.totales
-const ultimas = indice.brechas.slice(0, 10)
-const graves = masGraves(indice.brechas)
-const anios = indice.anios()
-const sectores = indice.sectores()
-const { brechas, empresas, instituciones } = recuento
+// Solo casos confirmados: destacar uno sin confirmar lo daría por cierto. De los más recientes, los de mayor riesgo.
+const graves = brechas.filter((b) => b.estado === 'confirmada').slice(0, 12).toSorted((a, b) => riesgos.indexOf(a.riesgo) - riesgos.indexOf(b.riesgo)).slice(0, 4)
 ---
 
-<Layout
-  title={t('Registro de brechas de seguridad en España', 'Registre de bretxes de seguretat a Espanya')}
-  description={ca ? `Consulta ${brechas} bretxes de seguretat i filtracions de dades de ${empresas} empreses i ${instituciones} institucions a Espanya. Cerca una entitat i mira què es va exposar.` : `Consulta ${brechas} brechas de seguridad y filtraciones de datos de ${empresas} empresas y ${instituciones} instituciones en España. Busca una entidad y mira qué se expuso.`}
-  items={ultimas.map((b) => '/brecha/' + slug(b) + '/')}
-  {revision}
-  transiciones
-  sprite
->
+<Layout title="Registro de brechas de seguridad en Chile" description={`Consulta ${plural(brechas.length, 'brecha', 'brechas')} de seguridad y exposición de datos personales de ${plural(entidades.length, 'entidad', 'entidades')} en Chile, con sus fuentes públicas.`} revision={ultimaRevision}>
   <section class="intro">
     <Huella />
-    <h1>
-      brechas.es{' '}
-      <span>{t(
-        'Registro público de brechas de seguridad y\u00a0exposición de datos personales en España',
-        'Registre públic de bretxes de seguretat i\u00a0exposició de dades personals a Espanya',
-      )}</span>
-    </h1>
-    <a class="enlace-anual" href={enlace('/2026/')}>
-      <svg viewBox="0 0 22 22" width="21" height="21" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
-        <path stroke="#ff6c92" d="M2 12C2 4 9 1 14 3" />
-        <path stroke="#ffbc68" d="M5 16C8 11 5 7 11 7S14 13 18 17M18 5Q21 8 20 12" />
-        <path stroke="#aa9fff" d="M8 19Q11 15 11 11M13 16l2 4" />
-      </svg>
-      {t('La huella de 2026', 'L’empremta del 2026')} <Icon name="arrow" />
-    </a>
+    <h1>{sitio.nombre} <span>{sitio.lema}</span></h1>
   </section>
-  <Graves brechas={graves} />
-  <section aria-label={t('Últimas brechas', 'Últimes bretxes')} id="registro">
-    <Buscador vista="brechas" {anios} {sectores} {recuento} />
-    <div id="resultados" set:html={filasBrechas(ultimas, {}, 0, ca)} />
-    <AyudaRiesgo />
-    <a class="todas" href={enlace('/brechas/')}>
-      {t(`Ver las ${brechas} brechas`, `Mostra les ${brechas} bretxes`)} <Icon name="arrow" size={17} />
-    </a>
-    <p class="sr" aria-live="polite" id="total"></p>
+  {graves.length > 0 && <section class="graves" aria-labelledby="graves">
+    <h2 id="graves">Confirmadas de mayor riesgo, entre las más recientes</h2>
+    <div class="tira">
+      {graves.map((b) => (
+        <a class="grave" href={rutaBrecha(b)}>
+          <strong><Monograma nombre={b.nombre} /><span>{b.nombre}</span></strong>
+          <span class="expuesto"><span>{b.resumen}</span></span>
+          <span class="pie"><Riesgo nivel={b.riesgo} /><time datetime={b.fecha}>{fecha(b.fecha, true)}</time></span>
+        </a>
+      ))}
+    </div>
+  </section>}
+  <section aria-labelledby="ultimas">
+    <h2 id="ultimas" class="sr">Últimas brechas</h2>
+    <Buscador />
+    <p class="sr" id="total" role="status"></p>
+    <Tabla {brechas} tope={10} />
+    <p class="sin-resultados" id="vacio" hidden>No hay fichas con esos criterios. Que una entidad no aparezca no significa que nunca haya tenido una brecha.</p>
+    <a class="todas" id="todas" href="/brechas/">{brechas.length === 1 ? 'Ver el registro' : `Ver las ${brechas.length} brechas`} <Icon name="arrow" size={17} /></a>
     <NotaRegistro />
   </section>
-  <Explorar vista="brechas" {indice} />
+  <Explorar />
   <Ayuda />
   <Contexto />
-  <Medios />
-  <script src="../buscador-portada.ts"></script>
+  <AyudaRiesgo />
 </Layout>
+<script src="../scripts/registro.ts"></script>

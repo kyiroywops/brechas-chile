@@ -1,0 +1,52 @@
+{
+  "id": "clinicadavila",
+  "nombre": "Clínica Dávila",
+  "sector": "Salud",
+  "publica": null,
+  "fecha": "2025-12-19",
+  "incidente": "2025-12-18",
+  "deteccion": null,
+  "estado": "confirmada",
+  "riesgo": "Muy alto",
+  "riesgoMotivo": "Los datos de salud son sensibles y no se pueden cambiar. La clínica reconoció que hubo información sustraída y divulgada, según la prensa.",
+  "titulo": "Sustracción de información de pacientes de Clínica Dávila",
+  "resumen": "La clínica confirmó la sustracción de datos de pacientes; no se conoce cuántos son.",
+  "hechos": "Clínica Dávila sufrió un ataque informático el 18 de diciembre de 2025, según la prensa, y al día siguiente reconoció un incidente provocado por terceros. El 31 de diciembre indicó que pudo haber acceso temporal a información personal sensible de pacientes. En marzo de 2026 la prensa informó que la clínica reconoció la sustracción y divulgación de información.",
+  "datos": "fichas clínicas, diagnósticos, resultados de exámenes, copias de cédulas de identidad (según el Sernac, en condicional, y la prensa; la clínica habló de información personal sensible)",
+  "expuestos": [
+    "documento",
+    "salud"
+  ],
+  "respuesta": "La clínica activó protocolos, encargó un análisis forense, avisó a las autoridades y anunció acciones legales. El Sernac le pidió antecedentes en un plazo de 10 días hábiles. En marzo de 2026 se informó que había comenzado a contactar individualmente a las personas afectadas.",
+  "consejo": "Si te contactan en nombre de la clínica, confirma por sus canales oficiales antes de entregar datos o pagar. No busques ni compartas los archivos: denuncia cualquier intento de extorsión a la PDI.",
+  "vinculoChile": "Prestador de salud ubicado en Santiago; la información corresponde a sus pacientes.",
+  "porConfirmar": "No se ha informado cuántos pacientes fueron afectados. Tampoco hay un detalle oficial de los tipos de datos divulgados: los que se mencionan provienen de la prensa y del oficio del Sernac.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "Emol · Clínica Dávila sufre hackeo y encarga análisis forense para evaluar el impacto del ataque",
+      "url": "https://www.emol.com/noticias/Nacional/2025/12/19/1186381/hackean-sitio-web-clinica-davila.html",
+      "respalda": "Fecha en que se conoció, ataque de la tarde anterior y primer comunicado de la clínica."
+    },
+    {
+      "titulo": "SERNAC · SERNAC oficia a Clínica Dávila tras incidente de ciberseguridad",
+      "url": "https://www.sernac.cl/portal/604/w3-article-87923.html",
+      "respalda": "Oficio, plazo de 10 días hábiles y categorías de datos, en condicional."
+    },
+    {
+      "titulo": "Meganoticias · Hackers acceden a datos de la Clínica Dávila",
+      "url": "https://www.meganoticias.cl/nacional/510831-hackers-ciberataque-clinica-davila-datos-personales-pacientes-31-12-2025.html",
+      "respalda": "Declaración de la clínica del 31 de diciembre sobre posible acceso a información sensible."
+    },
+    {
+      "titulo": "T13 · Clínica Dávila anuncia acciones legales tras filtración de datos de pacientes",
+      "url": "https://www.t13.cl/noticia/nacional/clinica-davila-asegura-contactara-pacientes-resulten-afectados-por-filtracion-31-12-2025",
+      "respalda": "Fecha del 18 de diciembre, análisis forense y compromiso de contactar a los afectados."
+    },
+    {
+      "titulo": "SuperGeek · Clínica Dávila confirma publicación de 180GB de datos robados por hackers",
+      "url": "https://www.supergeek.cl/noticias/tecnologia/ciberseguridad/clinica-davila-confirma-publicacion-de-180gb-de-datos-robados-por-hackers/2026-03-19/123410.html",
+      "respalda": "Reconocimiento de la sustracción y divulgación, y notificación individual."
+    }
+  ]
+}
