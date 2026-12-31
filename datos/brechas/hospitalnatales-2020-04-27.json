@@ -1,0 +1,39 @@
+{
+  "id": "hospitalnatales",
+  "nombre": "Hospital de Puerto Natales",
+  "sector": "Salud",
+  "publica": "organismo",
+  "fecha": "2020-04-27",
+  "incidente": null,
+  "deteccion": null,
+  "estado": "confirmada",
+  "riesgo": "Muy alto",
+  "riesgoMotivo": "Une RUT y domicilio con un diagnóstico o sospecha de COVID-19, en una ciudad pequeña.",
+  "titulo": "Difunden una lista de pacientes con COVID-19 y casos sospechosos en Puerto Natales",
+  "resumen": "La lista circuló en redes sociales con nombre, RUT y domicilio. El hospital presentó una querella.",
+  "hechos": "Durante el fin de semana del 25 y 26 de abril de 2020 circuló en redes sociales una lista de personas con COVID-19 y de casos sospechosos o contactos estrechos de Puerto Natales. El director subrogante del Hospital Dr. Augusto Essmann reconoció que se divulgó información personal y sensible de pacientes. La seremi de Salud de Magallanes confirmó la circulación de la lista y dijo que esos documentos eran confidenciales.",
+  "datos": "nombre, RUT, domicilio y condición de caso positivo, sospechoso o contacto estrecho de COVID-19",
+  "expuestos": [
+    "nombre",
+    "rut",
+    "direccion",
+    "salud"
+  ],
+  "respuesta": "El hospital presentó una querella el 27 de abril y anunció una investigación sumaria. La autoridad sanitaria informó que el hecho fue denunciado a la Fiscalía.",
+  "consejo": "Si estabas en la lista, desconfía de quien use esos datos para contactarte. No compartas copias del listado.",
+  "vinculoChile": "Hospital público de la Región de Magallanes y pacientes de Puerto Natales.",
+  "porConfirmar": "No está establecido de dónde salió la lista: el hospital reconoció la divulgación y se querelló, pero eso no prueba que se originara allí. Tampoco constan cuántas personas figuraban ni el resultado de la causa.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "El Desconcierto · Administración de Hospital de Puerto Natales presenta querella por filtración de lista con pacientes y sospechosos de COVID-19",
+      "url": "https://eldesconcierto.cl/2020/04/27/administracion-de-hospital-de-puerto-natales-presenta-querella-por-filtracion-de-lista-con-pacientes-y-sospechosos-de-covid-19",
+      "respalda": "Reconocimiento del hospital, querella e investigación sumaria."
+    },
+    {
+      "titulo": "El Pingüino · Autoridades preocupadas por filtración de datos de pacientes Covid-19 en Natales",
+      "url": "https://www.elpinguino.com/cronica/autoridades-preocupadas-por-filtracion-de-datos-de-pacientes-covid-19-en-natales",
+      "respalda": "Categorías de datos, circulación en redes, confirmación de la seremi y denuncia a la Fiscalía."
+    }
+  ]
+}

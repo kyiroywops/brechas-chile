@@ -1,0 +1,52 @@
+{
+  "id": "facebook",
+  "nombre": "Facebook",
+  "sector": "Tecnología",
+  "publica": null,
+  "fecha": "2021-04-03",
+  "incidente": null,
+  "deteccion": null,
+  "estado": "confirmada",
+  "riesgo": "Alto",
+  "riesgoMotivo": "Une el nombre con el número de celular de millones de personas, datos que casi no cambian y sirven para estafas dirigidas.",
+  "titulo": "Publican datos de 533 millones de cuentas de Facebook, casi 7 millones de Chile",
+  "resumen": "Facebook reconoció que los datos se extrajeron de su plataforma antes de septiembre de 2019.",
+  "hechos": "El 3 de abril de 2021 se informó que los datos de unos 533 millones de cuentas de Facebook se habían publicado gratis en internet. La empresa reconoció que terceros los extrajeron de perfiles de su plataforma, antes de septiembre de 2019, abusando de la herramienta para importar contactos. La firma Hudson Rock contó 6.889.083 cuentas de Chile. En noviembre de 2022 la autoridad irlandesa de protección de datos multó a Meta con 265 millones de euros tras investigar el caso.",
+  "datos": "número de celular, nombre y, en parte de los registros, género, estado civil, ubicación, correo, fecha de nacimiento y ocupación",
+  "expuestos": [
+    "telefono",
+    "nombre",
+    "correo",
+    "nacimiento",
+    "ubicacion",
+    "laborales",
+    "otros"
+  ],
+  "respuesta": "Facebook dijo que cambió la herramienta en 2019, que no hubo intrusión en sus sistemas y que los datos no incluían contraseñas ni información financiera o de salud.",
+  "consejo": "Revisa en Facebook quién puede encontrarte por tu número de teléfono. Desconfía de llamadas o mensajes que usen tu nombre para pedir códigos, claves o dinero.",
+  "vinculoChile": "Hudson Rock contó 6.889.083 cuentas de Chile y un especialista chileno que analizó los datos describió sus campos a La Tercera. Facebook reconoció la extracción, sin separar por país.",
+  "porConfirmar": "La empresa reconoció la extracción, pero no la cifra de Chile, que es una estimación de la firma Hudson Rock. Tampoco consta el día en que se extrajeron los datos.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "Facebook · The Facts on News Reports About Facebook Data",
+      "url": "https://about.fb.com/news/2021/04/facts-on-news-reports-about-facebook-data/",
+      "respalda": "Reconocimiento de la empresa, método, período, datos excluidos y cambios de 2019."
+    },
+    {
+      "titulo": "T13 · Filtran datos de más 500 millones de usuarios de Facebook: Casi 7 millones serían cuentas de Chile",
+      "url": "https://www.t13.cl/noticia/mundo/publican-datos-usuarios-mas-500-millones-cuentas-facebook-05-04-2021",
+      "respalda": "Cifra de 6.889.083 cuentas de Chile atribuida a Hudson Rock y total mundial."
+    },
+    {
+      "titulo": "La Tercera · ¿Debo cambiar mi contraseña? ¿Fui parte de la filtración?",
+      "url": "https://www.latercera.com/que-pasa/noticia/debo-cambiar-mi-contrasena-fui-parte-de-la-filtracion-que-sabemos-del-hackeo-a-facebook-y-los-7-millones-de-datos-de-chilenos/H4PNDLKMG5A3PBSDHOLESWB2OA/",
+      "respalda": "Casi 7 millones de registros de Chile y campos descritos por un especialista que los analizó."
+    },
+    {
+      "titulo": "Data Protection Commission (Irlanda) · Decision in Facebook “Data Scraping” Inquiry",
+      "url": "https://www.dataprotection.ie/en/news-media/press-releases/data-protection-commission-announces-decision-in-facebook-data-scraping-inquiry",
+      "respalda": "Investigación, infracciones y multa de 265 millones de euros."
+    }
+  ]
+}

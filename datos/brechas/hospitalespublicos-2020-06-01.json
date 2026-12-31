@@ -1,0 +1,33 @@
+{
+  "id": "hospitalespublicos",
+  "nombre": "Hospitales y servicios de salud públicos",
+  "sector": "Salud",
+  "publica": "organismo",
+  "fecha": "2020-06-01",
+  "incidente": null,
+  "deteccion": null,
+  "estado": "confirmada",
+  "riesgo": "Muy alto",
+  "riesgoMotivo": "Diagnósticos e informes médicos con nombre y apellido, algunos de menores de edad, a la vista de cualquiera.",
+  "titulo": "Doce hospitales y seis servicios de salud publicaron datos de pacientes en compras",
+  "resumen": "El Consejo para la Transparencia halló diagnósticos y fichas de pacientes en el portal de compras públicas.",
+  "hechos": "El Consejo para la Transparencia revisó cerca de 120 mil órdenes de compra de 86 organismos de salud. Detectó que 12 hospitales y 6 servicios de salud habían publicado datos personales y sensibles de pacientes en documentos accesibles para cualquiera en el portal de compras públicas. En el Hospital San Pablo de Coquimbo y el Servicio de Salud Chiloé la publicación fue masiva, según el organismo.",
+  "datos": "nombre, datos personales, diagnósticos, exámenes, tratamientos, fichas e informes médicos de pacientes, algunos menores de edad",
+  "expuestos": [
+    "nombre",
+    "salud",
+    "mensajes"
+  ],
+  "respuesta": "El Consejo ofició a la Superintendencia de Salud y ofreció apoyo técnico para subsanar la situación. También informó a la Subsecretaría de Redes Asistenciales y a ChileCompra.",
+  "consejo": "Si te atendiste en uno de esos centros y encuentras tus datos en una compra pública, pide al hospital que los oculte y guarda constancia.",
+  "vinculoChile": "Hospitales y servicios de salud públicos chilenos y sus pacientes.",
+  "porConfirmar": "No consta cuántos pacientes figuraban ni si se retiraron todos los documentos. La ficha agrupa a los 18 organismos porque la fiscalización fue una sola.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "Consejo para la Transparencia · Fiscalización del CPLT descubre vulneración de la privacidad de pacientes en compras de hospitales y servicios de salud",
+      "url": "https://www.consejotransparencia.cl/fiscalizacion-del-cplt-descubre-vulneracion-de-la-privacidad-de-pacientes-en-compras-de-hospitales-y-servicios-de-salud/",
+      "respalda": "Constatación de la autoridad, organismos, categorías de datos, alcance y medidas."
+    }
+  ]
+}

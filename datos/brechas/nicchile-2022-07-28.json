@@ -1,0 +1,31 @@
+{
+  "id": "nicchile",
+  "nombre": "NIC Chile",
+  "sector": "Tecnología",
+  "publica": "organismo",
+  "fecha": "2022-07-28",
+  "incidente": "2022-07-27",
+  "deteccion": null,
+  "estado": "confirmada",
+  "riesgo": "Bajo",
+  "riesgoMotivo": "Solo consta la divulgación de correos de contacto, que pueden usarse para mensajes fraudulentos sobre dominios.",
+  "titulo": "NIC Chile envió por error una lista de correos de contactos de dominios",
+  "resumen": "Un aviso enviado a 8.206 casillas incluía los correos de otros contactos administrativos.",
+  "hechos": "El 27 de julio de 2022 NIC Chile, que administra los dominios .CL, envió instrucciones para trasladar dominios a su sistema de cuentas. Por error, cada mensaje incluía la nómina de correos de los contactos administrativos de los dominios por trasladar. El envío alcanzó 8.206 casillas antes de ser suspendido.",
+  "datos": "correos electrónicos de contactos administrativos de dominios .CL",
+  "expuestos": [
+    "correo"
+  ],
+  "respuesta": "NIC Chile suspendió el envío y la campaña, inició la reparación de la falla, pidió disculpas y reconoció que se divulgaron datos de usuarios de forma involuntaria.",
+  "consejo": "Si administras un dominio .CL, desconfía de correos que pidan pagos o claves para conservarlo. Entra al sitio de NIC Chile escribiendo tú la dirección.",
+  "vinculoChile": "NIC Chile, centro de la Universidad de Chile, administra el registro de dominios .CL y reconoció la divulgación.",
+  "porConfirmar": "Las 8.206 casillas son las que recibieron el mensaje. No consta cuántas personas figuraban en la nómina, y parte de los correos podría ser de organizaciones.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "NIC Chile · NIC Chile reporta error en envío de correos a clientes",
+      "url": "https://www.nic.cl/anuncios/20220728-error.html",
+      "respalda": "Error, fecha, datos divulgados, número de casillas y medidas."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "falabella",
+  "nombre": "Falabella Retail",
+  "sector": "Comercio",
+  "publica": null,
+  "fecha": "2018-08-28",
+  "incidente": null,
+  "deteccion": null,
+  "estado": "confirmada",
+  "riesgo": "Alto",
+  "riesgoMotivo": "El nombre junto al RUT y la relación laboral facilita la suplantación, aunque eran datos antiguos y sin información financiera conocida.",
+  "titulo": "Difunden datos de trabajadores y extrabajadores de Falabella Retail",
+  "resumen": "La empresa reconoció que eran datos de colaboradores, con fecha de 2015, y apuntó a un exproveedor.",
+  "hechos": "El 28 de agosto de 2018 se difundió en redes sociales un archivo con datos de trabajadores de Falabella. La empresa precisó que era información de colaboradores y excolaboradores de Falabella Retail, no de su banco, que databa de junio de 2015 y que correspondería a una base usada en el pasado por un proveedor externo. La Superintendencia de Bancos también describió listados de colaboradores y descartó, por su antigüedad, que salieran de la propia entidad.",
+  "datos": "nombre, RUT, correo institucional y división de la empresa (según BioBioChile; la empresa habló de información de colaboradores y excolaboradores)",
+  "expuestos": [
+    "nombre",
+    "rut",
+    "correo",
+    "laborales"
+  ],
+  "respuesta": "Falabella dijo que seguía investigando la fuente de los datos. La Superintendencia de Bancos informó que las entidades afectadas habían activado sus protocolos y que la información no tenía valor transaccional.",
+  "consejo": "Si trabajaste en Falabella Retail hasta 2015, desconfía de quien use tu RUT o tu antiguo cargo para parecer legítimo. Verifica por un canal oficial antes de entregar datos.",
+  "vinculoChile": "Los registros incluían RUT, según BioBioChile, y el regulador bancario chileno se pronunció sobre el caso.",
+  "porConfirmar": "No consta cuántas personas figuraban ni el resultado de la investigación. Los campos los describe la prensa, no la empresa, que habló del proveedor externo como origen posible.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "Diario Financiero · Nuevos hackeos: BancoEstado es víctima de filtración de base de datos de clientes y Falabella Retail de sus trabajadores",
+      "url": "https://www.df.cl/empresas/banca-instituciones-financieras/nuevos-hackeos-bancoestado-es-victima-de-filtracion-de-base-de-datos-de",
+      "respalda": "Reconocimiento de la empresa, antigüedad de los datos y posible origen en un proveedor externo."
+    },
+    {
+      "titulo": "BioBioChile · Tres en menos de 24 horas: Filtran supuestos datos personales de trabajadores de Falabella",
+      "url": "https://www.biobiochile.cl/noticias/nacional/chile/2018/08/28/tres-en-menos-de-24-horas-filtran-datos-personales-de-trabajadores-de-banco-falabella.shtml",
+      "respalda": "Fecha de la difusión y categorías de datos."
+    },
+    {
+      "titulo": "El Clarín · Hackers filtran datos de 80 mil clientes del BancoEstado y eliminan a deudores de DICOM",
+      "url": "https://archivo.elclarin.cl/2018/08/29/hackers-filtran-datos-de-80-mil-clientes-del-bancoestado-y-eliminan-a-deudores-de-dicom/",
+      "respalda": "Declaración de la Superintendencia de Bancos sobre los listados de colaboradores y su origen externo."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "minsal",
+  "nombre": "Ministerio de Salud",
+  "sector": "Salud",
+  "publica": "organismo",
+  "fecha": "2020-05-11",
+  "incidente": null,
+  "deteccion": null,
+  "estado": "confirmada",
+  "riesgo": "Medio",
+  "riesgoMotivo": "No se informó de nombres ni RUT, pero ubicar un caso en una calle podía permitir identificar a la persona enferma.",
+  "titulo": "Filtran mapas del Minsal con la ubicación de casos de COVID-19",
+  "resumen": "Los mapas situaban casos positivos a nivel de calle. El ministro confirmó que los datos eran reales.",
+  "hechos": "El 11 de mayo de 2020 un medio digital publicó mapas con casos positivos de COVID-19 ubicados con tal detalle que podía distinguirse la calle. El ministro de Salud reconoció la filtración y confirmó que los datos eran verdaderos y correspondían a los registros del ministerio. Advirtió que ese nivel de detalle hacía fácil identificar a las personas y las exponía a discriminación y violencia.",
+  "datos": "ubicación de casos positivos de COVID-19, con detalle de calle",
+  "expuestos": [
+    "salud",
+    "ubicacion"
+  ],
+  "respuesta": "El ministro lamentó la filtración y anunció una investigación, una denuncia a la policía especializada y acciones administrativas y legales.",
+  "consejo": "No difundas mapas o listas que permitan saber quién tuvo una enfermedad. Si alguien te hostiga por ello, guarda las pruebas y denuncia.",
+  "vinculoChile": "Registros del Ministerio de Salud sobre personas contagiadas en Chile.",
+  "porConfirmar": "Según las fuentes, los mapas no incluían nombres ni RUT. No constan el número de casos ubicados, cómo salieron los datos ni el resultado de la denuncia.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "Emol · «Riesgo de discriminación y violencia»: Minsal denunciará filtración de mapa georreferenciado de casos positivos",
+      "url": "https://www.emol.com/noticias/Nacional/2020/05/11/985792/Minsal-denuncia-filtracion-mapa-georreferenciado.html",
+      "respalda": "Reconocimiento del ministro, nivel de detalle, riesgo de identificación y denuncia."
+    },
+    {
+      "titulo": "CNN Chile · Ministro anunció acciones legales por filtración de mapa georreferenciado de contagiados con COVID-19",
+      "url": "https://www.cnnchile.com/pais/manalich-acciones-legales-filtracion-mapa-contagiados-covid-19/",
+      "respalda": "Confirmación de la veracidad de los datos y anuncio de investigación."
+    }
+  ]
+}

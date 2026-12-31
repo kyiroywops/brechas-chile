@@ -1,0 +1,51 @@
+{
+  "id": "seremimaule",
+  "nombre": "Seremi de Salud del Maule",
+  "sector": "Salud",
+  "publica": "organismo",
+  "fecha": "2020-03-23",
+  "incidente": null,
+  "deteccion": null,
+  "estado": "confirmada",
+  "riesgo": "Muy alto",
+  "riesgoMotivo": "Une identidad, domicilio y teléfono con la situación sanitaria de las personas al inicio de la pandemia.",
+  "titulo": "Difunden una lista de personas en seguimiento por COVID-19 en el Maule",
+  "resumen": "La nómina, con RUT, domicilio y teléfono de más de 50 personas, circuló en redes sociales.",
+  "hechos": "En marzo de 2020 se difundió en redes sociales una nómina de la Seremi de Salud del Maule con datos de más de 50 personas en seguimiento o cuarentena por COVID-19. La seremi reconoció que era un listado que manejaba su repartición, enviado a sus fiscalizadores y compartido con un correo del Ejército. El intendente dijo que incluía casos positivos; la seremi sostuvo que eran personas en seguimiento y no contagiadas.",
+  "datos": "nombre, RUT, domicilio, correo electrónico, teléfono y condición de seguimiento o cuarentena sanitaria",
+  "expuestos": [
+    "nombre",
+    "rut",
+    "direccion",
+    "correo",
+    "telefono",
+    "salud"
+  ],
+  "respuesta": "El intendente presentó una denuncia ante la Fiscalía el 24 de marzo y la Seremi ordenó una investigación sumaria. En mayo, el Ejército informó que también realizaba un sumario interno.",
+  "consejo": "Si estabas en la lista, desconfía de quien cite tus datos o tu cuarentena de entonces. No compartas copias del listado.",
+  "vinculoChile": "Autoridad sanitaria de la Región del Maule y personas en seguimiento en esa región.",
+  "porConfirmar": "Las autoridades discreparon sobre si la lista incluía casos positivos. No consta quién la difundió ni el resultado de los sumarios y de la causa penal.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "Cooperativa · Filtración de lista de pacientes positivos y en cuarentena por Covid-19 en el Maule llega a la justicia",
+      "url": "https://www.cooperativa.cl/noticias/pais/region-del-maule/filtracion-de-lista-de-pacientes-positivos-y-en-cuarentena-por-covid-19/2020-03-24/133118.html",
+      "respalda": "Reconocimiento de la seremi y del intendente, categorías de datos, número de personas, denuncia y sumario."
+    },
+    {
+      "titulo": "Cooperativa · Salud desmintió que lista filtrada sea de personas contagiadas con Covid-19 en el Maule",
+      "url": "https://www.cooperativa.cl/noticias/pais/region-del-maule/salud-desmintio-que-lista-filtrada-sea-de-personas-contagiadas-con/2020-03-25/135957.html",
+      "respalda": "Precisión de la seremi: personas en seguimiento."
+    },
+    {
+      "titulo": "Emol · Gobierno denuncia filtración de datos de contagiados con Covid-19 en Talca",
+      "url": "https://www.emol.com/noticias/Nacional/2020/03/24/980890/Gobierno-denuncia-filtracion-datos-contagiados.html",
+      "respalda": "Difusión el 23 de marzo, denuncia y reacción del Ministerio del Interior."
+    },
+    {
+      "titulo": "Cooperativa · Presentan nueva querella por filtración de lista de personas en cuarentena",
+      "url": "https://cooperativa.cl/noticias/sociedad/salud/coronavirus/presentan-nueva-querella-contra-seremi-de-salud-del-maule-por-filtracion/2020-05-03/154742.html",
+      "respalda": "La Seremi reconoce que manejaba y distribuyó las listas; sumario del Ejército."
+    }
+  ]
+}

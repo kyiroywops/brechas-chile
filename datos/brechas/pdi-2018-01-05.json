@@ -1,0 +1,39 @@
+{
+  "id": "pdi",
+  "nombre": "Policía de Investigaciones (PDI)",
+  "sector": "Administración",
+  "publica": "organismo",
+  "fecha": "2018-01-05",
+  "incidente": null,
+  "deteccion": null,
+  "estado": "confirmada",
+  "riesgo": "Alto",
+  "riesgoMotivo": "Une RUT, fecha de nacimiento y unidad de policías, lo que facilita suplantarlos, identificarlos o amenazarlos.",
+  "titulo": "Publican en internet datos personales de 610 detectives de la PDI",
+  "resumen": "Se difundieron RUT, fechas de nacimiento y unidades de 610 detectives. La PDI descartó un hackeo.",
+  "hechos": "El 5 de enero de 2018 circuló en redes sociales un listado con datos de funcionarios de la PDI publicado en internet. En total aparecían 610. La PDI descartó un ataque a sus sistemas: habló de una filtración de datos que manejaba un grupo reducido de funcionarios y de un documento antiguo con antecedentes reservados. En octubre de 2019 un tribunal condenó a un funcionario, a un exfuncionario y a un particular por delito informático.",
+  "datos": "nombre, RUT, grado, fecha de nacimiento y unidad policial",
+  "expuestos": [
+    "nombre",
+    "rut",
+    "nacimiento",
+    "laborales"
+  ],
+  "respuesta": "La PDI inició una investigación y el caso llegó a la Fiscalía. El Consejo de Defensa del Estado se querelló. El Consejo para la Transparencia calificó el hecho como de la mayor gravedad.",
+  "consejo": "Si trabajabas en la institución, desconfía de contactos que citen tu grado, unidad o RUT. No busques ni compartas el listado.",
+  "vinculoChile": "Policía chilena y sus funcionarios.",
+  "porConfirmar": "No consta en las fuentes la pena impuesta ni si la sentencia quedó firme.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "La Tercera · PDI indaga filtración de nómina con identidades de cerca de 600 detectives",
+      "url": "https://www.latercera.com/noticia/pdi-indaga-filtracion-nomina-identidades-cerca-600-detectives/",
+      "respalda": "Reconocimiento de la PDI, descarte de un ataque, investigación interna y reacción del Consejo para la Transparencia."
+    },
+    {
+      "titulo": "La Tercera · Condenan a expolicías que filtraron información personal de 610 detectives de la PDI",
+      "url": "https://www.latercera.com/nacional/noticia/condenan-expolicias-filtraron-informacion-personal-610-detectives-la-pdi/865069/",
+      "respalda": "Cifra, categorías de datos, condenas y querella del Consejo de Defensa del Estado."
+    }
+  ]
+}
