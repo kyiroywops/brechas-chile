@@ -1,0 +1,44 @@
+{
+  "id": "canvas",
+  "nombre": "Canvas (Instructure)",
+  "sector": "Educación",
+  "publica": null,
+  "fecha": "2026-05-01",
+  "incidente": null,
+  "deteccion": "2026-04-29",
+  "estado": "confirmada",
+  "riesgo": "Medio",
+  "riesgoMotivo": "Datos de contacto y mensajes, útiles para engaños dirigidos; sin contraseñas según el proveedor.",
+  "titulo": "Canvas: exposición de datos en una plataforma usada por universidades chilenas",
+  "resumen": "El proveedor confirmó el robo; el alcance en cada institución chilena no es público.",
+  "hechos": "Instructure, la empresa que opera Canvas, detectó el 29 de abril de 2026 actividad no autorizada, hizo público el incidente el 1 de mayo y confirmó la extracción de datos. El 7 de mayo hubo un segundo acceso que alteró páginas de la plataforma, sin nueva extracción según la empresa. Ese día los atacantes difundieron una lista de instituciones que incluía universidades e institutos chilenos. Es una afirmación de los atacantes: aparecer en ella no prueba que se extrajeran datos de esa institución.",
+  "datos": "Según la empresa, nombres de usuario, correos, nombres de cursos, información de matrícula y mensajes. Diario Financiero añade que reconoció nombres y números de identificación estudiantil. La empresa dijo no tener evidencia de filtración de contraseñas ni de datos financieros.",
+  "expuestos": [
+    "nombre",
+    "correo",
+    "laborales",
+    "mensajes"
+  ],
+  "respuesta": "Instructure revocó el acceso, contrató especialistas externos y anunció para julio el inicio de la entrega de datos a las instituciones afectadas. También dijo haber llegado a un acuerdo con los atacantes y recibido registros de la destrucción de los datos. La Universidad Andrés Bello suspendió sus actividades en línea el 7 de mayo y aisló sus comunicaciones con la empresa.",
+  "consejo": "Desconfía de correos sobre notas, pagos o claves que mencionen tus cursos y entra a la plataforma escribiendo tú la dirección.",
+  "vinculoChile": "Varias instituciones chilenas usan Canvas. La UTEM y la Universidad Andrés Bello contaron a Diario Financiero cómo respondieron al incidente, sin confirmar que se extrajeran datos de sus estudiantes.",
+  "porConfirmar": "No se sabe de qué instituciones chilenas se extrajeron datos ni de cuántas personas. Figurar en la lista de los atacantes no lo demuestra. Tampoco se puede comprobar de forma independiente que los datos fueran destruidos.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "Instructure · Security Incident Update & FAQs",
+      "url": "https://www.instructure.com/incident_update",
+      "respalda": "Detección, categorías de datos, segundo acceso, acuerdo con los atacantes y entrega de datos a las instituciones."
+    },
+    {
+      "titulo": "Diario Financiero · Hackeo a Canvas: estas son las universidades chilenas que se vieron afectadas",
+      "url": "https://www.df.cl/df-mas/coffee-break/hackeo-a-canvas-estas-son-las-universidades-chilenas-que-se-vieron",
+      "respalda": "Instituciones chilenas de la lista, declaraciones de la UTEM y la Unab, y datos reconocidos por la empresa."
+    },
+    {
+      "titulo": "UOC · Un incidente de seguridad del proveedor Canvas afecta a la UOC",
+      "url": "https://www.uoc.edu/es/news/2026/un-incidente-de-seguridad-del-proveedor-canvas-afecta-a-la-uoc",
+      "respalda": "Fecha en que Instructure hizo público el incidente. Es una universidad española."
+    }
+  ]
+}

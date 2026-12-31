@@ -1,0 +1,39 @@
+{
+  "id": "hospitalclinicouchile",
+  "nombre": "Hospital Clínico de la Universidad de Chile",
+  "sector": "Salud",
+  "publica": "organismo",
+  "fecha": "2026-09-30",
+  "incidente": null,
+  "deteccion": "2026-09-20",
+  "estado": "confirmada",
+  "riesgo": "Muy alto",
+  "riesgoMotivo": "Combina identificación con resultados de exámenes médicos, información que no se puede cambiar.",
+  "titulo": "Hospital Clínico de la U. de Chile confirma filtración de exámenes de pacientes",
+  "resumen": "El acceso afectó al sistema de imagenología; no se ha fijado el número de pacientes.",
+  "hechos": "La ANCI alertó el 20 de septiembre de 2026 sobre la publicación en internet de una base con datos de pacientes. El hospital confirmó que correspondían a personas atendidas allí y que el acceso fue a la plataforma de su Servicio de Imagenología. El caso se conoció el 30 de septiembre, al informarse de la querella que presentó.",
+  "datos": "RUT, nombre completo, sexo, edad, fecha de nacimiento, fecha, hora y tipo de examen, médico solicitante y resultados.",
+  "expuestos": [
+    "rut",
+    "nombre",
+    "nacimiento",
+    "salud"
+  ],
+  "respuesta": "Presentó una querella, inhabilitó la cuenta comprometida, suspendió la plataforma externa de consulta, contactó al proveedor y abrió indagaciones internas.",
+  "consejo": "Si te hiciste exámenes allí, confirma por canales oficiales cualquier contacto que cite tus resultados y no pagues ante amenazas: denuncia.",
+  "vinculoChile": "Hospital en Santiago; pacientes atendidos en Chile.",
+  "porConfirmar": "El hospital no había determinado cuántas personas están afectadas ni si los datos se usaron con otros fines. En noviembre sufrió otro ciberataque, del que no se ha confirmado una nueva extracción de datos.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "NIVEL4 Labs · Hospital Clínico de la U. de Chile se querella tras ciberataque",
+      "url": "https://blog.nivel4.com/brecha-de-datos/hospital-clinico-filtracion-examenes-pacientes",
+      "respalda": "Confirmación, querella, categorías de datos, alerta de la ANCI y medidas."
+    },
+    {
+      "titulo": "CriptoNoticias · Ciberataque a hospital de Chile: crece la preocupación por datos personales",
+      "url": "https://www.criptonoticias.com/seguridad-bitcoin/ciberataque-hospital-chile-preocupacion-datos-personales/",
+      "respalda": "Querella de septiembre, plataforma y datos afectados, y situación del ciberataque de noviembre."
+    }
+  ]
+}

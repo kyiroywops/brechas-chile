@@ -1,0 +1,39 @@
+{
+  "id": "poderjudicial",
+  "nombre": "Poder Judicial",
+  "sector": "Administración",
+  "publica": "organismo",
+  "fecha": "2026-05-28",
+  "incidente": null,
+  "deteccion": null,
+  "estado": "confirmada",
+  "riesgo": "Medio",
+  "riesgoMotivo": "Datos de identificación y contacto de funcionarios, con alcance acotado según la institución.",
+  "titulo": "Poder Judicial informa filtración de cuentas de su portal de noticias",
+  "resumen": "La alerta abarca cuentas de funcionarios; la tramitación de causas no se vio afectada.",
+  "hechos": "La ANCI notificó al Poder Judicial el 28 de mayo de 2026 una alerta sobre cuentas de funcionarios expuestas, que esa noche difundió una empresa de ciberseguridad. La institución informó al día siguiente que la filtración se limitaba a cuentas usadas para publicar contenidos en su portal de noticias.",
+  "datos": "Nombres, correos electrónicos, direcciones físicas y registros de sesiones, según la alerta.",
+  "expuestos": [
+    "nombre",
+    "correo",
+    "direccion",
+    "otros"
+  ],
+  "respuesta": "Descartó efectos en las causas y en la Oficina Judicial Virtual, señaló que las cuentas están ahora cifradas y exigen doble factor, e informó que tomaba acciones legales.",
+  "consejo": "Ante un correo que diga venir de tribunales, no abras adjuntos: revisa tu causa directamente en el sitio del Poder Judicial.",
+  "vinculoChile": "Institución y funcionarios chilenos.",
+  "porConfirmar": "No se ha informado cuántas cuentas quedaron expuestas ni cuándo se obtuvieron los datos.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "Poder Judicial · Poder Judicial informa sobre alerta de ciberseguridad",
+      "url": "https://www.pjud.cl/prensa-y-comunicaciones/noticias-del-poder-judicial/145488",
+      "respalda": "Comunicado oficial: categorías, alcance y medidas."
+    },
+    {
+      "titulo": "Emol · Poder Judicial informa filtración de cuentas tras alerta de ciberseguridad: Descartan afectación a causas",
+      "url": "https://www.emol.com/noticias/Nacional/2026/05/29/1201347/poder-judicial-alerta-ciberseguridad.html",
+      "respalda": "Fecha del comunicado y de la alerta."
+    }
+  ]
+}

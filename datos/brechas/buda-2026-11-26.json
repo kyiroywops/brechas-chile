@@ -1,0 +1,38 @@
+{
+  "id": "buda",
+  "nombre": "Buda.com",
+  "sector": "Pagos",
+  "publica": null,
+  "fecha": "2026-11-26",
+  "incidente": null,
+  "deteccion": "2026-11-19",
+  "estado": "confirmada",
+  "riesgo": "Alto",
+  "riesgoMotivo": "Une nombre y RUT, y revela quién usa una plataforma de criptomonedas, lo que facilita engaños dirigidos.",
+  "titulo": "Buda.com informa la copia de datos de 190.000 personas en Chile, Colombia y Perú",
+  "resumen": "El acceso fue a un sistema contable externo; la empresa descarta efectos en cuentas y fondos.",
+  "hechos": "Buda.com detectó y bloqueó el 19 de noviembre de 2026 un acceso no autorizado a su sistema de contabilidad. El atacante usó la cuenta de un colaborador externo. Se copiaron datos de cerca de 190.000 personas en Chile, Colombia y Perú.",
+  "datos": "Nombre, número de identificación y comisiones facturadas. De algunos clientes de Colombia también correo, teléfono y dirección, y de algunos de Perú, la dirección. Además, contactos de unos pocos colaboradores y proveedores. La empresa descarta que se copiaran documentos de identidad, contraseñas o saldos.",
+  "expuestos": [
+    "nombre",
+    "rut",
+    "financieros"
+  ],
+  "respuesta": "Bloqueó el acceso, cambió credenciales, aplicó controles adicionales e informó a las autoridades de cada país.",
+  "consejo": "Activa la clave dinámica, no repitas contraseñas y nunca entregues códigos a quien te contacte en nombre de la plataforma.",
+  "vinculoChile": "La empresa incluye expresamente a personas en Chile entre las afectadas.",
+  "porConfirmar": "La empresa no ha informado cuántas de las personas afectadas son de Chile.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "Buda.com · Incidente de seguridad en el sistema de contabilidad externo",
+      "url": "https://blog.buda.com/incidente-de-seguridad-nov-2026/",
+      "respalda": "Comunicado de la empresa: fechas, alcance, datos y medidas."
+    },
+    {
+      "titulo": "Infobae · Buda, plataforma cripto, sufrió el robo de datos de 190.000 clientes tras adivinarse una contraseña",
+      "url": "https://www.infobae.com/tecno/2026/11/30/buda-plataforma-cripto-sufrio-el-robo-de-datos-de-190000-clientes-tras-adivinarse-una-contrasena/",
+      "respalda": "Cobertura independiente del comunicado."
+    }
+  ]
+}
