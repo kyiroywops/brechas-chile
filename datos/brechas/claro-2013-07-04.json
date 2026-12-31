@@ -1,0 +1,41 @@
+{
+  "id": "claro",
+  "nombre": "Claro Chile",
+  "sector": "Telecomunicaciones",
+  "publica": null,
+  "fecha": "2013-07-04",
+  "incidente": null,
+  "deteccion": null,
+  "estado": "confirmada",
+  "riesgo": "Medio",
+  "riesgoMotivo": "Alcanzó a unas 4.264 personas y la empresa habló de información sensible, sin que se publicara el detalle de los datos.",
+  "titulo": "Base con datos personales de clientes de Claro quedó al descubierto",
+  "resumen": "Claro reconoció que quedó al descubierto una base con unos 4.264 registros personales.",
+  "hechos": "El 4 de julio de 2013 el Sernac ofició a Claro por reclamos de clientes sobre una filtración de datos personales desde su sitio web. La empresa reconoció después que había quedado al descubierto una base con aproximadamente 4.264 registros personales con información sensible, de los cuales 3.607 serían de clientes activos.",
+  "datos": "registros personales con información sensible, según el Sernac (las fuentes no detallan los campos)",
+  "expuestos": [
+    "otros"
+  ],
+  "respuesta": "Tras una mediación colectiva con el Sernac, Claro se comprometió a pagar $30 mil a cada uno de los 4.264 afectados y a cubrir sin tope los fraudes causados por la filtración. Durante 12 meses, los afectados podían recurrir a mediadores o árbitros de consumo.",
+  "consejo": "Desconfía de llamadas o mensajes que usen datos de tu plan para pedirte claves o pagos. Ante la duda, corta y contacta a la empresa por sus canales oficiales.",
+  "vinculoChile": "El Sernac medió por clientes de la operación chilena de Claro.",
+  "porConfirmar": "No consta qué datos incluía la base ni desde cuándo estuvo accesible. El Sernac menciona el 8 de julio, pero su primer oficio sobre el caso es del día 4.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "SERNAC · Tras mediación colectiva con Sernac: Claro compensará a consumidores afectados por filtración de datos personales",
+      "url": "https://www.sernac.cl/portal/604/w3-article-3371.html",
+      "respalda": "Reconocimiento de la empresa, 4.264 registros, 3.607 clientes activos y compensación."
+    },
+    {
+      "titulo": "SERNAC · Sernac ofició a Claro por eventual filtración de datos personales",
+      "url": "https://www.sernac.cl/portal/604/w3-article-3321.html",
+      "respalda": "Fecha del oficio y reclamos sobre el sitio web."
+    },
+    {
+      "titulo": "Diario Financiero · Claro compensará con $30.000 a 4.200 clientes afectados por filtración",
+      "url": "https://www.df.cl/empresas/telecom-tecnologia/claro-compensara-con-30-000-a-4-200-clientes-afectados-por-filtracion",
+      "respalda": "Compensación a los clientes afectados."
+    }
+  ]
+}

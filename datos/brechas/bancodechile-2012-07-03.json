@@ -1,0 +1,47 @@
+{
+  "id": "bancodechile",
+  "nombre": "Banco de Chile",
+  "sector": "Banca",
+  "publica": null,
+  "fecha": "2012-07-03",
+  "incidente": null,
+  "deteccion": null,
+  "estado": "confirmada",
+  "riesgo": "Alto",
+  "riesgoMotivo": "Más de 50 mil cartolas con movimientos bancarios llegaron a personas que no eran sus titulares.",
+  "titulo": "Cartolas de clientes del Banco de Chile enviadas a otras personas",
+  "resumen": "Un error de un proveedor envió por correo 52.770 cartolas de cuenta corriente a quienes no correspondía.",
+  "hechos": "El 3 de julio de 2012 se conoció que clientes del Banco de Chile habían recibido por correo electrónico cartolas de cuentas ajenas. El banco lo atribuyó a su proveedor Xerox, que se disculpó y explicó que un error de sistema adjuntó documentos equivocados. El banco informó que fueron 52.770 cartolas de junio, el 7,7% de sus cuentacorrentistas.",
+  "datos": "cartolas de cuenta corriente con movimientos de junio de 2012 (las fuentes no detallan los demás campos)",
+  "expuestos": [
+    "financieros",
+    "cuenta"
+  ],
+  "respuesta": "La Superintendencia de Bancos multó al banco con $40 millones. Tras la intervención del Sernac, el banco comprometió un plan de más de $1.300 millones: $20 mil para cada afectado, un seguro por un año con tope de 300 UF, claves para abrir las cartolas y una auditoría externa.",
+  "consejo": "Si te llega una cartola ajena, avisa al banco y bórrala. Desconfía de quien cite tus movimientos para pedirte claves o transferencias.",
+  "vinculoChile": "El banco opera en Chile y la Superintendencia de Bancos y el Sernac intervinieron por sus clientes en el país.",
+  "porConfirmar": "Las fuentes no detallan todos los campos que mostraban las cartolas ni cuántas fueron abiertas por quienes las recibieron.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "SERNAC · Banco de Chile deberá pagar a los afectados por error en cartolas y los asegurará ante fraudes",
+      "url": "https://www.sernac.cl/portal/604/w3-article-2560.html",
+      "respalda": "Más de 50 mil afectados, monto del plan, pago por persona, seguro, claves y auditoría."
+    },
+    {
+      "titulo": "Diario Financiero · SBIF multa a Banco de Chile por el envío erróneo de cartolas",
+      "url": "https://www.df.cl/mercados/sbif-multa-a-banco-de-chile-por-el-envio-erroneo-de-cartolas",
+      "respalda": "Multa de $40 millones, 52.770 cartolas y 7,7% de los cuentacorrentistas."
+    },
+    {
+      "titulo": "El Mostrador · Banco de Chile arriesga multas por envío erróneo de cartolas de cuentas corrientes",
+      "url": "https://www.elmostrador.cl/noticias/pais/2012/07/04/banco-de-chile-arriesga-multas-por-envio-erroneo-de-cartolas-de-cuentas-corrientes/",
+      "respalda": "Reconocimiento del banco y explicación y disculpas de Xerox."
+    },
+    {
+      "titulo": "El Dínamo · Banco de Chile responsabiliza a Xerox por falla en envío de cartolas vía mail",
+      "url": "https://www.eldinamo.cl/negocios/2012/07/03/banco-de-chile-responsabiliza-a-xeror-por-falla-en-envio-de-cartolas-via-mail/",
+      "respalda": "Fecha en que se conoció y comunicado del banco."
+    }
+  ]
+}
