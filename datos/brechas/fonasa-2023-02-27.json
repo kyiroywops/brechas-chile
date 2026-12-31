@@ -1,0 +1,37 @@
+{
+  "id": "fonasa",
+  "nombre": "Fondo Nacional de Salud (Fonasa)",
+  "sector": "Salud",
+  "publica": "organismo",
+  "fecha": "2023-02-27",
+  "incidente": "2023-02-17",
+  "deteccion": "2023-02-17",
+  "estado": "confirmada",
+  "riesgo": "Medio",
+  "riesgoMotivo": "Lo reconocido son nombres y correos institucionales de funcionarios, útiles para suplantarlos.",
+  "titulo": "Ataque a Fonasa compromete nombres y correos de sus funcionarios",
+  "resumen": "Fonasa se querelló tras un ataque que cifró equipos y comprometió nombres y correos de funcionarios.",
+  "hechos": "El 17 de febrero de 2023 un ataque cifró computadores de funcionarios de Fonasa e infectó 25 servidores. En su querella, el organismo señaló que se comprometieron los servidores que administran las cuentas internas y, con ellos, los nombres y correos institucionales de los funcionarios. También indicó que al parecer se sustrajeron 40 GB desde un servidor.",
+  "datos": "nombres y correos institucionales de funcionarios",
+  "expuestos": [
+    "nombre",
+    "correo"
+  ],
+  "respuesta": "Fonasa presentó una querella por delitos informáticos y pidió que investigaran la Fiscalía y la PDI. Indicó que lo que podría estar comprometido es una parte mínima del servidor afectado.",
+  "consejo": "Si trabajabas en Fonasa, desconfía de correos que usen tu nombre o cargo. Si eres beneficiario, entra solo por el sitio oficial y no entregues claves por correo o teléfono.",
+  "vinculoChile": "Fonasa es el seguro público de salud de Chile.",
+  "porConfirmar": "Fonasa no detalló qué contenían los 40 GB que al parecer se sustrajeron, ni si había datos de beneficiarios. Tampoco consta cuántos funcionarios fueron afectados.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "T13 · Fonasa se querella luego de sufrir incidente de seguridad que afectó a computadores de funcionarios",
+      "url": "https://www.t13.cl/noticia/nacional/fonasa-querella-sufrir-incidente-seguridad-afecto-computadores-27-02-2023",
+      "respalda": "Contenido de la querella: fecha, servidores, datos de funcionarios y volumen."
+    },
+    {
+      "titulo": "Cooperativa · Tesorería General de la República y Fonasa sufrieron ciberataques en el último mes",
+      "url": "https://cooperativa.cl/noticias/tecnologia/internet/seguridad/tesoreria-general-de-la-republica-y-fonasa-sufrieron-ciberataques-en-el/2023-02-28/171624.html",
+      "respalda": "Cita textual de la querella sobre los datos de los funcionarios."
+    }
+  ]
+}

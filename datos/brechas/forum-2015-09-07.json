@@ -1,0 +1,43 @@
+{
+  "id": "forum",
+  "nombre": "Forum Servicios Financieros",
+  "sector": "Banca",
+  "publica": null,
+  "fecha": "2015-09-07",
+  "incidente": null,
+  "deteccion": null,
+  "estado": "confirmada",
+  "riesgo": "Medio",
+  "riesgoMotivo": "Afectó a cerca de 480 personas y reveló a terceros que tenían deudas atrasadas.",
+  "titulo": "Un correo masivo de Forum reveló la lista de clientes morosos",
+  "resumen": "La financiera envió un correo con los nombres y direcciones de correo de clientes con deudas atrasadas.",
+  "hechos": "En junio de 2015, Forum envió un correo masivo que, según el Sernac, mostraba los nombres y correos completos de los deudores con morosidad. La empresa respondió que fue un error involuntario. El Sernac recibió casi 80 reclamos y abrió una mediación colectiva. En enero de 2016 informó un acuerdo para compensar a cerca de 480 consumidores.",
+  "datos": "nombre, correo electrónico y condición de deudor moroso",
+  "expuestos": [
+    "nombre",
+    "correo",
+    "financieros"
+  ],
+  "respuesta": "Forum reconoció el error y aceptó no cobrar, o devolver, los intereses por mora y los gastos de cobranza de las cuotas atrasadas a la fecha del correo. El Sernac informó montos de $7.207.297 y $8.877.037, y una auditoría externa para verificar el cumplimiento.",
+  "consejo": "Si estabas en esa lista, desconfía de quien mencione tu deuda para ofrecerte repactarla o pedirte un pago. Confirma cualquier cobro directamente con la financiera.",
+  "vinculoChile": "Los afectados eran clientes de una financiera que opera en Chile y el Sernac llevó la mediación.",
+  "porConfirmar": "No consta el día exacto de junio en que se envió el correo ni cuántas personas lo recibieron.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "Sernac · Para iniciar Mediación Colectiva: SERNAC ofició a empresa financiera por informar deuda de consumidores a terceros",
+      "url": "https://www.sernac.cl/portal/604/w3-article-4331.html",
+      "respalda": "El contenido del correo y la respuesta de la empresa, que lo atribuyó a un error involuntario."
+    },
+    {
+      "titulo": "Sernac · Tras mediación colectiva del SERNAC: FORUM S.A. compensará a cerca de 480 clientes tras informar erróneamente sus deudas a terceros",
+      "url": "https://www.sernac.cl/portal/604/w3-article-4600.html",
+      "respalda": "Los cerca de 480 afectados, los reclamos, la compensación y la auditoría."
+    },
+    {
+      "titulo": "Diario Financiero · Sernac: Forum compensará a cerca de 480 clientes tras informar erróneamente sus deudas a terceros",
+      "url": "https://www.df.cl/empresas/actualidad/sernac-forum-compensara-a-cerca-de-480-clientes-tras-informar",
+      "respalda": "El acuerdo de compensación."
+    }
+  ]
+}

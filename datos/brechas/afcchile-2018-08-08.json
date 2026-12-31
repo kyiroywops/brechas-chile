@@ -1,0 +1,37 @@
+{
+  "id": "afcchile",
+  "nombre": "AFC Chile",
+  "sector": "Banca",
+  "publica": null,
+  "fecha": "2018-08-08",
+  "incidente": null,
+  "deteccion": "2018-03-13",
+  "estado": "confirmada",
+  "riesgo": "Medio",
+  "riesgoMotivo": "Afectó a 9.096 afiliados, pero los archivos estaban protegidos con el RUT del titular y solo consta un reclamo.",
+  "titulo": "AFC Chile envió cartolas de afiliados a destinatarios equivocados",
+  "resumen": "La administradora del seguro de cesantía despachó mal las cartolas anuales de 9.096 afiliados.",
+  "hechos": "En marzo de 2018 una persona avisó a la Superintendencia de Pensiones que había recibido por correo la cartola anual de otro afiliado. AFC Chile informó que el despacho erróneo afectó a 9.096 afiliados y que el origen fueron datos de contacto equivocados entregados por un proveedor externo. El archivo se abría con el RUT del titular, un número que, según la Superintendencia, puede hallarse en internet a partir del nombre. En agosto de 2018 aplicó una multa de 200 UF.",
+  "datos": "nombre del afiliado y su cartola anual del seguro de cesantía, en un archivo protegido con el RUT del titular",
+  "expuestos": [
+    "nombre",
+    "financieros"
+  ],
+  "respuesta": "AFC Chile corrigió la base de datos, quitó los apellidos del cuerpo de los correos, revisó cómo actualiza los datos de contacto y se comprometió a reenviar las cartolas. Sostuvo que la clave protegía la información. La Superintendencia concluyó que hubo un tratamiento indebido de datos personales.",
+  "consejo": "Revisa en el sitio oficial de AFC Chile que tu correo y tu dirección estén al día. Si recibes la cartola de otra persona, no la abras ni la reenvíes: avisa a la administradora.",
+  "vinculoChile": "La Superintendencia de Pensiones sancionó a la administradora del seguro de cesantía chileno.",
+  "porConfirmar": "No consta el día del envío, cuántas cartolas fueron abiertas ni si la multa fue reclamada o modificada después.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "Superintendencia de Pensiones · Resolución N° 30 de 2018, AFC Chile II S.A.",
+      "url": "https://www.spensiones.cl/portal/institucional/594/articles-13379_recurso_1.pdf",
+      "respalda": "Los 9.096 afiliados, el origen del error, la protección del archivo, las medidas y la multa de 200 UF."
+    },
+    {
+      "titulo": "Superintendencia de Pensiones · Administradora de Fondos de Cesantía II (AFC II)",
+      "url": "https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9982.html",
+      "respalda": "La multa de 200 UF por remitir cartolas anuales resumidas a destinatarios equivocados."
+    }
+  ]
+}

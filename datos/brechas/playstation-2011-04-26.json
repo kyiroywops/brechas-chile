@@ -1,0 +1,45 @@
+{
+  "id": "playstation",
+  "nombre": "PlayStation Network",
+  "sector": "Ocio",
+  "publica": null,
+  "fecha": "2011-04-26",
+  "incidente": "2011-04-17",
+  "deteccion": null,
+  "estado": "confirmada",
+  "riesgo": "Alto",
+  "riesgoMotivo": "Sony informó que las contraseñas pudieron quedar comprometidas junto con el nombre, el correo y la fecha de nacimiento, y no descartó los números de tarjeta.",
+  "titulo": "Una intrusión en PlayStation Network alcanzó 80.357 cuentas de Chile",
+  "resumen": "Sony informó al Sernac una intrusión que alcanzó 80.357 cuentas de usuarios en Chile.",
+  "hechos": "Sony informó al Sernac que entre el 17 y el 19 de abril de 2011 sufrió una intrusión no autorizada en PlayStation Network y Qriocity. De las más de 77 millones de cuentas en el mundo, 80.357 correspondían a Chile. La empresa hizo pública la intrusión el 26 de abril y avisó por correo electrónico a sus usuarios en Chile. Al 23 de mayo de 2011, el Sernac indicaba que no había registro de incidentes que afectaran a usuarios chilenos.",
+  "datos": "nombre, dirección, país, correo electrónico, fecha de nacimiento, usuario y contraseña; posiblemente historial de compras, dirección de facturación y preguntas de seguridad (Sony no descartó el número y el vencimiento de las tarjetas, aunque dijo no tener evidencia de ello)",
+  "expuestos": [
+    "nombre",
+    "direccion",
+    "correo",
+    "nacimiento",
+    "contrasena"
+  ],
+  "respuesta": "Sony suspendió el servicio, contrató a una firma externa de seguridad y reforzó su infraestructura. Avisó por correo a los usuarios e informó del caso al Sernac.",
+  "consejo": "Si tenías una cuenta en 2011 y todavía usas esa contraseña en algún servicio, cámbiala y no la repitas. Activa la verificación en dos pasos.",
+  "vinculoChile": "El Sernac publicó la cifra de cuentas de Chile que le informó Sony: 80.357.",
+  "porConfirmar": "Los datos figuran como potencialmente comprometidos. Sony no descartó que se accediera a números de tarjeta, pero dijo no tener evidencia de ello. La cifra cuenta cuentas, no personas.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "Sernac · Sony informa a Sernac alerta por intrusión de datos",
+      "url": "https://www.sernac.cl/portal/619/w3-article-2778.html",
+      "respalda": "Fechas de la intrusión, 80.357 cuentas de Chile, datos comprometidos, aviso por correo y medidas."
+    },
+    {
+      "titulo": "ESET · Sony/PlayStation: más de un millón de afectados en Latinoamérica",
+      "url": "https://www.eset.com/blog/es/hogar/seguridad-digital/sonyplaystation-mas-de-un-millon-de-afectados-en-latinoamerica/",
+      "respalda": "Desglose por país, con 80.357 cuentas de Chile."
+    },
+    {
+      "titulo": "Diario Financiero · El gran robo de datos",
+      "url": "https://www.df.cl/internacional/ft-espanol/el-gran-robo-de-datos",
+      "respalda": "La empresa alertó sobre la intrusión el 26 de abril de 2011."
+    }
+  ]
+}

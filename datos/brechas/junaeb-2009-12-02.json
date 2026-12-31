@@ -1,0 +1,37 @@
+{
+  "id": "junaeb",
+  "nombre": "Junta Nacional de Auxilio Escolar y Becas (Junaeb)",
+  "sector": "Educación",
+  "publica": "organismo",
+  "fecha": "2009-12-02",
+  "incidente": "2009-11-30",
+  "deteccion": null,
+  "estado": "confirmada",
+  "riesgo": "Alto",
+  "riesgoMotivo": "Reveló la identidad y el RUN de unas 75 mil personas, muchas de ellas estudiantes.",
+  "titulo": "Publican datos de 75 mil personas obtenidos del sitio de la Junaeb",
+  "resumen": "La Junaeb se querelló tras un ataque que expuso la identidad de unas 75 mil personas.",
+  "hechos": "El 30 de noviembre de 2009, día en que comenzó la PSU, un grupo publicó en internet datos privados de unas 75 mil personas obtenidos del sitio de la Junaeb. El director del organismo presentó una querella por el ataque.",
+  "datos": "identidad y RUN (las fuentes no detallan los demás campos)",
+  "expuestos": [
+    "nombre",
+    "rut"
+  ],
+  "respuesta": "La Junaeb se querelló por delitos informáticos y anunció un sumario interno para determinar responsabilidades y el origen de la falla.",
+  "consejo": "Si fuiste estudiante o becario en esos años, desconfía de quien cite tu RUT para ofrecerte becas o cobrarte deudas.",
+  "vinculoChile": "La Junaeb es un organismo público chileno y los datos eran de personas en Chile.",
+  "porConfirmar": "Las fuentes no detallan todos los datos publicados ni el resultado de la querella y del sumario.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "Cooperativa · Junaeb presentó querella por hackeo de base de datos",
+      "url": "https://www.cooperativa.cl/noticias/tecnologia/internet/seguridad/junaeb-presento-querella-por-hackeo-de-base-de-datos/2009-12-02/115635.html",
+      "respalda": "Querella, 75 mil personas, RUN revelados y sumario."
+    },
+    {
+      "titulo": "La Tercera · Junaeb se querella por delitos informáticos tras hackeo",
+      "url": "https://www.latercera.com/noticia/junaeb-se-querella-por-delitos-informaticos-tras-hackeo/",
+      "respalda": "Origen en el sitio de la Junaeb, fecha de la publicación y sumario interno."
+    }
+  ]
+}

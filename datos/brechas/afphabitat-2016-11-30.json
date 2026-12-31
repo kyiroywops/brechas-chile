@@ -1,0 +1,39 @@
+{
+  "id": "afphabitat",
+  "nombre": "AFP Habitat",
+  "sector": "Banca",
+  "publica": null,
+  "fecha": "2016-11-30",
+  "incidente": "2016-11-30",
+  "deteccion": "2016-11-30",
+  "estado": "confirmada",
+  "riesgo": "Alto",
+  "riesgoMotivo": "Afectó a 40.052 afiliados y mostró a otras personas su RUT, su dirección y los movimientos de su ahorro.",
+  "titulo": "AFP Habitat envió datos de ahorro de afiliados a otras personas",
+  "resumen": "Un error de envío hizo llegar informes de la Cuenta 2 de 40.052 afiliados a personas equivocadas.",
+  "hechos": "El 30 de noviembre de 2016, AFP Habitat envió por correo un informe tributario de la Cuenta 2 a 25.414 destinatarios. El proceso falló: 40.052 documentos eran de una persona distinta de quien los recibió. El destinatario podía abrirlos con su propio RUT y algunos recibieron informes de más de un afiliado. La Superintendencia de Pensiones dio por acreditado el hecho y aplicó una multa de 200 UF en julio de 2017.",
+  "datos": "nombre, RUT, dirección y detalle de depósitos y retiros de la cuenta de ahorro voluntario durante 2016",
+  "expuestos": [
+    "nombre",
+    "rut",
+    "direccion",
+    "financieros"
+  ],
+  "respuesta": "La AFP detuvo el envío, avisó a quienes recibieron información ajena y les pidió borrar los correos. Atribuyó el error a la empresa externa que despachaba los documentos e informó nuevos controles. La Superintendencia la consideró responsable de lo que hizo su proveedor.",
+  "consejo": "Si tenías Cuenta 2 en Habitat en 2016, desconfía de quien use tu RUT o el detalle de tus ahorros para pedirte claves o transferencias. Contacta a la AFP solo por sus canales oficiales.",
+  "vinculoChile": "La Superintendencia de Pensiones sancionó a una AFP chilena por enviar datos de sus afiliados a terceros.",
+  "porConfirmar": "La AFP habló de 40.052 documentos y la Superintendencia, de 40.052 afiliados. No consta en las fuentes si la multa fue reclamada o modificada después.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "Superintendencia de Pensiones · Resolución N° 56 de 2017, AFP Habitat S.A.",
+      "url": "https://www.spensiones.cl/portal/institucional/594/articles-12858_recurso_1.pdf",
+      "respalda": "Los 25.414 destinatarios, los 40.052 afiliados, los datos expuestos, la respuesta de la AFP y la multa de 200 UF."
+    },
+    {
+      "titulo": "Superintendencia de Pensiones · Superintendencia de Pensiones oficia a AFP Habitat por errores en envío de información de cuentas de ahorro voluntario",
+      "url": "https://www.spensiones.cl/portal/institucional/594/w3-article-11122.html",
+      "respalda": "La fecha, el envío a personas que no eran titulares y la cifra preliminar de unas 40 mil cuentas."
+    }
+  ]
+}

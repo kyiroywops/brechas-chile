@@ -1,0 +1,41 @@
+{
+  "id": "hospitaltemuco",
+  "nombre": "Hospital de Temuco",
+  "sector": "Salud",
+  "publica": "organismo",
+  "fecha": "2026-05-15",
+  "incidente": null,
+  "deteccion": null,
+  "estado": "confirmada",
+  "riesgo": "Muy alto",
+  "riesgoMotivo": "Son fichas clínicas, y la auditoría incluye derivaciones de pacientes oncológicos.",
+  "titulo": "Accesos indebidos a fichas clínicas de pacientes del Hospital de Temuco",
+  "resumen": "Contraloría halló que la cuenta de una exfuncionaria permitió ver sin permiso registros de 765 pacientes.",
+  "hechos": "Una auditoría de la Contraloría Regional de La Araucanía, el Informe Final 887 de 2025, detectó accesos indebidos a fichas clínicas por personas vinculadas a un centro privado y por los propios médicos investigados. La cuenta de una persona que dejó el hospital en abril de 2021 siguió habilitada hasta agosto de 2024, lo que permitió el acceso indebido a los registros de 765 pacientes. Además, 570 de los 1.555 profesionales que entraron a las fichas de una muestra de pacientes no figuraban con vínculo laboral con la Administración del Estado.",
+  "datos": "registros y fichas clínicas de pacientes (las fuentes no detallan los demás campos)",
+  "expuestos": [
+    "salud"
+  ],
+  "respuesta": "El hospital dijo que el proceso partió con su propia denuncia ante el Ministerio Público en noviembre de 2023, tras auditorías internas. Contraloría también remitió los antecedentes al Ministerio Público.",
+  "consejo": "Si te atendiste en este hospital, puedes pedir copia de tu ficha y preguntar quién ha accedido a ella. Desconfía de ofertas de atención que mencionen tu diagnóstico.",
+  "vinculoChile": "Es un hospital público de Temuco y el hallazgo es de la Contraloría.",
+  "porConfirmar": "No consta para qué se usó cada acceso. Que un profesional no registrara vínculo laboral no prueba que su acceso fuera indebido. El sumario y la investigación penal seguían abiertos.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "Diario Estrategia · Auditoría CGR constata irregularidades en derivaciones de pacientes oncológicos en hospital de Temuco",
+      "url": "https://www.diarioestrategia.cl/texto-diario/mostrar/5883776/auditoria-cgr-constata-irregularidades-derivaciones-pacientes-oncologicos-hospital-temuco",
+      "respalda": "Número del informe, accesos indebidos, 765 pacientes y los 570 profesionales sin vínculo registrado."
+    },
+    {
+      "titulo": "BioBioChile · CGR constata que médicos del Hospital de Temuco derivaban a pacientes oncológicos a su centro privado",
+      "url": "https://www.biobiochile.cl/noticias/nacional/region-de-la-araucania/2026/05/15/cgr-constata-que-medicos-del-hospital-de-temuco-derivaban-a-pacientes-oncologicos-a-su-centro-privado.shtml",
+      "respalda": "Fecha y hallazgos de la auditoría."
+    },
+    {
+      "titulo": "La Tercera · Contraloría detecta irregularidades en derivaciones y acceso a información de pacientes oncológicos en el Hospital de Temuco",
+      "url": "https://www.latercera.com/nacional/noticia/contraloria-detecta-irregularidades-en-derivaciones-y-acceso-a-informacion-de-pacientes-oncologicos-en-el-hospital-de-temuco/",
+      "respalda": "Accesos indebidos, 765 pacientes, sumario en curso y respuesta del hospital."
+    }
+  ]
+}

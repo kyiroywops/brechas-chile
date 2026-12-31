@@ -1,0 +1,42 @@
+{
+  "id": "sii",
+  "nombre": "Servicio de Impuestos Internos",
+  "sector": "Administración",
+  "publica": "organismo",
+  "fecha": "2025-05-06",
+  "incidente": null,
+  "deteccion": null,
+  "estado": "confirmada",
+  "riesgo": "Medio",
+  "riesgoMotivo": "Se llevaron un archivo con RUT y correos, útil para engaños, pero el SII afirma que no hubo acceso a datos tributarios.",
+  "titulo": "Sustraen del SII un archivo con RUT y correos electrónicos",
+  "resumen": "Un ataque al módulo de consultas del sitio web del SII permitió sacar un archivo con RUT y correos.",
+  "hechos": "En mayo de 2025 circularon correos fraudulentos que suplantaban al SII. El servicio anunció una denuncia por delito informático y descartó una vulneración de sus bases de datos. En junio explicó al Senado que el ataque comprometió el módulo de consultas y reclamos de su sitio web y terminó en la sustracción de un archivo con RUT y correos electrónicos. No informó cuántos registros contenía.",
+  "datos": "RUT y correos electrónicos contenidos en un archivo del módulo de consultas y reclamos",
+  "expuestos": [
+    "rut",
+    "correo"
+  ],
+  "respuesta": "El SII denunció el hecho ante la Fiscalía e informó que corrigió las vulnerabilidades. Aseguró que no se accedió a ningún dato tributario.",
+  "consejo": "Desconfía de correos que digan venir del SII y te apuren a pagar o a descargar archivos, aunque incluyan tu RUT. Entra tú a sii.cl para revisar tu situación.",
+  "vinculoChile": "El SII es el organismo que administra los impuestos en Chile.",
+  "porConfirmar": "No se informó cuántos registros contenía el archivo. En mayo el servicio descartó una vulneración de sus bases de datos; la sustracción del archivo la explicó en junio.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "SII · Presentación ante la Comisión de Hacienda del Senado, 2 de junio de 2025 (copia archivada)",
+      "url": "https://web.archive.org/web/20250720094225/https://www.sii.cl/destacados/novedades/Comision_Hacienda_Senado_02_junio.pdf",
+      "respalda": "La sustracción del archivo con RUT y correos, el módulo afectado, la denuncia y las correcciones."
+    },
+    {
+      "titulo": "SII · SII detalla acciones adoptadas a raíz de circulación de correo falso que buscaba suplantar mensajería institucional",
+      "url": "https://www.sii.cl/noticias/2025/060525noti01aav.htm",
+      "respalda": "La suplantación por correo y el anuncio de la denuncia."
+    },
+    {
+      "titulo": "El Dínamo · Descartan vulneración de datos: en qué consiste el intento de estafa denunciado por el SII",
+      "url": "https://www.eldinamo.cl/economia/2025/05/06/descartan-vulneracion-de-datos-en-que-consiste-el-intento-de-estafa-denunciado-por-el-sii/",
+      "respalda": "La versión inicial del director y el acceso a correos de contribuyentes guardados en la página."
+    }
+  ]
+}

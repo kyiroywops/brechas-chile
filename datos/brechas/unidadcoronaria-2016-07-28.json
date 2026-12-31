@@ -1,0 +1,33 @@
+{
+  "id": "unidadcoronaria",
+  "nombre": "Unidad Coronaria Móvil",
+  "sector": "Salud",
+  "publica": null,
+  "fecha": "2016-07-28",
+  "incidente": null,
+  "deteccion": null,
+  "estado": "confirmada",
+  "riesgo": "Medio",
+  "riesgoMotivo": "Más de 400 personas recibieron un mensaje con nombres, correos y supuestas deudas de clientes.",
+  "titulo": "Unidad Coronaria Móvil reveló datos y deudas en un correo masivo",
+  "resumen": "Más de 400 personas recibieron un correo de cobranza con nombres y correos de clientes.",
+  "hechos": "A fines de marzo de 2016, la oficina de cobranza de Unidad Coronaria Móvil envió un correo masivo. Según la información que la propia empresa entregó al Sernac, fue un error involuntario: más de 400 personas recibieron un mensaje con nombres y correos de consumidores e informaba deudas que en muchos casos no existían.",
+  "datos": "nombre, correo electrónico y supuestas deudas con la empresa",
+  "expuestos": [
+    "nombre",
+    "correo",
+    "financieros"
+  ],
+  "respuesta": "La empresa explicó al Sernac que fue un error involuntario, pero no quiso participar en una mediación colectiva para compensar a los afectados. En julio de 2016 el Sernac dijo que estudiaba acciones judiciales. No consta el resultado.",
+  "consejo": "Si te cobran una deuda de este servicio, pide el detalle por escrito a la empresa antes de pagar. Si no la reconoces, puedes reclamar ante el Sernac.",
+  "vinculoChile": "La empresa presta servicios de rescate médico en Chile y el Sernac intervino por los consumidores afectados.",
+  "porConfirmar": "No consta si el Sernac llegó a demandar ni cuántas de las deudas informadas existían. Las fuentes no mencionan información médica.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "Sernac · Tras erróneo correo masivo: SERNAC estudia acciones judiciales contra Unidad Coronaria Móvil por difundir información personal",
+      "url": "https://www.sernac.cl/portal/604/w3-article-4911.html",
+      "respalda": "El correo masivo, las más de 400 personas, los datos revelados, la explicación de la empresa y su negativa a la mediación."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "hyatt",
+  "nombre": "Hyatt",
+  "sector": "Turismo",
+  "publica": null,
+  "fecha": "2016-01-14",
+  "incidente": "2015-08-13",
+  "deteccion": null,
+  "estado": "confirmada",
+  "riesgo": "Muy alto",
+  "riesgoMotivo": "El programa malicioso buscaba el número, el vencimiento y el código de verificación interno de las tarjetas, datos que permiten fraudes.",
+  "titulo": "Hyatt halla señales de acceso a tarjetas usadas en dos hoteles de Santiago",
+  "resumen": "Hyatt halló señales de acceso a datos de tarjetas en 250 hoteles, dos de ellos en Santiago.",
+  "hechos": "El 14 de enero de 2016 Hyatt informó que su investigación halló señales de acceso no autorizado a datos de tarjetas usadas en algunos de sus hoteles, sobre todo en restaurantes, entre el 13 de agosto y el 8 de diciembre de 2015. La lista de unos 250 hoteles incluye dos de Santiago, Grand Hyatt Santiago y Hyatt Place Santiago/Vitacura, con riesgo entre el 13 de agosto y el 14 de octubre de 2015. No se publicó cuántas tarjetas ni cuántas personas fueron afectadas en Chile.",
+  "datos": "nombre del titular, número de tarjeta, fecha de vencimiento y código de verificación interno (Hyatt dijo no tener indicios de que se afectara otra información de clientes)",
+  "expuestos": [
+    "nombre",
+    "tarjeta"
+  ],
+  "respuesta": "Hyatt publicó la lista de hoteles y fechas, avisó por carta o correo a los clientes que pudo contactar y ofreció un año de un servicio de protección, también fuera de Estados Unidos.",
+  "consejo": "Si pagaste con tarjeta en esos hoteles en esas fechas y aún conservas la misma tarjeta, pide su reemplazo. Revisa tus movimientos y avisa a tu banco si no reconoces un cargo.",
+  "vinculoChile": "La lista de Hyatt, reproducida por Bitdefender, incluye dos hoteles de Santiago con sus fechas de riesgo.",
+  "porConfirmar": "Hyatt habló de señales de acceso y no publicó cuántas tarjetas ni personas fueron afectadas en Chile. La lista de hoteles se consultó en una reproducción de Bitdefender.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "Fiscalía General de California · Avisos y comunicado de Hyatt",
+      "url": "https://oag.ca.gov/system/files/Hyatt%20-%20Regulatory%20Packet_0.pdf",
+      "respalda": "Reconocimiento de la empresa, fechas, datos de tarjetas y medidas."
+    },
+    {
+      "titulo": "Bitdefender · Been to one of these 250 Hyatt Hotels? Your credit card details may have been stolen",
+      "url": "https://www.bitdefender.com/en-us/blog/hotforsecurity/been-to-one-of-these-250-hyatt-hotels-your-credit-card-details-may-have-been-stolen",
+      "respalda": "Lista de hoteles, con los dos de Santiago y sus fechas."
+    },
+    {
+      "titulo": "ESET · Roban datos de huéspedes del Hyatt en 50 países, algunos de Latinoamérica",
+      "url": "https://www.eset.com/blog/es/hogar/seguridad-digital/roban-datos-huespedes-hyatt-paises-latinoamerica/",
+      "respalda": "Chile entre los países latinoamericanos incluidos y alcance de 250 hoteles."
+    }
+  ]
+}

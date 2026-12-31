@@ -1,0 +1,48 @@
+{
+  "id": "santander",
+  "nombre": "Banco Santander Chile",
+  "sector": "Banca",
+  "publica": null,
+  "fecha": "2015-10-12",
+  "incidente": null,
+  "deteccion": null,
+  "estado": "confirmada",
+  "riesgo": "Alto",
+  "riesgoMotivo": "Eran documentos íntegros y legibles, con copias de cédulas de identidad, liquidaciones de sueldo y antecedentes financieros.",
+  "titulo": "Documentos de clientes de Santander botados en la Cuesta Barriga",
+  "resumen": "La justicia condenó al banco por documentos de clientes hallados íntegros y legibles en la vía pública.",
+  "hechos": "En octubre de 2015 se hallaron documentos de clientes de Banco Santander botados en la Cuesta Barriga. Un noticiario de TVN los mostró el 12 y 13 de octubre. En diciembre de 2016, el 16° Juzgado Civil de Santiago condenó al banco a indemnizar a un grupo de clientes y sostuvo que los documentos no estaban triturados, sino íntegros, legibles y accesibles. En junio de 2018, la Corte de Apelaciones de Santiago confirmó en fallo dividido la condena de un segundo juicio.",
+  "datos": "copias de cédulas de identidad, estados de situación financieros, liquidaciones de sueldo y otros datos personales",
+  "expuestos": [
+    "documento",
+    "financieros",
+    "laborales"
+  ],
+  "respuesta": "El banco atribuyó el hecho al chofer de una empresa constructora. El primer fallo fijó indemnizaciones por un total de $6 millones.",
+  "consejo": "Si eras cliente en esa época, revisa tu informe de deudas en la CMF y reclama si aparece un crédito que no pediste. Desconfía de quien use datos antiguos tuyos para pedirte claves.",
+  "vinculoChile": "Tribunales chilenos condenaron al banco por el abandono de documentos de sus clientes en la Región Metropolitana.",
+  "porConfirmar": "No hay una cifra oficial de clientes afectados. Las fuentes no aclaran cómo terminó cada juicio después de los fallos citados.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "Cooperativa · Condenan a Banco Santander por desechar información confidencial en la vía pública",
+      "url": "https://www.cooperativa.cl/noticias/pais/judicial/condenan-a-banco-santander-por-desechar-informacion-confidencial-en-la/2016-12-20/171020.html",
+      "respalda": "Condena de primera instancia, tipos de documentos y estado en que se hallaron."
+    },
+    {
+      "titulo": "BioBioChile · Justicia condena a Banco Santander por botar documentos con información personal de clientes",
+      "url": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2016/12/21/justicia-condena-a-banco-santander-por-botar-documentos-con-informacion-personal-de-cliente.shtml",
+      "respalda": "Monto de la indemnización y explicación del banco."
+    },
+    {
+      "titulo": "Diario Constitucional · Corte de Santiago confirma condena a banco por infringir protección de datos de clientes",
+      "url": "https://www.diarioconstitucional.cl/2018/06/11/corte-de-santiago-confirma-condena-a-banco-por-infringir-proteccion-de-datos-de-clientes/",
+      "respalda": "Confirmación de la condena en el segundo juicio."
+    },
+    {
+      "titulo": "NIVEL4 · Nuestra información personal y el Dumpster Diving: Un tesoro en la basura",
+      "url": "https://blog.nivel4.com/noticias/nuestra-informacion-personal-y-el-dumpster-diving-un-tesoro-en-la-basura",
+      "respalda": "Difusión en televisión el 12 y 13 de octubre de 2015."
+    }
+  ]
+}

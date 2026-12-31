@@ -1,0 +1,36 @@
+{
+  "id": "sename",
+  "nombre": "Servicio Nacional de Menores (Sename)",
+  "sector": "Administración",
+  "publica": "organismo",
+  "fecha": "2014-06-24",
+  "incidente": null,
+  "deteccion": "2013-11-04",
+  "estado": "confirmada",
+  "riesgo": "Muy alto",
+  "riesgoMotivo": "Son antecedentes de adopción de niños y niñas y de sus familias, que la ley protege como secretos.",
+  "titulo": "Datos secretos de adopciones del Sename quedaron en internet",
+  "resumen": "Antecedentes de niños adoptados y sus familias salieron de un servidor del Sename y quedaron en la web.",
+  "hechos": "El 4 de noviembre de 2013 el Sename supo que en internet circulaban datos de niños y niñas y de sus familias adoptivas, vinculados a enlaces del propio servicio. Según la querella del Consejo de Defensa del Estado, el Sename retiró la información de su sistema, pero los archivos siguieron disponibles a través de un buscador. El caso se conoció en junio de 2014, con esa querella.",
+  "datos": "antecedentes de adopciones de niños y niñas y de sus familias (las fuentes no detallan los campos)",
+  "expuestos": [
+    "sensibles"
+  ],
+  "respuesta": "El Sename dijo que tomó medidas para detener la exposición, ordenó un sumario y denunció los hechos a la fiscalía. El Consejo de Defensa del Estado se querelló en junio de 2014 contra quienes resultaran responsables.",
+  "consejo": "Si adoptaste o fuiste adoptado y alguien te contacta con datos de ese proceso, no entregues más información, guarda las pruebas y denuncia. No busques ni compartas esos archivos.",
+  "vinculoChile": "El Sename era el servicio público chileno a cargo de las adopciones.",
+  "porConfirmar": "No consta cuántas familias fueron afectadas ni el resultado del sumario y de la causa penal.",
+  "revision": "2026-12-31",
+  "fuentes": [
+    {
+      "titulo": "El Pingüino · Sename responsabiliza a empresa web por filtración de datos",
+      "url": "https://www.elpinguino.com/nacional/sename-responsabiliza-a-empresa-web-por-filtracion-de-datos",
+      "respalda": "Reconocimiento del Sename, fechas, sumario y denuncias."
+    },
+    {
+      "titulo": "The Clinic · CDE se querella por espionaje informático tras filtración de adopciones desde servidor del Sename (copia archivada)",
+      "url": "https://web.archive.org/web/2014id_/http://www.theclinic.cl/2014/06/24/cde-se-querella-por-espionaje-informatico-tras-filtracion-de-adopciones-desde-servidor-del-sename/",
+      "respalda": "Contenido de la querella y permanencia de los archivos en internet."
+    }
+  ]
+}
