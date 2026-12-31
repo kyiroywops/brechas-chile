@@ -32,7 +32,7 @@ const graves = brechas.filter((b) => b.estado === 'confirmada').slice(0, 12).toS
     <div class="tira">
       {graves.map((b) => (
         <a class="grave" href={rutaBrecha(b)}>
-          <strong><Monograma nombre={b.nombre} /><span>{b.nombre}</span></strong>
+          <strong><Monograma id={b.id} nombre={b.nombre} /><span>{b.nombre}</span></strong>
           <span class="expuesto"><span>{b.resumen}</span></span>
           <span class="pie"><Riesgo nivel={b.riesgo} /><time datetime={b.fecha}>{fecha(b.fecha, true)}</time></span>
         </a>

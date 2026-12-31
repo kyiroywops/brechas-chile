@@ -32,7 +32,7 @@ const utiles = guias.filter((g) => rutas.has(rutaGuia(g)))
   <article>
     <a class="back" href="/brechas/"><Icon name="back" />Todas las brechas</a>
     <div class="meta">
-      <a href={rutaEntidad(b.id)}><Monograma nombre={b.nombre} />{b.nombre}</a>
+      <a href={rutaEntidad(b.id)}><Monograma id={b.id} nombre={b.nombre} />{b.nombre}</a>
       <Estado estado={b.estado} />
       <div class="aviso-riesgo">
         <span>Se conoció el <time datetime={b.fecha}>{fecha(b.fecha)}</time></span>

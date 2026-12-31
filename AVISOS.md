@@ -17,6 +17,10 @@ Qué se adaptó:
 - Los textos, las categorías de datos y las referencias legales se rehicieron para Chile.
 - No se copiaron las fichas del registro español ni los logotipos de empresas.
 
+## Íconos de las entidades
+
+Los archivos de `public/logos` provienen de los sitios oficiales de cada entidad, adaptados a 96 × 96 px. Son marcas de sus titulares y se usan solo para identificar las fichas. La licencia MIT no se aplica a ellos.
+
 ## Fuentes tipográficas
 
 Los archivos de `src/fonts` son subconjuntos de Inter (`RegistroSans.woff2`) y Source Serif 4 (`RegistroSerif.woff2`), tal como los distribuye brechas.es. Usan la SIL Open Font License 1.1. El texto completo y los avisos de copyright están en [src/fonts/OFL.txt](src/fonts/OFL.txt). La licencia MIT del código no se aplica a ellas.

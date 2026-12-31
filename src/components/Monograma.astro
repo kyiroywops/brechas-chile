@@ -1,12 +1,18 @@
 ---
-// Iniciales en lugar de logotipos: no usamos marcas de terceros.
+import { existsSync } from 'node:fs'
+// Ícono de la entidad (public/logos/<id>.png), o sus iniciales si no tiene. Solo identifica el caso.
 interface Props {
+  id: string
   nombre: string
   grande?: boolean
 }
-const { nombre, grande } = Astro.props
+const { id, nombre, grande } = Astro.props
+const conLogo = existsSync(`public/logos/${id}.png`)
+const lado = grande ? 40 : 28
 const palabras = nombre.split(/[\s/-]+/).filter((p) => /^[\p{Lu}\d]/u.test(p))
 const letras = (palabras.length > 1 ? palabras[0][0] + palabras[1][0] : nombre.slice(0, 2)).toUpperCase()
 ---
 
-<span class:list={['monograma', { grande }]} aria-hidden="true">{letras}</span>
+{conLogo
+  ? <img class:list={['monograma', { grande }]} src={`/logos/${id}.png`} width={lado} height={lado} alt="" loading="lazy" decoding="async" />
+  : <span class:list={['monograma', { grande }]} aria-hidden="true">{letras}</span>}

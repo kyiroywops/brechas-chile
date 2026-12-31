@@ -54,7 +54,7 @@ const claves = Object.keys(categorias) as Categoria[]
             <ul class="opciones">
               {alfabetico.map((e) => (
                 <li data-entidad={e.id} data-nombre={e.nombre} data-texto={normalizar(e.nombre)} data-datos={datosDe(e.casos)}>
-                  <label><input type="checkbox" value={e.id} /><Monograma nombre={e.nombre} /><span>{e.nombre}</span></label>
+                  <label><input type="checkbox" value={e.id} /><Monograma id={e.id} nombre={e.nombre} /><span>{e.nombre}</span></label>
                 </li>
               ))}
             </ul>
@@ -95,7 +95,7 @@ const claves = Object.keys(categorias) as Categoria[]
             <ol class="filas">
               {brechas.map((b) => (
                 <li data-ficha={b.id} hidden>
-                  <Monograma nombre={b.nombre} />
+                  <Monograma id={b.id} nombre={b.nombre} />
                   <div>
                     <h3><a href={rutaBrecha(b)}>{b.nombre}: {b.titulo}</a></h3>
                     <p class="matiz">{b.resumen}</p>

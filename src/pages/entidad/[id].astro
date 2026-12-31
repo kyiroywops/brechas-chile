@@ -33,7 +33,7 @@ const resumen = casos.length === 1
   <article>
     <a class="back" href="/entidades/"><Icon name="back" />Todas las entidades</a>
     <div class="meta">
-      <Monograma {nombre} grande />
+      <Monograma {id} {nombre} grande />
       <a class="sector" href={`/brechas/?sector=${enClave(sector)}`}>{sector}</a>
       {publica && <span class="etiqueta publica">{publica === 'empresa' ? 'Empresa pública' : 'Organismo público'}</span>}
       <button type="button" class="enlace-ayuda" popovertarget="ayuda-riesgo">Qué significa el riesgo</button>
