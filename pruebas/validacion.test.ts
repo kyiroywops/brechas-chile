@@ -49,6 +49,7 @@ test('las enumeraciones solo admiten sus valores', () => {
   falla({ sector: 'Minería' }, /sector:/)
   falla({ riesgo: 'alto' }, /riesgo:/)
   falla({ estado: 'rumor' }, /estado:/)
+  falla({ estado: 'denunciada' }, /estado:/)
   falla({ publica: 'privada' }, /publica:/)
   falla({ expuestos: ['rut', 'dni'] }, /"dni" no es una categoría/)
   falla({ expuestos: ['toString'] }, /no es una categoría/)

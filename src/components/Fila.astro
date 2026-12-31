@@ -1,5 +1,4 @@
 ---
-import Estado from './Estado.astro'
 import Monograma from './Monograma.astro'
 import Riesgo from './Riesgo.astro'
 import { rutaBrecha, type Brecha } from '../lib/registro'
@@ -14,9 +13,9 @@ const { brecha: b, oculta = false } = Astro.props
 const texto = normalizar([b.nombre, b.titulo, b.resumen, b.datos, b.sector, ...b.expuestos.map((e) => categorias[e])].join(' '))
 ---
 
-<a class="row grid" hidden={oculta} href={rutaBrecha(b)} data-anio={b.fecha.slice(0, 4)} data-riesgo={enClave(b.riesgo)} data-sector={enClave(b.sector)} data-dato={b.expuestos.join(' ')} data-estado={b.estado} data-texto={texto}>
+<a class="row grid" hidden={oculta} href={rutaBrecha(b)} data-anio={b.fecha.slice(0, 4)} data-riesgo={enClave(b.riesgo)} data-sector={enClave(b.sector)} data-dato={b.expuestos.join(' ')} data-texto={texto}>
   <time datetime={b.fecha}>{fecha(b.fecha, true)}</time>
-  <strong><Monograma id={b.id} nombre={b.nombre} /><span class="nombre">{b.nombre} {b.estado === 'denunciada' && <Estado estado={b.estado} />}</span></strong>
+  <strong><Monograma id={b.id} nombre={b.nombre} /><span class="nombre">{b.nombre}</span></strong>
   <span class="data">{b.resumen}</span>
   <Riesgo nivel={b.riesgo} />
 </a>

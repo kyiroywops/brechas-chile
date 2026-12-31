@@ -10,7 +10,7 @@ export const diccionario: Record<keyof Brecha, string> = {
   fecha: 'Día en que el caso se conoció públicamente.',
   incidente: 'Día del incidente. Vacío si no consta.',
   deteccion: 'Día en que la entidad lo detectó. Vacío si no consta.',
-  estado: '«confirmada» si la reconoce la entidad o una autoridad. «denunciada» si la informan fuentes públicas sin ese reconocimiento.',
+  estado: 'Siempre «confirmada»: la reconoce la entidad o una autoridad.',
   riesgo: 'Riesgo que estimamos para las personas: Muy alto, Alto, Medio o Bajo.',
   riesgoMotivo: 'Por qué se asignó ese riesgo.',
   titulo: 'Titular de la ficha.',

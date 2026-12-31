@@ -4,12 +4,12 @@ import '../styles/estadisticas-chile.css'
 import Barras from './Barras.astro'
 import ColumnasAnio from './ColumnasAnio.astro'
 import Icon from './Icon.astro'
-import { porAnio, porCategoria, porEstado, porRiesgo } from '../lib/estadisticas'
+import { porAnio, porCategoria, porRiesgo } from '../lib/estadisticas'
 import { brechas, entidades } from '../lib/registro'
 import { numero, plural } from '../lib/textos'
 
 // Chile no publica un recuento oficial como el de la AEPD, así que las cifras son las de este registro.
-const [confirmadas] = porEstado(brechas)
+const graves = brechas.filter((b) => b.riesgo === 'Muy alto' || b.riesgo === 'Alto').length
 const publicas = brechas.filter((b) => b.publica).length
 const conRut = brechas.filter((b) => b.expuestos.includes('rut')).length
 const filtro = (campo: string) => (d: { clave: string }) => `/brechas/?${campo}=${d.clave}`
@@ -19,9 +19,9 @@ const filtro = (campo: string) => (d: { clave: string }) => `/brechas/?${campo}=
   <h2 id="contexto">El registro, en números</h2>
   <p class="entradilla">En <strong>{conRut} de las {plural(brechas.length, 'brecha', 'brechas')}</strong> que hemos documentado pudo quedar expuesto el RUT, un número que no se puede cambiar.</p>
   <dl class="claves">
-    <div><dt>{brechas.length === 1 ? 'brecha documentada' : 'brechas documentadas'} <small>con fuentes públicas</small></dt><dd>{numero(brechas.length)}</dd></div>
+    <div><dt>{brechas.length === 1 ? 'brecha documentada' : 'brechas documentadas'} <small>confirmadas por la entidad o una autoridad</small></dt><dd>{numero(brechas.length)}</dd></div>
     <div><dt>{entidades.length === 1 ? 'entidad' : 'entidades'} <small>empresas y organismos</small></dt><dd>{numero(entidades.length)}</dd></div>
-    <div><dt>{confirmadas.valor === 1 ? 'confirmada' : 'confirmadas'} <small>por la entidad o una autoridad</small></dt><dd>{numero(confirmadas.valor)}</dd></div>
+    <div><dt>de riesgo alto o muy alto <small>según nuestra estimación</small></dt><dd>{numero(graves)}</dd></div>
     <div><dt>del sector público <small>organismos y empresas del Estado</small></dt><dd>{numero(publicas)}</dd></div>
   </dl>
   <figure class="grafica" aria-labelledby="c-anio">

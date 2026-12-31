@@ -33,8 +33,8 @@ export const categorias = {
 } as const
 export type Categoria = keyof typeof categorias
 
-/** confirmada: la reconoce la entidad o una autoridad. denunciada: la informan fuentes públicas, sin ese reconocimiento. */
-export type Estado = 'confirmada' | 'denunciada'
+/** La reconoce la entidad o una autoridad. Es el único estado que se publica. */
+export type Estado = 'confirmada'
 
 export interface Fuente {
   /** «Medio · Titular». */

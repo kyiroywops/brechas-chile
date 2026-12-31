@@ -9,7 +9,6 @@ const unicos = <T,>(valores: T[]) => [...new Set(valores)]
 const grupos: { id: string; name: string; titulo: string; icono: IconName; todos: string; opciones: [string, string][] }[] = [
   { id: 'year', name: 'anio', titulo: 'Año', icono: 'calendar', todos: 'Todos los años', opciones: unicos(brechas.map((b) => b.fecha.slice(0, 4))).map((a) => [a, a]) },
   { id: 'risk', name: 'riesgo', titulo: 'Riesgo', icono: 'risk', todos: 'Todos los riesgos', opciones: riesgos.map((r) => [enClave(r), r]) },
-  { id: 'estado', name: 'estado', titulo: 'Estado', icono: 'pendiente', todos: 'Todos los estados', opciones: [['confirmada', 'Confirmadas'], ['denunciada', 'Sin confirmar']] },
   { id: 'sector', name: 'sector', titulo: 'Sector', icono: 'sector', todos: 'Todos los sectores', opciones: unicos(brechas.map((b) => b.sector)).sort((a, b) => a.localeCompare(b, 'es')).map((s) => [enClave(s), s]) },
   { id: 'dato', name: 'dato', titulo: 'Dato expuesto', icono: 'dato', todos: 'Todos los datos', opciones: (Object.keys(categorias) as Categoria[]).filter((c) => brechas.some((b) => b.expuestos.includes(c))).map((c) => [c, categorias[c]]) },
 ]

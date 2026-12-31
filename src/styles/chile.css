@@ -32,9 +32,6 @@
   letter-spacing: 0;
   white-space: nowrap;
 }
-.estado.denunciada {
-  border-style: dashed;
-}
 .aviso-provisional {
   padding: 16px 20px;
   border: 1px dashed var(--borde-fuerte);

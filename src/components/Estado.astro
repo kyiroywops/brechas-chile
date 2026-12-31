@@ -1,10 +1,2 @@
----
-import type { Estado } from '../lib/tipos'
-
-interface Props {
-  estado: Estado
-}
-const { estado } = Astro.props
----
-
-<span class={'estado ' + estado}>{estado === 'confirmada' ? 'Confirmada' : 'Denunciada, sin confirmar'}</span>
+{/* Todas las fichas son casos confirmados: lo exige el validador. */}
+<span class="estado">Confirmada</span>

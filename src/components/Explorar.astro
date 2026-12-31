@@ -1,13 +1,12 @@
 ---
 import '../styles/explorar.css'
-import { porAnio, porCategoria, porEstado, porRiesgo, porSector, type Recuento } from '../lib/estadisticas'
+import { porAnio, porCategoria, porRiesgo, porSector, type Recuento } from '../lib/estadisticas'
 import { brechas } from '../lib/registro'
 import { plural } from '../lib/textos'
 
 const grupos: [string, string, Recuento[]][] = [
   ['Año', 'anio', porAnio(brechas).reverse()],
   ['Riesgo', 'riesgo', porRiesgo(brechas)],
-  ['Estado', 'estado', porEstado(brechas)],
   ['Sector', 'sector', porSector(brechas)],
   ['Datos', 'dato', porCategoria(brechas)],
 ]

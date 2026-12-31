@@ -33,7 +33,7 @@ const utiles = guias.filter((g) => rutas.has(rutaGuia(g)))
     <a class="back" href="/brechas/"><Icon name="back" />Todas las brechas</a>
     <div class="meta">
       <a href={rutaEntidad(b.id)}><Monograma id={b.id} nombre={b.nombre} />{b.nombre}</a>
-      <Estado estado={b.estado} />
+      <Estado />
       <div class="aviso-riesgo">
         <span>Se conoció el <time datetime={b.fecha}>{fecha(b.fecha)}</time></span>
         <div class="rating">
@@ -43,9 +43,6 @@ const utiles = guias.filter((g) => rutas.has(rutaGuia(g)))
       </div>
     </div>
     <h1>{b.titulo}</h1>
-    {b.estado === 'denunciada' && (
-      <p class="aviso-provisional">Este caso lo informan fuentes públicas, pero en las que citamos no consta que la entidad o una autoridad hayan confirmado la exposición de datos.</p>
-    )}
     <h2>Qué pasó</h2>
     <p>{b.hechos}</p>
     {plazo !== null && plazo >= 0 && <p>{plazo === 0 ? 'El caso se conoció el mismo día del incidente.' : `Entre el incidente y el día en que se conoció ${plazo === 1 ? 'pasó' : 'pasaron'} ${plural(plazo, 'día', 'días')}.`}</p>}

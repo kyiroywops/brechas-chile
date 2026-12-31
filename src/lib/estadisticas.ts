@@ -1,4 +1,4 @@
-import { categorias, riesgos, type Brecha, type Categoria, type Estado } from './tipos.ts'
+import { categorias, riesgos, type Brecha, type Categoria } from './tipos.ts'
 import { dias, enClave } from './textos.ts'
 
 /** Una barra: `clave` es la que usan los filtros de /brechas/. */
@@ -36,12 +36,6 @@ export const porSector = (brechas: Brecha[]): Recuento[] =>
 export function porRiesgo(brechas: Brecha[]): Recuento[] {
   const total = contar(brechas.map((b) => b.riesgo))
   return riesgos.map((nombre) => ({ clave: enClave(nombre), nombre, valor: total.get(nombre) ?? 0 }))
-}
-
-export function porEstado(brechas: Brecha[]): Recuento[] {
-  const total = contar(brechas.map((b) => b.estado))
-  const nombres: [Estado, string][] = [['confirmada', 'Confirmadas'], ['denunciada', 'Denunciadas, sin confirmar']]
-  return nombres.map(([clave, nombre]) => ({ clave, nombre, valor: total.get(clave) ?? 0 }))
 }
 
 /** Fichas que incluyen cada categoría. Una ficha suma en varias, así que el total supera al de fichas. */

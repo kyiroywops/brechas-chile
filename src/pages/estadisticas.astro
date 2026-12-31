@@ -4,12 +4,11 @@ import '../styles/cifras.css'
 import '../styles/estadisticas.css'
 import '../styles/estadisticas-chile.css'
 import Barras from '../components/Barras.astro'
-import { anioPorRiesgo, demora, porAnio, porCategoria, porEstado, porRiesgo, porSector, porTitularidad } from '../lib/estadisticas'
+import { anioPorRiesgo, demora, porAnio, porCategoria, porRiesgo, porSector, porTitularidad } from '../lib/estadisticas'
 import { brechas, entidades, riesgos, ultimaRevision } from '../lib/registro'
 import { fecha, numero, plural } from '../lib/textos'
 
 const total = brechas.length
-const [confirmadas] = porEstado(brechas)
 const plazo = demora(brechas)
 // Con menos casos, la mediana sería casi el dato de una sola ficha.
 const minimoMediana = 3
@@ -33,12 +32,12 @@ const filtro = (campo: string) => (d: { clave: string }) => `/brechas/?${campo}=
       <>
         <dl class="claves tres">
           <div>
-            <dt>{total === 1 ? 'brecha documentada' : 'brechas documentadas'} <small>de {plural(entidades.length, 'entidad', 'entidades')}</small></dt>
+            <dt>{total === 1 ? 'brecha documentada' : 'brechas documentadas'} <small>confirmadas por la entidad o una autoridad</small></dt>
             <dd>{numero(total)}</dd>
           </div>
           <div>
-            <dt>{confirmadas.valor === 1 ? 'confirmada' : 'confirmadas'} <small>por la entidad o una autoridad</small></dt>
-            <dd>{numero(confirmadas.valor)}</dd>
+            <dt>{entidades.length === 1 ? 'entidad' : 'entidades'} <small>empresas y organismos</small></dt>
+            <dd>{numero(entidades.length)}</dd>
           </div>
           {conMediana && (
             <div>
@@ -122,11 +121,6 @@ const filtro = (campo: string) => (d: { clave: string }) => `/brechas/?${campo}=
                 <h3 id="g-titular">Público o privado</h3>
                 <p class="aclaracion">Brechas según el tipo de entidad.</p>
                 <Barras datos={porTitularidad(brechas)} />
-              </figure>
-              <figure class="grafica segunda" aria-labelledby="g-estado">
-                <h3 id="g-estado">Confirmación</h3>
-                <p class="aclaracion">Confirmada: la reconoce la entidad o una autoridad.</p>
-                <Barras datos={porEstado(brechas)} clase={(d) => d.clave === 'denunciada' && 'neutro'} />
               </figure>
             </div>
           </div>

@@ -2,7 +2,6 @@
 import Layout from '../components/Layout.astro'
 import '../styles/articulo.css'
 import '../styles/criterios.css'
-import Estado from '../components/Estado.astro'
 import Externo from '../components/Externo.astro'
 import { sitio } from '../sitio'
 
@@ -12,7 +11,7 @@ const indice = [
     titulo: 'Criterios',
     enlaces: [
       ['registro', 'Qué entra y qué no'],
-      ['estado', 'Confirmada o denunciada'],
+      ['estado', 'Solo casos confirmados'],
       ['hechos', 'Exposición y vínculo con Chile'],
       ['fecha', 'Qué fecha usamos'],
       ['riesgo', 'Riesgo estimado'],
@@ -59,16 +58,12 @@ const indice = [
       <li>Caídas de servicio o ataques sin indicios públicos de que se expusieran datos personales.</li>
       <li>Vulnerabilidades que nadie ha descrito como una exposición de datos.</li>
       <li>Casos internacionales en los que ninguna fuente permite relacionar a personas en Chile.</li>
-      <li>Rumores, o anuncios de atacantes que ninguna fuente legítima haya recogido.</li>
+      <li>Rumores, denuncias sin confirmar o anuncios de atacantes.</li>
     </ul>
     <p>Agrupamos en una sola ficha las novedades de un mismo caso. Si una entidad tuvo dos incidentes distintos, hay dos fichas.</p>
 
-    <h2 id="estado">Confirmada o denunciada</h2>
-    <p>Cada ficha lleva una de estas dos etiquetas:</p>
-    <ul>
-      <li><Estado estado="confirmada" /> La propia entidad o una autoridad reconoce que hubo exposición de datos, y una de las fuentes lo muestra.</li>
-      <li><Estado estado="denunciada" /> La informan fuentes públicas, pero en las que citamos no consta ese reconocimiento. No significa que exista una denuncia ante la justicia.</li>
-    </ul>
+    <h2 id="estado">Solo casos confirmados</h2>
+    <p>Publicamos un caso cuando <strong>la propia entidad o una autoridad reconoce que hubo exposición de datos</strong>, y una de las fuentes lo muestra. Las denuncias sin ese reconocimiento no entran, aunque las haya contado la prensa.</p>
     <p>«Confirmada» <strong>no quiere decir que esté confirmado cada detalle</strong>. El número de personas o el tipo de datos pueden seguir en duda. Lo que falta por aclarar va en un apartado propio de la ficha. Tampoco quiere decir que la entidad haya infringido la ley.</p>
 
     <h2 id="hechos">Dos hechos que comprobamos por separado</h2>
@@ -94,7 +89,6 @@ const indice = [
     <ul>
       <li><strong>Si no se publicó qué datos había,</strong> no suponemos los peores: usamos el nivel que se puede sostener con las fuentes y lo decimos en la ficha.</li>
       <li><strong>Las contraseñas cifradas</strong> con un método resistente no cuentan como claves legibles. Aun así recomendamos cambiarlas.</li>
-      <li><strong>En los casos sin confirmar,</strong> el nivel describe el daño posible si lo informado fuera cierto.</li>
     </ul>
 
     <h2 id="fuentes">Qué fuentes usamos</h2>

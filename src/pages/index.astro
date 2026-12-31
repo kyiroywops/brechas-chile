@@ -18,8 +18,8 @@ import { brechas, entidades, riesgos, rutaBrecha, ultimaRevision } from '../lib/
 import { fecha, plural } from '../lib/textos'
 import { sitio } from '../sitio'
 
-// Solo casos confirmados: destacar uno sin confirmar lo daría por cierto. De los más recientes, los de mayor riesgo.
-const graves = brechas.filter((b) => b.estado === 'confirmada').slice(0, 12).toSorted((a, b) => riesgos.indexOf(a.riesgo) - riesgos.indexOf(b.riesgo)).slice(0, 4)
+// De los más recientes, los de mayor riesgo.
+const graves = brechas.slice(0, 12).toSorted((a, b) => riesgos.indexOf(a.riesgo) - riesgos.indexOf(b.riesgo)).slice(0, 4)
 ---
 
 <Layout title="Registro de brechas de seguridad en Chile" description={`Consulta ${plural(brechas.length, 'brecha', 'brechas')} de seguridad y exposición de datos personales de ${plural(entidades.length, 'entidad', 'entidades')} en Chile, con sus fuentes públicas.`} revision={ultimaRevision}>
@@ -28,7 +28,7 @@ const graves = brechas.filter((b) => b.estado === 'confirmada').slice(0, 12).toS
     <h1>{sitio.nombre} <span>{sitio.lema}</span></h1>
   </section>
   {graves.length > 0 && <section class="graves" aria-labelledby="graves">
-    <h2 id="graves">Confirmadas de mayor riesgo, entre las más recientes</h2>
+    <h2 id="graves">Las de mayor riesgo, entre las más recientes</h2>
     <div class="tira">
       {graves.map((b) => (
         <a class="grave" href={rutaBrecha(b)}>

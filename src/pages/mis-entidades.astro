@@ -99,7 +99,7 @@ const claves = Object.keys(categorias) as Categoria[]
                   <div>
                     <h3><a href={rutaBrecha(b)}>{b.nombre}: {b.titulo}</a></h3>
                     <p class="matiz">{b.resumen}</p>
-                    <p class="pie"><Estado estado={b.estado} /> Se conoció el <time datetime={b.fecha}>{fecha(b.fecha, true)}</time></p>
+                    <p class="pie"><Estado /> Se conoció el <time datetime={b.fecha}>{fecha(b.fecha, true)}</time></p>
                   </div>
                   <p class="valor"><span class="sr">Riesgo </span><Riesgo nivel={b.riesgo} /></p>
                 </li>

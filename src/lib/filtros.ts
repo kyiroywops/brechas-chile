@@ -1,6 +1,6 @@
 import { normalizar } from './textos.ts'
 
-export const campos = ['anio', 'riesgo', 'sector', 'dato', 'estado'] as const
+export const campos = ['anio', 'riesgo', 'sector', 'dato'] as const
 export type Filtros = Partial<Record<(typeof campos)[number] | 'q', string>>
 
 /** Si una fila, descrita por sus atributos data-*, cumple los filtros. `dato` admite varios valores separados por espacios. */

@@ -9,14 +9,13 @@ const rfc822 = (iso: string) => new Date(iso + 'T00:00:00Z').toUTCString()
 export const GET: APIRoute = () => {
   const items = brechas.slice(0, 50).map((b) => {
     const enlace = sitio.url + rutaBrecha(b)
-    const sinConfirmar = b.estado === 'denunciada' ? ' La entidad o una autoridad no lo han confirmado en las fuentes que citamos.' : ''
     return `    <item>
       <title>${esc(`${b.nombre}: ${b.titulo}`)}</title>
       <link>${enlace}</link>
       <guid isPermaLink="true">${enlace}</guid>
       <pubDate>${rfc822(b.fecha)}</pubDate>
       <category>${esc(b.sector)}</category>
-      <description>${esc(`${b.resumen} Riesgo ${b.riesgo.toLowerCase()}. Se conoció el ${fecha(b.fecha)}.${sinConfirmar}`)}</description>
+      <description>${esc(`${b.resumen} Riesgo ${b.riesgo.toLowerCase()}. Se conoció el ${fecha(b.fecha)}.`)}</description>
     </item>`
   })
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

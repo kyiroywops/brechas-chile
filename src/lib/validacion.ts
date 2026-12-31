@@ -122,7 +122,7 @@ const reglas: Record<keyof Brecha, Regla> = {
   fecha: dia,
   incidente: oNulo(dia),
   deteccion: oNulo(dia),
-  estado: uno(['confirmada', 'denunciada']),
+  estado: uno(['confirmada']),
   riesgo: uno(riesgos),
   riesgoMotivo: texto(),
   titulo: texto(100),
